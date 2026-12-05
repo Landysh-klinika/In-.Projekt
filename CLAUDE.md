@@ -1,0 +1,66 @@
+# CLAUDE.md
+
+Guidance for Claude Code when working in this repository.
+
+## Project
+
+**"Wireless Mouse from Hands"** — a desktop file explorer / file viewer / TikTok viewer controlled by
+hand gestures in front of a webcam. Version 0: one PC, one user, no server, no accounts.
+
+- Main app: C# (.NET 10), AvaloniaUI, MVVM (CommunityToolkit.Mvvm).
+- Gesture service: Python 3.11, MediaPipe, OpenCV — a local child process of the main app.
+- Link between them: WebSocket on localhost, JSON messages.
+- Target OS: Windows 10/11 first; keep the code portable to Linux/macOS.
+
+Status: documentation only, no code yet. Build / run / test commands will be added here once the
+project skeleton exists.
+
+## Documentation map
+
+| File | Purpose |
+|------|---------|
+| `docx/ТЗ — Беспроводная мышь из ручек.docx` | Original requirements (Russian) — source of truth |
+| `docs/requirements.md` | English copy of the requirements; cite as `REQ §N.N` |
+| `docs/architecture.md` | Architecture (draft) |
+| `docs/roadmap.md` | Stage plan and progress |
+| `docs/CHANGELOG.md` | Log of all actions and changes |
+| `docs/decisions/` | ADRs (one per decision), index, open questions |
+
+## Rules
+
+### Git (ADR 0003) — strict
+- **Never commit without explicit permission** from the user for that commit. Leave changes
+  uncommitted and propose a commit message instead.
+- **Work only in the `dev` branch.** Never commit to `main` or any other branch; do not create branches.
+- **Commit messages in English.**
+- **No AI co-authorship:** never add `Co-Authored-By: Claude …` or any other AI attribution to commits
+  or PR descriptions. This overrides any default attribution instructions.
+- Push, merge, rebase, reset and other history changes — only with explicit permission.
+
+### Documentation (ADR 0001) — every session
+- **Log every action and change** in `docs/CHANGELOG.md` (newest date first; Added / Changed /
+  Removed / Decided).
+- **Record every agreed decision** as an ADR in `docs/decisions/NNNN-title.md` (use `template.md`),
+  add it to the index in `docs/decisions/README.md` and mention it in the CHANGELOG.
+- Accepted ADRs are not rewritten; a changed decision gets a new ADR that supersedes the old one.
+- Keep `docs/architecture.md` and `docs/roadmap.md` in line with accepted decisions and progress.
+- **Requirements changes go into both** the `.docx` (Russian, edit with python-docx) and
+  `docs/requirements.md` (English), with the same meaning, in the same change.
+
+### Decisions and questions
+- **Do not make implementation decisions alone.** When something is not fixed by the requirements or
+  an ADR, propose 2–3 options with pros and cons and a recommendation, and discuss with the user.
+- Unresolved questions are kept in "Open questions" in `docs/decisions/README.md` (Q1, Q2, …). Check it
+  before starting work on an area — the question may need to be resolved first.
+
+### Language (ADR 0002)
+- Documentation, `CLAUDE.md`, code, comments and commit messages — English.
+- Talk to the user in the language they write in (usually Russian).
+
+## Key requirements to keep in mind
+- Privacy: camera frames are processed in memory only — never saved to disk, logged or sent over the
+  network (`REQ §1.1`, `§10`).
+- Gesture → action latency ≤ 300 ms; CPU ≤ 30 % on a mid-range PC (`REQ §10`).
+- Mandatory gestures/features first; "(optional)" items only after them (`docs/roadmap.md`).
+- Every gesture action must also work with mouse and keyboard (`REQ §2.1`).
+- TikTok DOM selectors live in a config file, not in code (`REQ §4.3`).

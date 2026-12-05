@@ -1,0 +1,95 @@
+# Architecture
+
+> **Status: draft.** Derived from the requirements ([requirements.md](requirements.md), `REQ §1`, `§10`, `§11`).
+> Anything marked *(open)* is not decided yet — see the open questions in
+> [decisions/README.md](decisions/README.md). Update this file whenever an ADR changes the architecture.
+
+## 1. Overview
+
+The system consists of two local processes on the user's computer:
+
+```
+┌──────────────────────────────────────────┐        WebSocket (localhost, JSON)        ┌──────────────────────────────┐
+│  Main application (C#, .NET 10, Avalonia)│ ◀──────────────────────────────────────── │  Gesture service (Python)    │
+│                                          │   gesture events, cursor coordinates      │                              │
+│  • UI: explorer, viewers, TikTok, overlay│ ──────────────────────────────────────▶   │  • Webcam capture (OpenCV)   │
+│  • Gesture → action dispatch             │   control commands (start/stop, config)   │  • MediaPipe hand landmarks  │
+│  • Service lifecycle supervisor          │                                           │  • Gesture classification    │
+│  • Settings (JSON)                       │                                           │  • Hold time / cooldown      │
+└──────────────────────────────────────────┘                                           └──────────────────────────────┘
+          │ starts / restarts / stops the service process (REQ §1.2, §1.3)                        │ camera frames stay in memory
+          ▼                                                                                        ▼ (REQ §1.1, §10)
+```
+
+- The **main application** owns the UI and all user-visible behaviour. It starts the gesture service
+  as a child process, supervises it (up to 3 restarts on connection loss, `REQ §1.3`) and stops it on exit.
+- The **gesture service** owns the camera. It turns frames into discrete gesture events and, in mouse
+  mode, a stream of fingertip coordinates. It never writes frames to disk or sends them anywhere.
+
+## 2. Main application (C#)
+
+| Area | Responsibility | Requirement |
+|------|----------------|-------------|
+| Shell / navigation | Switch between Explorer, Viewer, TikTok sections | §2, §3, §4 |
+| Gesture input | WebSocket client, message parsing, mapping gesture → command for the active section | §1.3 |
+| Explorer | Folder listing, selection model, grid/list, sorting, filter, thumbnails + cache | §2 |
+| Viewers | PDF/DOCX, images, video/audio | §3 |
+| TikTok | WebView with TikTok feed, gesture → DOM actions via selectors from a config file | §4 |
+| System actions | Screenshot, shutdown (optional), mouse emulation (optional) | §5, §6 |
+| Overlay / feedback | Recognition indicator, last gesture, camera preview, help screen, themes | §8 |
+| Settings | Load/save JSON in the user's folder | §9 |
+
+UI pattern: MVVM with CommunityToolkit.Mvvm. Every gesture-driven action must also be reachable by
+mouse and keyboard (`REQ §2.1`).
+
+Gesture dispatch idea: each section (Explorer, Viewer, TikTok) implements a common "gesture target"
+interface; the shell routes incoming gestures to the active section. This keeps the
+"same gesture — different action per context" table (`REQ` Gesture mapping) in one place per section.
+
+## 3. Gesture service (Python)
+
+Pipeline per frame (target ≥ 15 FPS at 640×480, `REQ §1.1`):
+
+1. Capture frame (OpenCV) — selected camera from settings.
+2. MediaPipe: up to 2 hands, 21 landmarks each, handedness.
+3. Classify static gestures (palm, like, dislike, heart, …) and dynamic gestures (swipe, frame) from
+   the landmark trajectory over the last 0.3–0.7 s.
+4. Apply confidence threshold (default 0.7), hold time (≥ 0.5 s for static), cooldown (1 s per gesture).
+5. Emit event over WebSocket.
+
+Classification method — *(open, Q3)*.
+
+## 4. IPC protocol (WebSocket, JSON)
+
+Base format from `REQ §1.3`:
+
+```json
+{ "gesture": "like", "hand": "right", "confidence": 0.92, "timestamp": 1764950400123, "position": { "x": 0.51, "y": 0.42 } }
+```
+
+Details to be fixed in a dedicated ADR before implementation *(open, Q5)*: message type field,
+gesture name list, coordinate system (normalized 0..1 vs pixels), timestamp units, cursor-stream
+message, control messages (start/stop recognition, apply settings), status messages (no hand,
+low light, camera error), port selection and handshake.
+
+## 5. Repository layout *(open, Q1)*
+
+Proposed:
+
+```
+/                      repo root (CLAUDE.md, README.md)
+├─ docs/               documentation (this folder)
+├─ docx/               original requirements (.docx)
+├─ src/
+│  ├─ App/             C# Avalonia application
+│  └─ GestureService/  Python recognition service
+└─ tests/              C# and Python tests
+```
+
+## 6. Non-functional constraints to keep in mind
+
+- Gesture → action latency ≤ 300 ms (`REQ §10`).
+- CPU ≤ 30 % on a mid-range PC during recognition.
+- Windows 10/11 first; do not use Windows-only APIs without an abstraction (Linux/macOS later).
+- Single installer; Python service shipped pre-built with PyInstaller.
+- Privacy: no frames on disk or network — this applies to logs and debug tooling too.
