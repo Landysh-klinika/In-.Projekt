@@ -17,7 +17,9 @@
 - When the app disconnects, recognition stops and the camera is released.
 - If the connection drops, the app restarts the service (max 3 attempts), then shows an error with a
   manual restart button (`REQ §1.3`).
-- The service exits when the app process exits (`REQ §1.2`).
+- The service exits when the app process exits (`REQ §1.2`): the app starts it with
+  `--exit-on-stdin-eof` and keeps its stdin pipe open; when the app ends for any reason, the pipe
+  closes and the service stops (ADR 0020).
 
 ## Common fields
 
@@ -35,7 +37,7 @@ right (as in a mirror), `y` grows downwards.
 
 ### `hello`
 ```json
-{ "type": "hello", "timestamp": 1764950400000, "protocol_version": 1, "service_version": "0.1.0" }
+{ "type": "hello", "timestamp": 1764950400000, "protocol_version": 2, "service_version": "0.1.0" }
 ```
 
 ### `gesture` — a fired discrete gesture
@@ -93,6 +95,8 @@ Sent on connect and whenever a value changes.
   "low_light": false, "error": null }
 ```
 - `camera`: `"on"` | `"off"` | `"unavailable"`.
+- `low_light`: on after 3 s of mean brightness < 40/255 or < 12 FPS, off after 3 s of brightness
+  > 55 and > 14 FPS (ADR 0020).
 - `error`: `null` or `{ "code": "camera_busy", "message": "..." }`. Codes: `camera_busy`,
   `camera_not_found`, `model_load_failed`, `internal`.
 
@@ -127,5 +131,7 @@ Sent after `hello` and whenever settings change. Applied without restarting the 
 The service replies with `cameras`.
 
 ## Notes
+- `cameras` lists the cameras of the capture backend (DirectShow on Windows) via
+  `cv2-enumerate-cameras`; an empty list means enumeration failed (ADR 0020).
 - `config.preview = true` makes the service open its own OpenCV window with the frame and the hand
   skeleton; frames never leave the service process (ADR 0011).

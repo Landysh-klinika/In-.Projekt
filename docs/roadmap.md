@@ -18,8 +18,9 @@
   fixture (ADR 0019)
 - [ ] Tune with on-screen feedback: swipes right / up (1 of 3 in the recording), late squeeze zoom,
   false zoom in natural movements (ADR 0019)
-- [ ] Step 4: low-light warning (`§1.5`), camera list (ADR 0013), preview window (ADR 0011),
-  low light also judged by FPS (ADR 0017), exit when the parent app process dies
+- [x] Step 4: low-light warning by brightness or FPS (`§1.5`), camera list (ADR 0013), preview
+  window (ADR 0011), exit on stdin EOF together with the app (ADR 0020)
+- [ ] Live check of the preview window with the owner
 - [x] Live check of palm / like / dislike with a real hand — scripted test, 6/6 with rules (ADR 0018)
 - [ ] Confirm the rules on a second recorded session (another time / lighting / person)
 

@@ -34,10 +34,12 @@ uv run pytest
 uv run ruff check . ; uv run ruff format --check .
 uv run python -m gesture_service --port 8765            # camera mode, waits for control:start
 uv run python -m gesture_service --fake                  # gestures from the keyboard, no camera
-uv run python -m gesture_service.tools.monitor           # dev client: sends config+start, prints messages
+uv run python -m gesture_service.tools.monitor           # dev client: config+start, prints messages
+                                                          #   (--preview, --list-cameras)
 uv run python -m gesture_service.tools.diagnose --record tests/fixtures/<name>.jsonl  # scripted live test
 ```
-The service turns the webcam on only between `control:start` and `stop`/disconnect.
+The service turns the webcam on only between `control:start` and `stop`/disconnect. The app must
+start it with `--port N --exit-on-stdin-eof` and keep its stdin open (ADR 0020).
 
 Gestures: MediaPipe gives landmarks only; gestures are our rules in `gesture_service/rules.py`
 (ADR 0018). Tune rules against recorded fixtures (`gesture-service/tests/fixtures`), never against

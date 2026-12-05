@@ -11,6 +11,35 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-06 (gesture service, stage 1 step 4)
+
+### Added
+- `gesture_service/light.py` — brightness, FPS meter, low-light monitor with hysteresis.
+- `gesture_service/preview.py` — preview window with the hand skeleton (`config.preview`).
+- `camera.list_cameras()` via `cv2-enumerate-cameras` (new dependency); `list_cameras` now answers
+  with real camera names.
+- `--exit-on-stdin-eof` — the service exits when the app closes its stdin (app crash included).
+- `tools/monitor.py --preview --list-cameras`.
+- `tests/test_step4.py` — low light, preview drawing, camera list, real exit on stdin EOF. 97 tests.
+- ADR 0020.
+
+### Changed
+- `worker.py` — FPS / brightness measurement, `low_light` in `status`, preview window, status log.
+- `camera.py` — shared `BACKEND` constant (DirectShow / V4L2 / AVFoundation).
+- `docs/protocol.md` (exit rule, `low_light` rule, camera list, hello example version 2),
+  `docs/architecture.md`, `docs/roadmap.md`, `CLAUDE.md`.
+
+### Verified
+- `uv run pytest` 97 passed, ruff clean.
+- Live (no hand, dark room at night): `cameras` = `USB2.0 HD UVC WebCam` (index 0) in ~70 ms;
+  brightness 15–18, 7.5 FPS → `low_light=true` after 3 s; camera released and status reset after the
+  client disconnected.
+- Not verified live: the preview window.
+
+### Decided
+- ADR 0020 — exit on stdin EOF, `cv2-enumerate-cameras` for the camera list, low light by brightness
+  or FPS with hysteresis.
+
 ## 2026-12-06 (dynamic gestures, stage 1 step 3)
 
 ### Added

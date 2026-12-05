@@ -2,12 +2,23 @@
 
 from __future__ import annotations
 
+import logging
 import sys
 
 import cv2
 import numpy as np
 
+log = logging.getLogger(__name__)
+
 WIDTH, HEIGHT = 640, 480
+
+# DirectShow on Windows (ADR 0017); the camera list uses the same backend,
+# so indexes match (ADR 0013).
+BACKEND = {
+    "win32": cv2.CAP_DSHOW,
+    "linux": cv2.CAP_V4L2,
+    "darwin": cv2.CAP_AVFOUNDATION,
+}.get(sys.platform, cv2.CAP_ANY)
 
 
 class CameraError(RuntimeError):
@@ -19,8 +30,7 @@ class CameraError(RuntimeError):
 class Camera:
     def __init__(self, index: int) -> None:
         self.index = index
-        backend = cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY
-        self._cap = cv2.VideoCapture(index, backend)
+        self._cap = cv2.VideoCapture(index, BACKEND)
         if not self._cap.isOpened():
             self._cap.release()
             raise CameraError("camera_not_found", f"camera {index} cannot be opened")
@@ -40,3 +50,21 @@ class Camera:
 
     def release(self) -> None:
         self._cap.release()
+
+
+def list_cameras() -> list[tuple[int, str]]:
+    """(index, name) of the cameras, with indexes as ``Camera(index)`` expects (ADR 0013, 0020)."""
+    try:
+        from cv2_enumerate_cameras import enumerate_cameras
+
+        cams = enumerate_cameras(BACKEND)
+    except Exception:  # missing native support etc.: the app falls back to the saved index
+        log.exception("camera enumeration failed")
+        return []
+    seen: set[int] = set()
+    out: list[tuple[int, str]] = []
+    for cam in cams:
+        if cam.index not in seen:
+            seen.add(cam.index)
+            out.append((cam.index, cam.name or f"Camera {cam.index}"))
+    return out

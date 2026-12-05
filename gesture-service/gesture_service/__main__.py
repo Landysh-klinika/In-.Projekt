@@ -7,6 +7,7 @@ import asyncio
 import logging
 import signal
 import sys
+import threading
 from pathlib import Path
 
 from gesture_service import DEFAULT_PORT, PROTOCOL_VERSION, __version__
@@ -27,12 +28,38 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="start recognition when a client connects, without waiting for control:start",
     )
-    parser.add_argument("--model", type=Path, default=None, help="path to gesture_recognizer.task")
+    parser.add_argument(
+        "--exit-on-stdin-eof",
+        action="store_true",
+        help="exit when stdin is closed - the app keeps it open, so the service ends with the app "
+        "even if the app crashes (ADR 0020)",
+    )
+    parser.add_argument("--model", type=Path, default=None, help="path to hand_landmarker.task")
     parser.add_argument(
         "--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"]
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.fake and args.exit_on_stdin_eof:
+        parser.error(
+            "--fake reads the keyboard from stdin and cannot be used with --exit-on-stdin-eof"
+        )
+    return args
+
+
+def watch_stdin(on_eof) -> None:
+    """Call ``on_eof`` when stdin reaches end of file (the parent closed it or exited)."""
+
+    def loop() -> None:
+        try:
+            while sys.stdin.buffer.read(1024):
+                pass
+        except (OSError, ValueError):
+            pass
+        logging.getLogger(__name__).info("stdin closed - exiting")
+        on_eof()
+
+    threading.Thread(target=loop, name="stdin-watch", daemon=True).start()
 
 
 async def run(args: argparse.Namespace) -> None:
@@ -75,6 +102,8 @@ async def run(args: argparse.Namespace) -> None:
 
     await server.start()
     backend.begin()
+    if args.exit_on_stdin_eof:
+        watch_stdin(request_stop)
     logging.getLogger(__name__).info(
         "gesture-service %s, protocol v%d, %s mode",
         __version__,

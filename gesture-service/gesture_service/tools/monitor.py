@@ -2,7 +2,8 @@
 
     uv run python -m gesture_service.tools.monitor --port 8765
 
-Sends ``config`` and ``control: start`` after ``hello``; Ctrl+C sends ``control: stop`` and exits.
+Sends ``config`` (``--preview``), optionally ``list_cameras``, and ``control: start`` after
+``hello``; Ctrl+C sends ``control: stop`` and exits.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ from websockets.exceptions import ConnectionClosed
 from gesture_service import DEFAULT_PORT, protocol
 
 
-async def monitor(port: int, raw: bool) -> None:
+async def monitor(port: int, raw: bool, preview: bool, cameras: bool) -> None:
     async with connect(f"ws://127.0.0.1:{port}") as ws:
         try:
             async for text in ws:
@@ -26,9 +27,12 @@ async def monitor(port: int, raw: bool) -> None:
                 stamp = datetime.now().strftime("%H:%M:%S.%f")[:-3]
                 print(text if raw else f"{stamp} {_pretty(msg)}", flush=True)
                 if msg.get("type") == "hello":
-                    await ws.send(
-                        protocol.dumps({"type": "config", "timestamp": protocol.now_ms()})
-                    )
+                    config = {"type": "config", "timestamp": protocol.now_ms(), "preview": preview}
+                    await ws.send(protocol.dumps(config))
+                    if cameras:
+                        await ws.send(
+                            protocol.dumps({"type": "list_cameras", "timestamp": protocol.now_ms()})
+                        )
                     await ws.send(
                         protocol.dumps(
                             {"type": "control", "timestamp": protocol.now_ms(), "action": "start"}
@@ -65,9 +69,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument("--raw", action="store_true", help="print raw JSON")
+    parser.add_argument("--preview", action="store_true", help="turn on the preview window")
+    parser.add_argument("--list-cameras", action="store_true", help="request the camera list")
     args = parser.parse_args()
     try:
-        asyncio.run(monitor(args.port, args.raw))
+        asyncio.run(monitor(args.port, args.raw, args.preview, args.list_cameras))
     except KeyboardInterrupt:
         pass
 
