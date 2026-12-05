@@ -68,8 +68,10 @@ Modules (`gesture-service/gesture_service/`, ADR 0016):
 | `worker.py` | Recognition thread: camera → recognizer → filter → messages, `status` |
 | `camera.py` | OpenCV capture, mirrored RGB frames, camera errors |
 | `recognizer.py` | MediaPipe Hand Landmarker (VIDEO mode) → `HandObservation` (real hand, landmarks, rule gesture) |
-| `rules.py` | Landmark rules: open palm, like, dislike (ADR 0018) |
-| `gesture_filter.py` | Threshold, hold time (once per hold), cooldown, enabled list |
+| `rules.py` | Landmark rules: open palm, like, dislike, one-hand heart, L-shape (ADR 0018, 0019) |
+| `dynamics.py` | Swipe detector (one tracked hand) and two-hand frame zoom tracker (ADR 0019) |
+| `pipeline.py` | Per-frame logic: zoom → swipes → static gestures; shared by worker and replays |
+| `gesture_filter.py` | Threshold, hold time (once per hold; palm 1.5 s), cooldown, enabled list |
 | `fake.py` | Keyboard backend for `--fake` |
 | `tools/monitor.py` | Dev client that prints all messages |
 | `tools/diagnose.py` | Scripted live test of static gestures + landmark recorder for fixtures |

@@ -7,7 +7,7 @@ public class ProtocolInfoTests
     [Fact]
     public void Version_matches_protocol_document()
     {
-        Assert.Equal(1, ProtocolInfo.Version);
+        Assert.Equal(2, ProtocolInfo.Version);
     }
 
     [Fact]

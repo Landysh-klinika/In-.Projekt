@@ -8,6 +8,8 @@ Rules:
 - Short detection drop-outs (<= ``GRACE_MS``) do not break a hold.
 - Dynamic gestures (swipes) are fired directly with ``fire_instant``; only threshold,
   enabled list and cooldown apply.
+- Open palm (pause) needs a longer hold, ``MIN_HOLD_MS``: an open hand also makes swipes and
+  rests between them (ADR 0019).
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ from dataclasses import dataclass
 from gesture_service.protocol import Config
 
 GRACE_MS = 150
+MIN_HOLD_MS = {"open_palm": 1500}  # per-gesture minimum hold, overrides a shorter hold_ms
 
 
 @dataclass(frozen=True)
@@ -62,6 +65,9 @@ class GestureFilter:
         self._holds.clear()
         self._last_fired.clear()
 
+    def hold_ms(self, gesture: str) -> int:
+        return max(self.config.hold_ms, MIN_HOLD_MS.get(gesture, 0))
+
     def _accepts(self, c: Candidate) -> bool:
         cfg = self.config
         return c.gesture in cfg.enabled_gestures and c.confidence >= cfg.confidence_threshold
@@ -88,7 +94,7 @@ class GestureFilter:
             hold.last_seen = now_ms
             if (
                 not hold.fired
-                and now_ms - hold.first_seen >= self.config.hold_ms
+                and now_ms - hold.first_seen >= self.hold_ms(name)
                 and self._cooled_down(name, now_ms)
             ):
                 hold.fired = True

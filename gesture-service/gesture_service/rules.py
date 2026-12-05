@@ -1,5 +1,5 @@
-"""Rule-based static gestures from hand landmarks (candidate replacement for MediaPipe's canned
-classifier, being evaluated with ``tools/diagnose.py``).
+"""Hand poses from landmarks (ADR 0018, 0019): static gestures (open palm, like, dislike,
+one-hand heart) and the L-shape used by the two-hand zoom frame.
 
 All checks use 2D normalized image coordinates and are scale-invariant: distances are divided by
 the palm size (wrist -> middle finger MCP). Each rule returns a confidence in 0..1.
@@ -19,6 +19,7 @@ Point = Sequence[float]  # (x, y[, z])
 WRIST = 0
 THUMB_MCP, THUMB_IP, THUMB_TIP = 2, 3, 4
 INDEX_MCP = 5
+INDEX_PIP, INDEX_DIP, INDEX_TIP = 6, 7, 8
 FINGERS = {  # name -> (PIP, TIP)
     "index": (6, 8),
     "middle": (10, 12),
@@ -70,9 +71,14 @@ def thumb_vertical(lm: Sequence[Point]) -> float:
     return -dy / length if length > 1e-6 else 0.0
 
 
-def _folded_four(lm: Sequence[Point]) -> float:
-    scores = [finger_folded(lm, f) for f in FINGERS]
+def _folded(lm: Sequence[Point], fingers: Sequence[str]) -> float:
+    """Mean "curled" score of the fingers, but a single straight finger caps it."""
+    scores = [finger_folded(lm, f) for f in fingers]
     return min(sum(scores) / len(scores), min(scores) + 0.25)
+
+
+def _folded_four(lm: Sequence[Point]) -> float:
+    return _folded(lm, tuple(FINGERS))
 
 
 def open_palm(lm: Sequence[Point]) -> float:
@@ -88,7 +94,63 @@ def thumbs_down(lm: Sequence[Point]) -> float:
     return min(_folded_four(lm), thumb_extended(lm), _ramp(-thumb_vertical(lm), 0.4, 0.7))
 
 
-RULES = {"open_palm": open_palm, "thumbs_up": thumbs_up, "thumbs_down": thumbs_down}
+def _segment_distance(p: Point, a: Point, b: Point) -> float:
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    length2 = dx * dx + dy * dy
+    t = 0.0
+    if length2 > 0:
+        t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / length2))
+    return math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy))
+
+
+def heart(lm: Sequence[Point]) -> float:
+    """One-hand "finger heart": index finger up, the thumb tip crossing it above its middle joint,
+    middle / ring / pinky curled (ADR 0019, tuned on the owner's recorded session)."""
+    size = palm_size(lm)
+    on_index = min(
+        _segment_distance(lm[THUMB_TIP], lm[INDEX_PIP], lm[INDEX_DIP]),
+        _segment_distance(lm[THUMB_TIP], lm[INDEX_DIP], lm[INDEX_TIP]),
+    )
+    thumb_on_index = _ramp(on_index / size, 0.45, 0.3)
+    thumb_high = _ramp((lm[INDEX_PIP][1] - lm[THUMB_TIP][1]) / size, -0.15, 0.05)
+    return min(
+        _folded(lm, ("middle", "ring", "pinky")),
+        finger_extended(lm, "index"),
+        thumb_on_index,
+        thumb_high,
+    )
+
+
+def l_shape(lm: Sequence[Point]) -> float:
+    """Index finger straight, thumb spread at roughly a right angle, other fingers curled -
+    one corner of the two-hand zoom frame (ADR 0019)."""
+    ix = lm[INDEX_TIP][0] - lm[INDEX_MCP][0], lm[INDEX_TIP][1] - lm[INDEX_MCP][1]
+    tx = lm[THUMB_TIP][0] - lm[THUMB_MCP][0], lm[THUMB_TIP][1] - lm[THUMB_MCP][1]
+    norm = math.hypot(*ix) * math.hypot(*tx)
+    cos = (ix[0] * tx[0] + ix[1] * tx[1]) / norm if norm > 1e-9 else 1.0
+    right_angle = _ramp(abs(cos), 0.8, 0.6)  # about 45..135 degrees (live test, ADR 0019)
+    return min(
+        finger_extended(lm, "index"),
+        thumb_extended(lm),
+        _folded(lm, ("middle", "ring", "pinky")),
+        right_angle,
+    )
+
+
+def frame_corner(lm: Sequence[Point]) -> tuple[float, float]:
+    """Corner of an L-shaped hand: between the thumb MCP and the index MCP."""
+    return (
+        (lm[THUMB_MCP][0] + lm[INDEX_MCP][0]) / 2,
+        (lm[THUMB_MCP][1] + lm[INDEX_MCP][1]) / 2,
+    )
+
+
+RULES = {
+    "open_palm": open_palm,
+    "thumbs_up": thumbs_up,
+    "thumbs_down": thumbs_down,
+    "heart": heart,
+}
 
 
 def classify(lm: Sequence[Point]) -> tuple[str | None, float]:

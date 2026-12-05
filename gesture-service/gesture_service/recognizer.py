@@ -85,18 +85,18 @@ def real_hand(mediapipe_label: str) -> str:
     return _REAL_HAND.get(mediapipe_label, "right")
 
 
+def observation(hand: str, landmarks) -> HandObservation:
+    """Build an observation from a real-hand label and 21 landmarks (also used for replays)."""
+    points = tuple(tuple(float(v) for v in p) for p in landmarks)
+    gesture, score = rules.classify(points)
+    return HandObservation(hand=hand, landmarks=points, gesture=gesture, gesture_score=score)
+
+
 def to_observations(result: vision.HandLandmarkerResult) -> list[HandObservation]:
     hands: list[HandObservation] = []
     for i, landmarks in enumerate(result.hand_landmarks):
         label = result.handedness[i][0].category_name if result.handedness[i] else "Left"
-        points = tuple((p.x, p.y, p.z) for p in landmarks)
-        gesture, score = rules.classify(points)
-        hands.append(
-            HandObservation(
-                hand=real_hand(label or ""),
-                landmarks=points,
-                gesture=gesture,
-                gesture_score=score,
-            )
-        )
+        hands.append(observation(real_hand(label or ""), [(p.x, p.y, p.z) for p in landmarks]))
+    # Bigger (closer) hands first: REQ §1.5 - the hand closest to the camera wins ties.
+    hands.sort(key=lambda h: h.size, reverse=True)
     return hands

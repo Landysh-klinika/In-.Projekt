@@ -1,6 +1,6 @@
 # Gesture service protocol
 
-> **Status: baseline (ADR 0008), protocol_version 1.** Implemented by the Python service and by
+> **Status: baseline (ADR 0008), protocol_version 2** (v2: one-hand heart, ADR 0019). Implemented by the Python service and by
 > `HandMouse.Core`. Any change here must bump `protocol_version`, update both sides and their contract
 > tests, and be logged in [CHANGELOG.md](CHANGELOG.md).
 
@@ -41,11 +41,13 @@ right (as in a mirror), `y` grows downwards.
 ### `gesture` — a fired discrete gesture
 Sent only after threshold, hold time, cooldown and the enabled list are applied (ADR 0007).
 A static gesture fires once per hold; to repeat it, the user releases and shows it again (ADR 0016).
+Open palm (pause) needs a 1.5 s hold and does not fire within 2 s after a swipe (ADR 0019).
 ```json
 { "type": "gesture", "timestamp": 1764950400123, "gesture": "thumbs_up", "hand": "right",
   "confidence": 0.92, "position": { "x": 0.51, "y": 0.42 } }
 ```
-For two-hand gestures (`heart`) `hand` is `"both"` and `position` is the midpoint.
+`heart` is a one-hand finger heart (ADR 0019), so `hand` is that hand. `"both"` is reserved for
+future two-hand gestures (`position` is then the midpoint).
 
 Gesture names:
 
@@ -63,6 +65,7 @@ Gesture names:
 | `digit` (+ `"value": 0..10`) | #11 Digits | Optional |
 
 Swipe direction is from the user's point of view: `swipe_right` = hand moves to the user's right.
+After a swipe, the opposite direction does not fire for 1.5 s and any swipe for 0.5 s (ADR 0019).
 
 ### `zoom` — continuous "frame" gesture (#6)
 ```json

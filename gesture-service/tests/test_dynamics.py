@@ -1,0 +1,188 @@
+"""Swipes, heart and zoom frame on synthetic poses and trajectories."""
+
+from handpose import FIST, LIKE, OPEN, finger_heart, hand, l_shape, place
+
+from gesture_service import rules
+from gesture_service.dynamics import FrameZoomTracker, SwipeDetector
+from gesture_service.pipeline import GesturePipeline
+from gesture_service.protocol import Config
+
+STEP = 33  # ms per frame (~30 FPS)
+
+
+def path(points: list[tuple[float, float]], ms: int) -> list[tuple[float, float]]:
+    """Linear movement through ``points`` over ``ms`` milliseconds, one entry per frame."""
+    frames = max(ms // STEP, 1)
+    out = []
+    for i in range(frames):
+        t = i / frames * (len(points) - 1)
+        k = min(int(t), len(points) - 2)
+        f = t - k
+        (x0, y0), (x1, y1) = points[k], points[k + 1]
+        out.append((x0 + (x1 - x0) * f, y0 + (y1 - y0) * f))
+    return out
+
+
+def still(x: float, y: float, ms: int) -> list[tuple[float, float]]:
+    return [(x, y)] * max(ms // STEP, 1)
+
+
+def run_swipes(positions, pose=OPEN, label="right"):
+    det = SwipeDetector()
+    events, t = [], 0
+    for x, y in positions:
+        events += det.update([] if x is None else [hand(label, place(pose, x, y, 0.5))], t)
+        t += STEP
+    return [e.gesture for e in events]
+
+
+def run_pipeline(frames, config=None):
+    """frames: list of lists of HandObservation; returns protocol messages."""
+    pipe = GesturePipeline(config or Config())
+    out, t = [], 0
+    for hands in frames:
+        out += pipe.update(hands, t)
+        t += STEP
+    return out
+
+
+# --- poses ---------------------------------------------------------------------------------
+
+
+def test_heart_pose():
+    lm = finger_heart()
+    assert rules.heart(lm) > 0.9
+    assert rules.classify(lm)[0] == "heart"
+    assert rules.heart(LIKE) == 0
+    assert rules.heart(FIST) < 0.3
+
+
+def test_l_shape_pose():
+    assert rules.l_shape(l_shape()) > 0.9
+    assert rules.l_shape(place(l_shape(), 0.6, 0.3, 0.7, 180)) > 0.9  # rotation does not matter
+    for other in (OPEN, LIKE, FIST, finger_heart()):
+        assert rules.l_shape(other) < 0.3
+
+
+# --- swipes --------------------------------------------------------------------------------
+
+
+def test_swipe_right():
+    moves = still(0.3, 0.5, 400) + path([(0.3, 0.5), (0.65, 0.5)], 330) + still(0.65, 0.5, 400)
+    assert run_swipes(moves) == ["swipe_right"]
+
+
+def test_swipe_left_up_down():
+    assert run_swipes(
+        still(0.7, 0.5, 400) + path([(0.7, 0.5), (0.35, 0.5)], 330) + still(0.35, 0.5, 400)
+    ) == ["swipe_left"]
+    assert run_swipes(
+        still(0.5, 0.7, 400) + path([(0.5, 0.7), (0.5, 0.35)], 330) + still(0.5, 0.35, 400)
+    ) == ["swipe_up"]
+    assert run_swipes(
+        still(0.5, 0.3, 400) + path([(0.5, 0.3), (0.5, 0.65)], 330) + still(0.5, 0.65, 400)
+    ) == ["swipe_down"]
+
+
+def test_slow_movement_is_not_a_swipe():
+    moves = still(0.3, 0.5, 400) + path([(0.3, 0.5), (0.65, 0.5)], 1500) + still(0.65, 0.5, 400)
+    assert run_swipes(moves) == []
+
+
+def test_short_movement_is_not_a_swipe():
+    moves = still(0.4, 0.5, 400) + path([(0.4, 0.5), (0.5, 0.5)], 200) + still(0.5, 0.5, 400)
+    assert run_swipes(moves) == []
+
+
+def test_diagonal_movement_is_not_a_swipe():
+    moves = still(0.3, 0.3, 400) + path([(0.3, 0.3), (0.6, 0.6)], 330) + still(0.6, 0.6, 400)
+    assert run_swipes(moves) == []
+
+
+def test_fist_does_not_swipe():
+    moves = still(0.3, 0.5, 400) + path([(0.3, 0.5), (0.65, 0.5)], 330) + still(0.65, 0.5, 400)
+    assert run_swipes(moves, pose=FIST) == []
+
+
+def test_hand_entering_the_frame_is_not_a_swipe():
+    # appears at the bottom already moving up, then stops
+    moves = path([(0.5, 0.95), (0.5, 0.5)], 400) + still(0.5, 0.5, 400)
+    assert run_swipes(moves) == []
+
+
+def test_hand_lowered_out_of_the_frame_is_not_a_swipe():
+    moves = still(0.5, 0.4, 400) + path([(0.5, 0.4), (0.5, 0.99)], 400) + [(None, None)] * 10
+    assert run_swipes(moves) == []
+
+
+# --- pipeline: swipes + static -----------------------------------------------------------
+
+
+def test_swipe_does_not_also_fire_open_palm_or_swipe_back():
+    moves = (
+        still(0.3, 0.5, 400)
+        + path([(0.3, 0.5), (0.65, 0.5)], 330)
+        + still(0.65, 0.5, 300)
+        + path([(0.65, 0.5), (0.3, 0.5)], 330)  # hand returns
+        + still(0.3, 0.5, 300)
+    )
+    frames = [[hand("right", place(OPEN, x, y, 0.5))] for x, y in moves]
+    gestures = [m["gesture"] for m in run_pipeline(frames) if m["type"] == "gesture"]
+    assert gestures == ["swipe_right"]
+
+
+def test_open_palm_held_still_fires_once():
+    frames = [[hand("right", place(OPEN, 0.5, 0.5, 0.5))]] * 80
+    gestures = [m["gesture"] for m in run_pipeline(frames) if m["type"] == "gesture"]
+    assert gestures == ["open_palm"]
+
+
+def test_heart_held_fires_once():
+    frames = [[hand("right", place(finger_heart(), 0.5, 0.5, 0.5))]] * 40
+    gestures = [m["gesture"] for m in run_pipeline(frames) if m["type"] == "gesture"]
+    assert gestures == ["heart"]
+
+
+# --- zoom frame ----------------------------------------------------------------------------
+
+
+def frame_hands(gap: float, cy: float = 0.5):
+    """Two L-shaped hands, corners ``gap`` apart horizontally around x = 0.5."""
+    left = place(l_shape(), 0.5 - gap / 2, cy, 0.4)
+    right = place(l_shape(), 0.5 + gap / 2, cy, 0.4, 180)
+    return [hand("left", left), hand("right", right)]
+
+
+def test_zoom_session_start_update_end():
+    frames = (
+        [frame_hands(0.3)] * 12  # hold ~400 ms -> start
+        + [frame_hands(0.3 + 0.01 * i) for i in range(1, 16)]  # spread to 0.45
+        + [[]] * 10  # hands gone -> end
+    )
+    msgs = [m for m in run_pipeline(frames) if m["type"] == "zoom"]
+    assert msgs[0]["phase"] == "start"
+    assert msgs[0]["scale"] == 1.0
+    assert msgs[-1]["phase"] == "end"
+    assert 1.4 < msgs[-1]["scale"] < 1.6
+    assert all(m["phase"] == "update" for m in msgs[1:-1])
+
+
+def test_zoom_needs_both_hands_in_l_shape():
+    tracker = FrameZoomTracker()
+    one = frame_hands(0.3)[:1]
+    events = []
+    for i in range(30):
+        events += tracker.update(one, i * STEP)
+    assert events == []
+
+
+def test_zoom_disabled_by_config():
+    frames = [frame_hands(0.3)] * 30
+    msgs = run_pipeline(frames, Config(zoom_enabled=False))
+    assert [m for m in msgs if m["type"] == "zoom"] == []
+
+
+def test_zoom_center_moves_with_hands():
+    frames = [frame_hands(0.3, 0.5)] * 12 + [frame_hands(0.3, 0.5 - 0.01 * i) for i in range(10)]
+    msgs = [m for m in run_pipeline(frames) if m["type"] == "zoom"]
+    assert msgs[-1]["center"]["y"] < msgs[0]["center"]["y"] - 0.05

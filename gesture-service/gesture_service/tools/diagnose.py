@@ -2,10 +2,11 @@
 
     uv run python -m gesture_service.tools.diagnose --record session.jsonl
 
-The tool prompts the user through phases (open palm, like, dislike with each hand, hand down),
-classifies every frame with the service's recognizer and rules, and prints per phase:
+The tool prompts the user through phases (``--scenario static``: open palm, like, dislike with each
+hand; ``--scenario dynamic``: swipes, heart, zoom frame, natural movements), classifies every frame
+with the service's recognizer and rules, and prints per phase:
 the share of frames with a hand, the share of frames where the rules see the expected gesture,
-and the gestures the real ``GestureFilter`` would fire.
+and the events the service's ``GesturePipeline`` produces.
 
 ``--record`` saves hand landmarks per frame as JSON lines (numbers only - never images); such
 recordings are used as fixtures (``tests/fixtures``) and for offline tuning of the rules.
@@ -22,10 +23,9 @@ from pathlib import Path
 from typing import Any
 
 from gesture_service import rules
-from gesture_service.gesture_filter import Candidate, GestureFilter
 from gesture_service.protocol import Config
 
-PHASES: list[tuple[str, str | None, str, float]] = [
+STATIC_PHASES: list[tuple[str, str | None, str, float]] = [
     # (phase id, expected gesture, prompt, seconds)
     ("prepare", None, "Get ready: sit ~50 cm from the camera", 4),
     ("right_palm", "open_palm", "RIGHT hand: OPEN PALM", 6),
@@ -37,22 +37,44 @@ PHASES: list[tuple[str, str | None, str, float]] = [
     ("left_dislike", "thumbs_down", "LEFT hand: DISLIKE (thumb down)", 6),
     ("rest2", None, "Hand DOWN, out of the frame", 3),
 ]
+
+# Dynamic gestures (ADR 0019). "expected" here is the event the phase is about; several
+# repetitions per phase are intended.
+DYNAMIC_PHASES: list[tuple[str, str | None, str, float]] = [
+    ("prepare", None, "Get ready: sit ~50 cm from the camera, RIGHT hand", 4),
+    ("swipe_left", "swipe_left", "OPEN hand: swipe LEFT 3 times (stop after each, pause 1 s)", 10),
+    ("swipe_right", "swipe_right", "OPEN hand: swipe RIGHT 3 times (stop, pause 1 s)", 10),
+    ("swipe_up", "swipe_up", "OPEN hand: swipe UP 3 times (stop, pause 1 s)", 10),
+    ("swipe_down", "swipe_down", "OPEN hand: swipe DOWN 3 times (stop, pause 1 s)", 10),
+    ("heart", "heart", "Finger HEART (thumb + index), hold 1 s, drop, repeat 2 times", 8),
+    ("zoom_in", "zoom", "BOTH hands L-frame, hold, then SPREAD hands apart", 8),
+    ("zoom_out", "zoom", "BOTH hands L-frame wide, hold, then bring hands TOGETHER", 8),
+    ("natural", None, "Move naturally: raise / lower hands, scratch head, NO gestures", 10),
+    ("rest", None, "Hands DOWN, out of the frame", 3),
+]
+SCENARIOS = {"static": STATIC_PHASES, "dynamic": DYNAMIC_PHASES}
 SETTLE_MS = 1000  # the first second of a phase is ignored in frame statistics
 
 
 def fired_per_phase(rows: Iterable[dict[str, Any]], config: Config | None = None) -> dict:
-    """Replay a recorded session through rules + GestureFilter; gestures fired in each phase."""
-    gfilter = GestureFilter(config or Config())
+    """Replay a recorded session through the service's GesturePipeline.
+
+    Returns, per phase, the produced events: gesture names, and ``zoom xN.NN`` for each finished
+    zoom session (N.NN = final scale).
+    """
+    from gesture_service.pipeline import GesturePipeline
+    from gesture_service.recognizer import observation
+
+    pipeline = GesturePipeline(config or Config())
     fired: dict[str, list[str]] = defaultdict(list)
     for row in rows:
-        candidates = []
-        for hand in row["hands"]:
-            lm = hand["landmarks"]
-            gesture, score = rules.classify(lm)
-            if gesture:
-                candidates.append(Candidate(gesture, hand["hand"], score, lm[9][0], lm[9][1]))
-        for event in gfilter.update(candidates, row["t"]):
-            fired[row["phase"]].append(event.gesture)
+        hands = [observation(h["hand"], h["landmarks"]) for h in row["hands"]]
+        hands.sort(key=lambda h: h.size, reverse=True)
+        for msg in pipeline.update(hands, row["t"]):
+            if msg["type"] == "gesture":
+                fired[row["phase"]].append(msg["gesture"])
+            elif msg["phase"] == "end":
+                fired[row["phase"]].append(f"zoom x{msg['scale']:.2f}")
     return fired
 
 
@@ -82,6 +104,7 @@ def main() -> None:
     parser.add_argument("--camera", type=int, default=0)
     parser.add_argument("--record", type=Path, default=None, help="JSON lines file for landmarks")
     parser.add_argument("--time-scale", type=float, default=1.0, help="scale phase durations")
+    parser.add_argument("--scenario", choices=sorted(SCENARIOS), default="static")
     args = parser.parse_args()
 
     from gesture_service.camera import Camera
@@ -92,7 +115,8 @@ def main() -> None:
     rows: list[dict[str, Any]] = []
     t_start = time.monotonic()
     try:
-        for phase, expected, prompt, seconds in PHASES:
+        phases = SCENARIOS[args.scenario]
+        for phase, expected, prompt, seconds in phases:
             seconds *= args.time_scale
             print(f"\n>>> {prompt}  ({seconds:.0f} s)", flush=True)
             t_phase = time.monotonic()
@@ -129,10 +153,10 @@ def main() -> None:
     stats = frame_stats(rows)
     fired = fired_per_phase(rows)
     print(f"{'phase':<14}{'expected':<13}{'hand%':>6}{'hit%':>6}{'wrong%':>8}   fired by filter")
-    for phase, expected, _, _ in PHASES[1:]:
+    for phase, expected, _, _ in phases[1:]:
         s = stats[phase]
         n = max(s["frames"], 1)
-        hit = f"{100 * s['hit'] / n:.0f}" if expected else "-"
+        hit = f"{100 * s['hit'] / n:.0f}" if expected in rules.RULES else "-"
         print(
             f"{phase:<14}{expected or '-':<13}{100 * s['hand'] / n:>5.0f}%{hit:>5}%"
             f"{100 * s['wrong'] / n:>7.0f}%   {', '.join(fired[phase]) or '-'}"

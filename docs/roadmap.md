@@ -14,7 +14,10 @@
 - [x] Step 1: protocol module, WebSocket server, fake keyboard mode, monitor tool (ADR 0016)
 - [x] Step 2: camera capture, MediaPipe, open palm / like / dislike, threshold / hold / cooldown
   (`REQ §1.1`, `§1.2`)
-- [ ] Step 3: swipes, heart, frame zoom; landmark fixture recorder (ADR 0005, 0006)
+- [x] Step 3: swipes, one-hand heart, two-hand frame zoom, gesture pipeline, dynamic scenario +
+  fixture (ADR 0019)
+- [ ] Tune with on-screen feedback: swipes right / up (1 of 3 in the recording), late squeeze zoom,
+  false zoom in natural movements (ADR 0019)
 - [ ] Step 4: low-light warning (`§1.5`), camera list (ADR 0013), preview window (ADR 0011),
   low light also judged by FPS (ADR 0017), exit when the parent app process dies
 - [x] Live check of palm / like / dislike with a real hand — scripted test, 6/6 with rules (ADR 0018)

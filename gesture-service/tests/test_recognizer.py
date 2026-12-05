@@ -3,13 +3,13 @@
 import numpy as np
 import pytest
 
+from gesture_service.pipeline import static_candidates
 from gesture_service.recognizer import (
     DEFAULT_MODEL,
     GestureRecognizer,
     HandObservation,
     ModelLoadError,
 )
-from gesture_service.worker import static_candidates
 
 
 def test_model_file_is_present():

@@ -32,6 +32,7 @@ Rules:
 | [0016](0016-gesture-service-structure.md) | Gesture service structure: model, threads, fake mode, hold behaviour | Accepted, model file superseded by 0018 | 2026-12-05 |
 | [0017](0017-camera-backend-directshow.md) | DirectShow camera backend on Windows (resolves Q12) | Accepted | 2026-12-05 |
 | [0018](0018-static-gestures-by-landmark-rules.md) | Static gestures by landmark rules; Hand Landmarker only | Accepted | 2026-12-05 |
+| [0019](0019-dynamic-gestures.md) | Swipes, one-hand heart and two-hand zoom frame | Accepted | 2026-12-06 |
 
 ## Open questions
 

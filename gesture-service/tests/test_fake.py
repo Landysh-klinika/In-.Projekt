@@ -8,10 +8,10 @@ def test_arrow_is_swipe():
     assert msg["hand"] == "right"
 
 
-def test_heart_uses_both_hands():
+def test_heart_is_one_hand():
     (msg,) = messages_for_key("h", Config(), timestamp=1)
     assert msg["gesture"] == "heart"
-    assert msg["hand"] == "both"
+    assert msg["hand"] == "right"
 
 
 def test_zoom_key_produces_session():

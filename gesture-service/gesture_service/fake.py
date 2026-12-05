@@ -60,8 +60,7 @@ def messages_for_key(
     if name is not None:
         if name not in config.enabled_gestures:
             return []
-        hand = "both" if name == "heart" else "right"
-        return [protocol.gesture(name, hand, 1.0, 0.5, 0.5, timestamp=ts)]
+        return [protocol.gesture(name, "right", 1.0, 0.5, 0.5, timestamp=ts)]
     target = ZOOM_KEYS.get(key)
     if target is not None and config.zoom_enabled:
         steps = (1.0, 1.0 + (target - 1.0) / 2, target)

@@ -1,4 +1,4 @@
-"""Recognition thread: camera -> MediaPipe -> gesture filter -> protocol messages.
+"""Recognition thread: camera -> MediaPipe -> gesture pipeline -> protocol messages.
 
 Runs in its own thread (ADR 0016); messages go to ``emit``, which must be thread-safe
 (``GestureServer.publish``).
@@ -15,14 +15,9 @@ from typing import Any
 
 from gesture_service import protocol
 from gesture_service.camera import Camera, CameraError
-from gesture_service.gesture_filter import Candidate, GestureFilter
+from gesture_service.pipeline import GesturePipeline
 from gesture_service.protocol import Config
-from gesture_service.recognizer import (
-    DEFAULT_MODEL,
-    GestureRecognizer,
-    HandObservation,
-    ModelLoadError,
-)
+from gesture_service.recognizer import DEFAULT_MODEL, GestureRecognizer, ModelLoadError
 
 log = logging.getLogger(__name__)
 
@@ -31,22 +26,12 @@ Emit = Callable[[dict[str, Any]], None]
 CAMERA_RETRY_S = 2.0
 
 
-def static_candidates(hands: list[HandObservation]) -> list[Candidate]:
-    """Built-in (static) gestures of the frame as filter candidates."""
-    out: list[Candidate] = []
-    for h in hands:
-        if h.gesture is not None:
-            x, y = h.center
-            out.append(Candidate(h.gesture, h.hand, h.gesture_score, x, y))
-    return out
-
-
 class CameraWorker:
     def __init__(self, emit: Emit, model_path: Path = DEFAULT_MODEL) -> None:
         self._emit = emit
         self._model_path = model_path
         self._config = Config()
-        self._filter = GestureFilter(self._config)
+        self._pipeline = GesturePipeline(self._config)
         self._wanted = threading.Event()  # recognition requested by the app
         self._closed = threading.Event()
         self._thread = threading.Thread(target=self._run, name="recognition", daemon=True)
@@ -116,14 +101,14 @@ class CameraWorker:
                         camera.release()  # REQ §1.4: release the camera when stopped
                         camera = None
                         log.info("camera released")
-                    self._filter.reset()
+                    self._pipeline.reset()
                     self._set_status("off", False)
                     self._wanted.wait(timeout=0.2)
                     continue
 
                 config = self._config
-                if self._filter.config is not config:
-                    self._filter.update_config(config)
+                if self._pipeline.config is not config:
+                    self._pipeline.update_config(config)
                 if camera is not None and camera.index != config.camera_index:
                     camera.release()
                     camera = None
@@ -168,18 +153,17 @@ class CameraWorker:
                             )
                             or "none",
                         )
-                for fired in self._filter.update(static_candidates(hands), now):
-                    self._emit(
-                        protocol.gesture(
-                            fired.gesture,
-                            fired.hand,
-                            fired.confidence,
-                            fired.x,
-                            fired.y,
-                            timestamp=fired.timestamp_ms,
+                for message in self._pipeline.update(hands, now):
+                    self._emit(message)
+                    if message["type"] == "gesture":
+                        log.info(
+                            "gesture %s (%s, %.2f)",
+                            message["gesture"],
+                            message["hand"],
+                            message["confidence"],
                         )
-                    )
-                    log.info("gesture %s (%s, %.2f)", fired.gesture, fired.hand, fired.confidence)
+                    elif message["phase"] != "update":
+                        log.info("zoom %s scale=%.2f", message["phase"], message["scale"])
 
                 frames += 1
                 elapsed = time.monotonic() - fps_since

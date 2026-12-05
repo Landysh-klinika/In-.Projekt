@@ -11,6 +11,40 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-06 (dynamic gestures, stage 1 step 3)
+
+### Added
+- `gesture_service/dynamics.py` — swipe detector and two-hand frame zoom tracker.
+- `gesture_service/pipeline.py` — per-frame gesture logic shared by the worker and fixture replays.
+- `rules.py` — one-hand finger heart and L-shape; `recognizer.observation()` helper; hands sorted by
+  size (closest first).
+- `tools/diagnose.py --scenario dynamic` — scripted live test for swipes, heart, zoom, natural moves.
+- `tests/fixtures/session2_dynamic.jsonl` + regression tests; `tests/handpose.py` synthetic poses;
+  `tests/test_dynamics.py`. 88 tests in total.
+- ADR 0019.
+
+### Changed
+- `gesture_filter.py` — open palm needs a 1.5 s hold.
+- `worker.py` — uses `GesturePipeline` (emits gesture and zoom messages).
+- `fake.py` — heart from one hand.
+- Protocol version 1 → 2 (one-hand heart): `docs/protocol.md`, `protocol-examples/hello.json`,
+  `PROTOCOL_VERSION`, `HandMouse.Core.Protocol.ProtocolInfo.Version` and tests.
+- `docs/architecture.md`, `docs/roadmap.md`, `docs/decisions/README.md`.
+
+### Verified
+- Live dynamic session (1208 frames, 14.8 FPS) with the first implementation: only 1 swipe per
+  phase, open palm fired between swipes, heart 0, zoom partly. Analysis of the recording: the hand is
+  lost for 100–350 ms during fast swipes, fingers look bent while moving, handedness flips, the
+  owner's heart and L-shape differ from the first rules.
+- After tuning, replay of the same recording: swipes left 5 (no reverse), down 2, right 1, up 1;
+  heart 2/2; spread zoom x1.23; squeeze zoom late (x1.05); one false zoom in natural movements;
+  no pauses between swipes. Session 1 still 6/6.
+- `uv run pytest` 88 passed, ruff clean; `dotnet test` after the protocol version bump.
+
+### Decided
+- ADR 0019 — open-hand swipes with movement rules, one-hand heart, two-hand L-frame zoom, palm hold
+  1.5 s and blocked 2 s after swipes, opposite swipe blocked 1.5 s.
+
 ## 2026-12-05 (static gestures by landmark rules)
 
 ### Added
