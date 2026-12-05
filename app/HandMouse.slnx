@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HandMouse.App/HandMouse.App.csproj" />
+    <Project Path="src/HandMouse.Core/HandMouse.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HandMouse.Core.Tests/HandMouse.Core.Tests.csproj" />
+  </Folder>
+</Solution>

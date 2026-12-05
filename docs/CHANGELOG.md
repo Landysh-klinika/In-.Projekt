@@ -11,6 +11,34 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-05 (project skeleton)
+
+### Added
+- `app/` — C# solution `HandMouse.slnx`: `HandMouse.App` (Avalonia 12.2.1 MVVM, exe `HandMouse`),
+  `HandMouse.Core` (`Protocol/ProtocolInfo.cs`: protocol version 1, default port 8765),
+  `HandMouse.Core.Tests` (xunit.v3, 2 smoke tests); `global.json` (SDK 10.0.301, Microsoft.Testing.Platform),
+  `Directory.Build.props`, `Directory.Packages.props`.
+- `gesture-service/` — Python 3.12 package managed with uv: `pyproject.toml`, `uv.lock`,
+  `gesture_service` (CLI `--port`, protocol constants), 4 pytest smoke tests, `tests/fixtures/`, README.
+  Dependencies: mediapipe 1.3.0, opencv-contrib-python 5.1, websockets 17.4; dev: pytest, ruff.
+- `.editorconfig` at the repo root; Python entries in `.gitignore`.
+- ADR 0014.
+
+### Changed
+- Requirements §11: Python 3.11 → 3.12 with uv — in both the `.docx` and `requirements.md`.
+- `CLAUDE.md` — build/test/run commands and conventions; `docs/architecture.md` layout;
+  `docs/roadmap.md` — skeleton done.
+
+### Verified
+- `dotnet build` (0 warnings, 0 errors), `dotnet test` (2 passed), app window opens with title
+  "HandMouse".
+- `uv run pytest` (4 passed), `ruff check` and `ruff format --check` clean, mediapipe / cv2 / websockets
+  import.
+
+### Decided
+- ADR 0014 — Python 3.12 + uv, Avalonia 12.2.1, .NET 10 pinned, skeleton only; `.slnx`, central package
+  management, warnings as errors, xunit.v3 on Microsoft.Testing.Platform, `opencv-contrib-python` only.
+
 ## 2026-12-05 (discussion of open questions, part 2)
 
 ### Added

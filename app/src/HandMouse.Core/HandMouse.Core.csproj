@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- UI-independent logic: gesture dispatch, explorer model, settings, IPC client (ADR 0004). -->
+</Project>

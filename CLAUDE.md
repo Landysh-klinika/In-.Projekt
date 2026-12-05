@@ -8,7 +8,7 @@ Guidance for Claude Code when working in this repository.
 hand gestures in front of a webcam. Version 0: one PC, one user, no server, no accounts.
 
 - Main app: C# (.NET 10), AvaloniaUI, MVVM (CommunityToolkit.Mvvm).
-- Gesture service: Python 3.11, MediaPipe, OpenCV — a local child process of the main app.
+- Gesture service: Python 3.12 (uv), MediaPipe, OpenCV — a local child process of the main app.
 - Link between them: WebSocket on localhost, JSON messages.
 - Target OS: Windows 10/11 first; keep the code portable to Linux/macOS.
 
@@ -16,8 +16,28 @@ Code name `HandMouse`. Layout (ADR 0004): `app/` — C# solution (`HandMouse.App
 `HandMouse.Core.Tests`); `gesture-service/` — Python package with pytest tests. Tests: xUnit + pytest,
 gesture tests on recorded landmark JSON — never on stored images/video (ADR 0005).
 
-Status: documentation only, no code yet. Build / run / test commands will be added here once the
-project skeleton exists.
+Status: project skeleton (Stage 0). Versions and tooling: ADR 0014.
+
+## Commands
+
+C# (run in `app/`; .NET SDK pinned by `global.json`, tests on Microsoft.Testing.Platform):
+```
+dotnet build                                  # warnings are errors
+dotnet test
+dotnet run --project src/HandMouse.App        # opens the main window
+```
+
+Python (run in `gesture-service/`):
+```
+uv sync                                       # .venv + dependencies from uv.lock
+uv run pytest
+uv run ruff check . ; uv run ruff format --check .
+uv run python -m gesture_service --port 8765
+```
+
+Conventions: package versions only in `app/Directory.Packages.props` (no `Version=` in csproj);
+shared build settings in `app/Directory.Build.props`; Python deps via `uv add` (never pip). OpenCV
+package is `opencv-contrib-python` only — never add `opencv-python` (conflicting `cv2`).
 
 ## Documentation map
 

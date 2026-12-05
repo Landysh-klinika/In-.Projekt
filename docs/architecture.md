@@ -77,14 +77,14 @@ Full specification: [protocol.md](protocol.md) (ADR 0008). The service is the We
 
 ```
 app/
-  HandMouse.sln
+  HandMouse.slnx            (+ global.json, Directory.Build.props, Directory.Packages.props)
   src/
     HandMouse.App/          Avalonia UI
     HandMouse.Core/         UI-independent logic (gesture dispatch, explorer model, settings, IPC client)
   tests/
     HandMouse.Core.Tests/   xUnit
 gesture-service/
-  pyproject.toml
+  pyproject.toml            (+ uv.lock, .python-version = 3.12)
   gesture_service/          Python package
   tests/                    pytest, landmark fixtures in tests/fixtures/
 docs/

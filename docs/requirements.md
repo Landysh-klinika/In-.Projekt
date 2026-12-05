@@ -217,7 +217,7 @@ Recommended stack:
 | DOCX viewing | Conversion DOCX → HTML (DocumentFormat.OpenXml) → PDF (printed via WebView2) → viewed with PDFium (ADR 0010) |
 | Video and audio | LibVLCSharp |
 | Embedded browser (TikTok) | Microsoft Edge WebView2 (Windows) behind an abstraction; Linux/macOS implementations later (ADR 0009) |
-| Gesture recognition | Python 3.11, MediaPipe Hands / Gesture Recognizer, OpenCV |
+| Gesture recognition | Python 3.12 (dependencies managed with uv), MediaPipe Hands / Gesture Recognizer, OpenCV (ADR 0014) |
 | C# ↔ Python link | WebSocket on localhost, JSON |
 | Python service build | PyInstaller |
 | Mouse emulation | OS system APIs (SendInput on Windows) |

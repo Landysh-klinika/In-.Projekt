@@ -7,7 +7,7 @@
 ## Stage 0 — Project setup
 - [x] Documentation skeleton, `CLAUDE.md`
 - [x] Resolve Q1 (repository layout, ADR 0004), Q8 (testing approach, ADR 0005)
-- [ ] Solution / project skeleton for the C# app and the Python service
+- [x] Solution / project skeleton for the C# app and the Python service (ADR 0014)
 
 ## Stage 1 — Gesture service (mandatory gestures)
 - [x] Resolve Q3 (classification, ADR 0006), Q5 (IPC protocol, ADR 0008), Q6 (debounce location, ADR 0007)
