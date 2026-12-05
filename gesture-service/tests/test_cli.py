@@ -1,19 +1,19 @@
 from gesture_service import DEFAULT_PORT, PROTOCOL_VERSION
-from gesture_service.__main__ import main, parse_args
+from gesture_service.__main__ import parse_args
 
 
 def test_protocol_version_matches_protocol_document():
     assert PROTOCOL_VERSION == 1
 
 
-def test_default_port():
-    assert parse_args([]).port == DEFAULT_PORT == 8765
+def test_defaults():
+    args = parse_args([])
+    assert args.port == DEFAULT_PORT == 8765
+    assert not args.fake
+    assert not args.autostart
+    assert args.model is None
 
 
-def test_port_argument():
-    assert parse_args(["--port", "9000"]).port == 9000
-
-
-def test_main_runs(capsys):
-    assert main(["--port", "9001"]) == 0
-    assert "port 9001" in capsys.readouterr().out
+def test_flags():
+    args = parse_args(["--port", "9000", "--fake", "--autostart"])
+    assert (args.port, args.fake, args.autostart) == (9000, True, True)

@@ -11,6 +11,91 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-05 (static gestures by landmark rules)
+
+### Added
+- `gesture_service/rules.py` — open palm / like / dislike from landmarks, scale-invariant, confidence 0..1.
+- `gesture_service/tools/diagnose.py` — scripted live test (prompts in the terminal) + landmark
+  recorder; replays a session through `GestureFilter`.
+- `gesture_service/models/hand_landmarker.task` (extracted from the pinned bundle; SHA-256 in
+  `models/README.md`).
+- `tests/fixtures/session1_static.jsonl` — recorded live session (landmarks only) + regression test;
+  tests for rules and handedness. 63 tests in total.
+- ADR 0018.
+
+### Changed
+- `recognizer.py` — MediaPipe Hand Landmarker instead of Gesture Recognizer; gestures from rules;
+  handedness label swapped to the real hand.
+- `worker.py` — debug log shows hand, rule gesture, score and palm size on change.
+- `tools/monitor.py` — timestamps on every line.
+- ADR 0006 and 0016 marked as partly superseded by 0018; `docs/architecture.md`, `docs/roadmap.md`,
+  `CLAUDE.md` updated.
+
+### Removed
+- `gesture_service/models/gesture_recognizer.task` (never committed).
+
+### Verified
+- Live test 2 (90 s): hand seen 19 times, no gesture fired. Diagnostic run: raw labels correct, but the
+  hand was found only for ~0.3 s in 60 s.
+- Detection variants (VIDEO 640×480 / VIDEO square / IMAGE): ~47 % of frames each — the square-frame
+  hypothesis was wrong; the weak part was the built-in classifier (mostly `None`).
+- Scripted test (683 frames, 14.6 FPS with 3 classifiers): hands found ~100 %; handedness swapped;
+  built-in classifier would fire 2/6 gestures, landmark rules 6/6 with no false gestures
+  (rules tuned on the same recording — second session still needed).
+- Service with Hand Landmarker on the camera: opens, processes frames, releases the camera
+  (frame dark again — brightness 17/255, 7.5 FPS, as in ADR 0017).
+
+### Decided
+- ADR 0018 — static gestures by landmark rules, Hand Landmarker model only, handedness swap,
+  session recording kept as a fixture.
+
+## 2026-12-05 (camera re-measurement)
+
+### Verified
+- Normal light, laptop webcam: raw capture DirectShow 29.4 FPS (opens in 1.2 s), MSMF 29.9 FPS
+  (opens in 2.9 s); full service pipeline 29.8–29.9 FPS for 60 s; camera released after disconnect.
+- Live gesture test: no hand appeared in the frame during the 60 s window (the test started before the
+  owner had read the instructions) — gesture recognition with a real hand is still unverified.
+
+### Decided
+- ADR 0017 — DirectShow camera backend on Windows (resolves Q12); FPS drop in darkness handled as
+  low light.
+
+### Changed
+- `docs/decisions/README.md` — Q12 removed; `docs/roadmap.md` — live gesture check added to step 4 list.
+
+## 2026-12-05 (gesture service, stage 1 steps 1–2)
+
+### Added
+- `gesture-service/gesture_service/`: `protocol.py`, `server.py`, `service.py`, `worker.py`,
+  `camera.py`, `recognizer.py`, `gesture_filter.py`, `fake.py`, `tools/monitor.py`.
+- `gesture-service/gesture_service/models/gesture_recognizer.task` — MediaPipe model float16 v1
+  (8.4 MB, SHA-256 in `models/README.md`).
+- `docs/protocol-examples/` — one JSON example per message type, used by contract tests.
+- Tests: protocol, contract, gesture filter, fake keys, server/service over a real WebSocket,
+  recognizer on synthetic frames — 53 tests.
+- ADR 0016; open question Q12 (camera backend on Windows).
+
+### Changed
+- `__main__.py` — real CLI: `--fake`, `--autostart`, `--model`, `--log-level`.
+- `docs/protocol.md` — one client (close code 4001), initial state "stopped", invalid messages
+  ignored, camera released on disconnect, once-per-hold.
+- `docs/architecture.md` (service modules), `docs/roadmap.md` (steps), `CLAUDE.md`,
+  `gesture-service/README.md` (commands).
+
+### Verified
+- `uv run pytest` — 53 passed; ruff check / format clean.
+- Fake mode end to end: monitor client received hello, status, swipe, like, heart and a zoom session.
+- Camera mode on the laptop webcam: camera opened on `control:start`, frames processed, camera
+  released after the client disconnected. Measured only 7.5–8.9 FPS — the frame was dark (lens
+  shutter closed, poor light). Raw capture: DirectShow 7.5 FPS, Media Foundation 30 FPS → Q12,
+  to be re-measured in normal light.
+- Live gesture recognition with a real hand not verified yet.
+
+### Decided
+- ADR 0016 — model in the repository (pinned v1), recognition thread + asyncio, keyboard fake mode,
+  steps 1–2 first, static gestures fire once per hold.
+
 ## 2026-12-05 (line endings)
 
 ### Added

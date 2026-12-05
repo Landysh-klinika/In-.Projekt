@@ -57,9 +57,28 @@ Pipeline per frame (target ≥ 15 FPS at 640×480, `REQ §1.1`):
 4. Apply confidence threshold (default 0.7), hold time (≥ 0.5 s for static), cooldown (1 s per gesture).
 5. Emit event over WebSocket.
 
-Classification method — hybrid: MediaPipe Gesture Recognizer for palm / like / dislike, own landmark
-rules for swipes, frame, heart and optional gestures (ADR 0006). Threshold, hold time and cooldown are
-applied in the service using values from the app's `config` message (ADR 0007).
+Modules (`gesture-service/gesture_service/`, ADR 0016):
+
+| Module | Role |
+|--------|------|
+| `__main__.py` | CLI (`--port`, `--fake`, `--autostart`, `--model`), wiring |
+| `server.py` | WebSocket server, one client, thread-safe `publish` |
+| `service.py` | Handles `config` / `control` / `list_cameras`, connect / disconnect |
+| `protocol.py` | Message builders and parser of app messages |
+| `worker.py` | Recognition thread: camera → recognizer → filter → messages, `status` |
+| `camera.py` | OpenCV capture, mirrored RGB frames, camera errors |
+| `recognizer.py` | MediaPipe Hand Landmarker (VIDEO mode) → `HandObservation` (real hand, landmarks, rule gesture) |
+| `rules.py` | Landmark rules: open palm, like, dislike (ADR 0018) |
+| `gesture_filter.py` | Threshold, hold time (once per hold), cooldown, enabled list |
+| `fake.py` | Keyboard backend for `--fake` |
+| `tools/monitor.py` | Dev client that prints all messages |
+| `tools/diagnose.py` | Scripted live test of static gestures + landmark recorder for fixtures |
+| `models/` | `hand_landmarker.task` (pinned, in git) |
+
+Classification: MediaPipe Hand Landmarker finds hands and 21 landmarks; static gestures (palm, like,
+dislike) are classified by our landmark rules (ADR 0018); swipes, frame and heart will use the same
+landmarks. Threshold, hold time and cooldown are applied in the service using values from the app's
+`config` message (ADR 0007).
 
 ## 4. IPC protocol (WebSocket, JSON)
 

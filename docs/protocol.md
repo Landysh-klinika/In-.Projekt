@@ -9,7 +9,12 @@
 - WebSocket, text frames, one JSON object per frame, UTF-8.
 - The **service is the server**, bound to `127.0.0.1` only. The app starts the service process with
   `--port <n>` (setting, default 8765) and connects as a client, retrying while the service starts.
-- On connect the service sends `hello`; the app checks `protocol_version` and sends `config`.
+- Only one client at a time; a second connection is closed with code **4001** ("another client is
+  connected").
+- On connect the service sends `hello` and the current `status`; the app checks `protocol_version`
+  and sends `config`. Recognition is **stopped** until the app sends `control: start`.
+- Invalid app messages are logged and ignored; the connection stays open.
+- When the app disconnects, recognition stops and the camera is released.
 - If the connection drops, the app restarts the service (max 3 attempts), then shows an error with a
   manual restart button (`REQ §1.3`).
 - The service exits when the app process exits (`REQ §1.2`).
@@ -35,6 +40,7 @@ right (as in a mirror), `y` grows downwards.
 
 ### `gesture` — a fired discrete gesture
 Sent only after threshold, hold time, cooldown and the enabled list are applied (ADR 0007).
+A static gesture fires once per hold; to repeat it, the user releases and shows it again (ADR 0016).
 ```json
 { "type": "gesture", "timestamp": 1764950400123, "gesture": "thumbs_up", "hand": "right",
   "confidence": 0.92, "position": { "x": 0.51, "y": 0.42 } }

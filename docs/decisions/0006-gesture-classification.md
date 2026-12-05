@@ -1,6 +1,6 @@
 # 0006. Gesture classification method
 
-- **Status:** Accepted
+- **Status:** Accepted; the built-in classifier part is superseded by 0018
 - **Date:** 2026-12-05
 - **Related:** Q3, 0007, REQ Gesture mapping, §1.2
 

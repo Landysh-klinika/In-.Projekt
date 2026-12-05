@@ -19,7 +19,7 @@ Rules:
 | [0003](0003-git-workflow.md) | Git workflow | Accepted | 2026-12-05 |
 | [0004](0004-repository-layout-and-naming.md) | Repository layout and naming (resolves Q1) | Accepted | 2026-12-05 |
 | [0005](0005-testing-approach.md) | Testing approach (resolves Q8) | Accepted | 2026-12-05 |
-| [0006](0006-gesture-classification.md) | Gesture classification method (resolves Q3) | Accepted | 2026-12-05 |
+| [0006](0006-gesture-classification.md) | Gesture classification method (resolves Q3) | Accepted, built-in classifier part superseded by 0018 | 2026-12-05 |
 | [0007](0007-gesture-debounce-in-service.md) | Hold time, cooldown and threshold in the service (resolves Q6) | Accepted | 2026-12-05 |
 | [0008](0008-ipc-protocol.md) | IPC protocol, continuous zoom (resolves Q5) | Accepted | 2026-12-05 |
 | [0009](0009-webview2-for-tiktok.md) | Edge WebView2 for TikTok (resolves Q4) | Accepted | 2026-12-05 |
@@ -29,6 +29,9 @@ Rules:
 | [0013](0013-camera-listing-by-service.md) | Camera list provided by the service (resolves Q11) | Accepted | 2026-12-05 |
 | [0014](0014-project-skeleton-tooling.md) | Project skeleton tooling and versions | Accepted | 2026-12-05 |
 | [0015](0015-line-endings.md) | LF line endings enforced with .gitattributes | Accepted | 2026-12-05 |
+| [0016](0016-gesture-service-structure.md) | Gesture service structure: model, threads, fake mode, hold behaviour | Accepted, model file superseded by 0018 | 2026-12-05 |
+| [0017](0017-camera-backend-directshow.md) | DirectShow camera backend on Windows (resolves Q12) | Accepted | 2026-12-05 |
+| [0018](0018-static-gestures-by-landmark-rules.md) | Static gestures by landmark rules; Hand Landmarker only | Accepted | 2026-12-05 |
 
 ## Open questions
 

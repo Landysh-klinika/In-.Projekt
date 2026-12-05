@@ -11,10 +11,14 @@
 
 ## Stage 1 — Gesture service (mandatory gestures)
 - [x] Resolve Q3 (classification, ADR 0006), Q5 (IPC protocol, ADR 0008), Q6 (debounce location, ADR 0007)
-- [ ] Camera capture, error on unavailable camera (`REQ §1.1`)
-- [ ] Hand landmarks, mandatory gestures 1–7 (`REQ` Gesture mapping, `§1.2`)
-- [ ] WebSocket server and message format (`§1.3`)
-- [ ] Low-light warning (`§1.5`)
+- [x] Step 1: protocol module, WebSocket server, fake keyboard mode, monitor tool (ADR 0016)
+- [x] Step 2: camera capture, MediaPipe, open palm / like / dislike, threshold / hold / cooldown
+  (`REQ §1.1`, `§1.2`)
+- [ ] Step 3: swipes, heart, frame zoom; landmark fixture recorder (ADR 0005, 0006)
+- [ ] Step 4: low-light warning (`§1.5`), camera list (ADR 0013), preview window (ADR 0011),
+  low light also judged by FPS (ADR 0017), exit when the parent app process dies
+- [x] Live check of palm / like / dislike with a real hand — scripted test, 6/6 with rules (ADR 0018)
+- [ ] Confirm the rules on a second recorded session (another time / lighting / person)
 
 ## Stage 2 — Main application core
 - [ ] Shell, settings JSON (`§9`), themes (`§8`), camera list from the service (ADR 0013)
