@@ -35,6 +35,8 @@ uv run ruff check . ; uv run ruff format --check .
 uv run python -m gesture_service --port 8765
 ```
 
+Line endings: LF everywhere, enforced by `.gitattributes` (ADR 0015).
+
 Conventions: package versions only in `app/Directory.Packages.props` (no `Version=` in csproj);
 shared build settings in `app/Directory.Build.props`; Python deps via `uv add` (never pip). OpenCV
 package is `opencv-contrib-python` only — never add `opencv-python` (conflicting `cv2`).

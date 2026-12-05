@@ -11,6 +11,25 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-05 (line endings)
+
+### Added
+- `.gitattributes` — LF for all text files, CRLF for `*.bat` / `*.cmd` / `*.ps1`, binary for documents,
+  images, media and model files.
+- ADR 0015.
+
+### Changed
+- Working copies of 9 files with CRLF or mixed endings (Avalonia template files, `.gitignore`) converted
+  to LF; repository content unchanged.
+- `CLAUDE.md` — line-ending rule.
+
+### Verified
+- `git ls-files --eol`: all text files LF in index and working copy.
+- `dotnet build` (0 warnings), `dotnet test` (2 passed), `uv run pytest` (4 passed), ruff clean.
+
+### Decided
+- ADR 0015 — LF line endings enforced with `.gitattributes`.
+
 ## 2026-12-05 (project skeleton)
 
 ### Added

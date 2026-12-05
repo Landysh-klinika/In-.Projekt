@@ -28,6 +28,7 @@ Rules:
 | [0012](0012-pan-during-frame-gesture.md) | Panning during the frame gesture (resolves Q10) | Accepted | 2026-12-05 |
 | [0013](0013-camera-listing-by-service.md) | Camera list provided by the service (resolves Q11) | Accepted | 2026-12-05 |
 | [0014](0014-project-skeleton-tooling.md) | Project skeleton tooling and versions | Accepted | 2026-12-05 |
+| [0015](0015-line-endings.md) | LF line endings enforced with .gitattributes | Accepted | 2026-12-05 |
 
 ## Open questions
 
