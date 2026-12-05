@@ -17,6 +17,16 @@ Rules:
 | [0001](0001-documentation-structure.md) | Documentation structure | Accepted | 2026-12-05 |
 | [0002](0002-language-policy.md) | Language policy | Accepted | 2026-12-05 |
 | [0003](0003-git-workflow.md) | Git workflow | Accepted | 2026-12-05 |
+| [0004](0004-repository-layout-and-naming.md) | Repository layout and naming (resolves Q1) | Accepted | 2026-12-05 |
+| [0005](0005-testing-approach.md) | Testing approach (resolves Q8) | Accepted | 2026-12-05 |
+| [0006](0006-gesture-classification.md) | Gesture classification method (resolves Q3) | Accepted | 2026-12-05 |
+| [0007](0007-gesture-debounce-in-service.md) | Hold time, cooldown and threshold in the service (resolves Q6) | Accepted | 2026-12-05 |
+| [0008](0008-ipc-protocol.md) | IPC protocol, continuous zoom (resolves Q5) | Accepted | 2026-12-05 |
+| [0009](0009-webview2-for-tiktok.md) | Edge WebView2 for TikTok (resolves Q4) | Accepted | 2026-12-05 |
+| [0010](0010-docx-rendering.md) | DOCX rendering via HTML and PDF (resolves Q2) | Accepted | 2026-12-05 |
+| [0011](0011-camera-preview-in-service.md) | Camera preview window shown by the service (resolves Q9) | Accepted | 2026-12-05 |
+| [0012](0012-pan-during-frame-gesture.md) | Panning during the frame gesture (resolves Q10) | Accepted | 2026-12-05 |
+| [0013](0013-camera-listing-by-service.md) | Camera list provided by the service (resolves Q11) | Accepted | 2026-12-05 |
 
 ## Open questions
 
@@ -25,11 +35,4 @@ and is removed from this list.
 
 | ID | Question | Options on the table | Needed before |
 |----|----------|----------------------|---------------|
-| Q1 | Repository layout | (a) `src/App` + `src/GestureService` + `tests/` (proposed in architecture.md); (b) two top-level folders `app/` and `gesture-service/`; (c) separate repositories | First code |
-| Q2 | DOCX rendering (`REQ §11`) | (a) LibreOffice headless → PDF → PDFium (exact layout, but large dependency in installer); (b) simplified render via DocumentFormat.OpenXml (light, loses layout fidelity); (c) other converter library | Document viewer |
-| Q3 | Gesture classification method | (a) MediaPipe Gesture Recognizer built-ins (thumb up/down, open palm…) + rule-based for heart/frame/swipe; (b) fully rule-based on landmarks; (c) custom-trained classifier on landmarks | Gesture service |
-| Q4 | WebView for TikTok (`REQ §4`) | (a) CefGlue-based WebView for Avalonia (cross-platform, heavy); (b) native WebView2 on Windows behind an abstraction; (c) Avalonia's own WebView component (check license) | TikTok section |
-| Q5 | IPC protocol details | Message types, gesture names, coordinate system, control/status messages, port handshake — see architecture.md §4 | Gesture service + app integration |
-| Q6 | Where hold time / cooldown are enforced | (a) Python service only; (b) C# app only; (c) service detects, app debounces | Gesture service |
-| Q7 | Installer tooling (`REQ §10`) | (a) Inno Setup; (b) WiX; (c) Velopack (installer + updates) | Release |
-| Q8 | Testing approach | Unit tests for C# logic (xUnit/NUnit) and Python classifiers (pytest); recorded landmark sequences as fixtures for gestures | First code |
+| Q7 | Installer tooling (`REQ §10`) | (a) Inno Setup; (b) WiX; (c) Velopack (installer + updates). Deferred by the owner until the packaging stage. Must also install the WebView2 runtime if missing (ADR 0009) | Release |

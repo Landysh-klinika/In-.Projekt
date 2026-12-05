@@ -11,7 +11,54 @@ Entry format:
 - What was done (files) — why.
 ```
 
-## 2026-12-05
+## 2026-12-05 (discussion of open questions, part 2)
+
+### Added
+- ADR 0009–0013 in `docs/decisions/`.
+- `docs/protocol.md` — `list_cameras` / `cameras` messages; panning via `zoom.center`; preview note.
+
+### Changed
+- Requirements §11 (stack): embedded browser → WebView2 behind an abstraction; DOCX viewing →
+  DOCX → HTML → PDF. Applied to both `docx/ТЗ — Беспроводная мышь из ручек.docx` and
+  `docs/requirements.md`.
+- `docs/architecture.md`, `docs/roadmap.md` — follow ADR 0009–0013.
+- `docs/decisions/README.md` — index updated; Q2, Q4, Q9, Q10, Q11 removed; Q7 marked deferred.
+
+### Decided
+- ADR 0009 — Edge WebView2 for TikTok behind a browser abstraction (CefGlue risk: no H.264 in standard
+  builds, +150–200 MB); overlay as a separate topmost window.
+- ADR 0010 — DOCX shown via DOCX → HTML → PDF (WebView2 print) → PDFium; one viewer for PDF and DOCX.
+- ADR 0011 — camera preview is an OpenCV window of the service; frames never leave its process.
+- ADR 0012 — zoomed image is panned by moving the frame gesture (`zoom.center`).
+- ADR 0013 — camera list comes from the service (`list_cameras` / `cameras`).
+- Q7 (installer) deferred by the owner until the packaging stage.
+
+## 2026-12-05 (discussion of open questions)
+
+### Added
+- ADR 0004–0008 in `docs/decisions/`.
+- `docs/protocol.md` — WebSocket protocol baseline, protocol_version 1.
+- Open questions Q9 (camera preview), Q10 (panning a zoomed image), Q11 (camera listing).
+
+### Changed
+- `docs/architecture.md` — repository layout, classification method and protocol sections now follow
+  the ADRs.
+- `docs/roadmap.md` — Q1, Q3, Q5, Q6, Q8 marked resolved; dependencies on Q9, Q10 noted.
+- `docs/decisions/README.md` — index updated; Q1, Q3, Q5, Q6, Q8 removed from open questions.
+- `CLAUDE.md` — code name, layout, testing rules, link to `protocol.md`.
+
+### Decided
+- ADR 0004 — layout by component: `app/` (C# solution) and `gesture-service/` (Python); code name
+  `HandMouse`; logic separated into `HandMouse.Core`.
+- ADR 0005 — standard testing: xUnit + pytest, gesture tests on recorded landmark JSON (no images),
+  protocol contract tests, fake gesture service.
+- ADR 0006 — hybrid gesture classification: MediaPipe Gesture Recognizer for palm / like / dislike,
+  own landmark rules for the rest.
+- ADR 0007 — threshold, hold time and cooldown are enforced in the service; settings sent via `config`.
+- ADR 0008 — protocol baseline (service is the WebSocket server, app passes `--port`) and continuous
+  zoom for the "frame" gesture.
+
+## 2026-12-05 (documentation setup)
 
 ### Added
 - `CLAUDE.md` — working rules for Claude Code: project summary, git rules, documentation rules,

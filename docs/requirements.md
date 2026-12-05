@@ -214,9 +214,9 @@ Recommended stack:
 | UI framework | AvaloniaUI (cross-platform) |
 | UI architecture | MVVM (CommunityToolkit.Mvvm) |
 | PDF viewing | PDFium (Docnet.Core) |
-| DOCX viewing | Conversion to PDF (LibreOffice headless) or simplified rendering via DocumentFormat.OpenXml |
+| DOCX viewing | Conversion DOCX → HTML (DocumentFormat.OpenXml) → PDF (printed via WebView2) → viewed with PDFium (ADR 0010) |
 | Video and audio | LibVLCSharp |
-| Embedded browser (TikTok) | WebView for Avalonia (CefGlue) |
+| Embedded browser (TikTok) | Microsoft Edge WebView2 (Windows) behind an abstraction; Linux/macOS implementations later (ADR 0009) |
 | Gesture recognition | Python 3.11, MediaPipe Hands / Gesture Recognizer, OpenCV |
 | C# ↔ Python link | WebSocket on localhost, JSON |
 | Python service build | PyInstaller |

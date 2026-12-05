@@ -12,6 +12,10 @@ hand gestures in front of a webcam. Version 0: one PC, one user, no server, no a
 - Link between them: WebSocket on localhost, JSON messages.
 - Target OS: Windows 10/11 first; keep the code portable to Linux/macOS.
 
+Code name `HandMouse`. Layout (ADR 0004): `app/` — C# solution (`HandMouse.App`, `HandMouse.Core`,
+`HandMouse.Core.Tests`); `gesture-service/` — Python package with pytest tests. Tests: xUnit + pytest,
+gesture tests on recorded landmark JSON — never on stored images/video (ADR 0005).
+
 Status: documentation only, no code yet. Build / run / test commands will be added here once the
 project skeleton exists.
 
@@ -22,6 +26,7 @@ project skeleton exists.
 | `docx/ТЗ — Беспроводная мышь из ручек.docx` | Original requirements (Russian) — source of truth |
 | `docs/requirements.md` | English copy of the requirements; cite as `REQ §N.N` |
 | `docs/architecture.md` | Architecture (draft) |
+| `docs/protocol.md` | WebSocket protocol between app and gesture service (ADR 0008) |
 | `docs/roadmap.md` | Stage plan and progress |
 | `docs/CHANGELOG.md` | Log of all actions and changes |
 | `docs/decisions/` | ADRs (one per decision), index, open questions |

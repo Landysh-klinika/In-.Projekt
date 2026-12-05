@@ -33,10 +33,10 @@ The system consists of two local processes on the user's computer:
 | Shell / navigation | Switch between Explorer, Viewer, TikTok sections | §2, §3, §4 |
 | Gesture input | WebSocket client, message parsing, mapping gesture → command for the active section | §1.3 |
 | Explorer | Folder listing, selection model, grid/list, sorting, filter, thumbnails + cache | §2 |
-| Viewers | PDF/DOCX, images, video/audio | §3 |
-| TikTok | WebView with TikTok feed, gesture → DOM actions via selectors from a config file | §4 |
+| Viewers | PDF and DOCX (DOCX → HTML → PDF, ADR 0010), images with zoom/pan (ADR 0012), video/audio | §3 |
+| TikTok | Browser abstraction, WebView2 on Windows (ADR 0009); gesture → DOM actions via selectors from a config file | §4 |
 | System actions | Screenshot, shutdown (optional), mouse emulation (optional) | §5, §6 |
-| Overlay / feedback | Recognition indicator, last gesture, camera preview, help screen, themes | §8 |
+| Overlay / feedback | Separate transparent topmost overlay window for the indicator and last gesture (ADR 0009); help screen, themes. Camera preview is a service window (ADR 0011) | §8 |
 | Settings | Load/save JSON in the user's folder | §9 |
 
 UI pattern: MVVM with CommunityToolkit.Mvvm. Every gesture-driven action must also be reachable by
@@ -57,7 +57,9 @@ Pipeline per frame (target ≥ 15 FPS at 640×480, `REQ §1.1`):
 4. Apply confidence threshold (default 0.7), hold time (≥ 0.5 s for static), cooldown (1 s per gesture).
 5. Emit event over WebSocket.
 
-Classification method — *(open, Q3)*.
+Classification method — hybrid: MediaPipe Gesture Recognizer for palm / like / dislike, own landmark
+rules for swipes, frame, heart and optional gestures (ADR 0006). Threshold, hold time and cooldown are
+applied in the service using values from the app's `config` message (ADR 0007).
 
 ## 4. IPC protocol (WebSocket, JSON)
 
@@ -67,24 +69,29 @@ Base format from `REQ §1.3`:
 { "gesture": "like", "hand": "right", "confidence": 0.92, "timestamp": 1764950400123, "position": { "x": 0.51, "y": 0.42 } }
 ```
 
-Details to be fixed in a dedicated ADR before implementation *(open, Q5)*: message type field,
-gesture name list, coordinate system (normalized 0..1 vs pixels), timestamp units, cursor-stream
-message, control messages (start/stop recognition, apply settings), status messages (no hand,
-low light, camera error), port selection and handshake.
+Full specification: [protocol.md](protocol.md) (ADR 0008). The service is the WebSocket server on
+`127.0.0.1`; the app connects with the port it passed via `--port`. Message types: `hello`, `gesture`,
+`zoom` (continuous frame zoom), `cursor`, `status` (service → app); `config`, `control` (app → service).
 
-## 5. Repository layout *(open, Q1)*
-
-Proposed:
+## 5. Repository layout (ADR 0004)
 
 ```
-/                      repo root (CLAUDE.md, README.md)
-├─ docs/               documentation (this folder)
-├─ docx/               original requirements (.docx)
-├─ src/
-│  ├─ App/             C# Avalonia application
-│  └─ GestureService/  Python recognition service
-└─ tests/              C# and Python tests
+app/
+  HandMouse.sln
+  src/
+    HandMouse.App/          Avalonia UI
+    HandMouse.Core/         UI-independent logic (gesture dispatch, explorer model, settings, IPC client)
+  tests/
+    HandMouse.Core.Tests/   xUnit
+gesture-service/
+  pyproject.toml
+  gesture_service/          Python package
+  tests/                    pytest, landmark fixtures in tests/fixtures/
+docs/
+docx/
 ```
+
+Testing approach: ADR 0005 (unit tests, landmark fixtures, protocol contract tests, fake gesture service).
 
 ## 6. Non-functional constraints to keep in mind
 
