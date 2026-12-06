@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HandMouse.App.ViewModels"
+             xmlns:loc="using:HandMouse.App.Localization"
+             xmlns:views="using:HandMouse.App.Views"
+             x:Class="HandMouse.App.Views.ExplorerView"
+             x:DataType="vm:ExplorerViewModel">
+
+    <UserControl.Styles>
+        <!-- strong highlight: the selection must be visible from 1-2 m away (REQ §2.1) -->
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SystemControlHighlightAccentBrush}"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="ListBox.grid ListBoxItem">
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <!-- toolbar -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="16,10,16,6">
+            <TextBlock Text="{Binding Path}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"
+                       TextTrimming="PrefixCharacterEllipsis"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <ComboBox ItemsSource="{Binding ViewNames}" SelectedIndex="{Binding ViewIndex}" MinWidth="110"/>
+                <TextBlock Text="{loc:Tr Sort}" VerticalAlignment="Center" Opacity="0.7"/>
+                <ComboBox ItemsSource="{Binding SortNames}" SelectedIndex="{Binding SortIndex}" MinWidth="170"/>
+                <TextBlock Text="{loc:Tr Filter}" VerticalAlignment="Center" Opacity="0.7"/>
+                <ComboBox ItemsSource="{Binding FilterNames}" SelectedIndex="{Binding FilterIndex}" MinWidth="130"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid>
+            <!-- grid view -->
+            <ListBox x:Name="GridList" Classes="grid" IsVisible="{Binding IsGrid}"
+                     ItemsSource="{Binding Items}" SelectedIndex="{Binding SelectedIndex}"
+                     Background="Transparent" Padding="10,0">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:EntryViewModel">
+                        <StackPanel Width="{x:Static views:ExplorerView.TileWidth}" Spacing="6">
+                            <Border Height="120" CornerRadius="6" ClipToBounds="True">
+                                <Panel>
+                                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" IsVisible="{Binding HasThumbnail}"/>
+                                    <PathIcon Data="{Binding IconKey, Converter={x:Static views:IconConverter.Instance}}"
+                                              Width="56" Height="56" IsVisible="{Binding !HasThumbnail}"/>
+                                </Panel>
+                            </Border>
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextAlignment="Center"
+                                       HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- list view -->
+            <ListBox x:Name="LineList" IsVisible="{Binding !IsGrid}"
+                     ItemsSource="{Binding Items}" SelectedIndex="{Binding SelectedIndex}"
+                     Background="Transparent" Padding="10,0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:EntryViewModel">
+                        <Grid ColumnDefinitions="32,*,140,160,90">
+                            <PathIcon Data="{Binding IconKey, Converter={x:Static views:IconConverter.Instance}}" Width="22" Height="22"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="{Binding KindText}" Opacity="0.7" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="3" Text="{Binding ModifiedText}" Opacity="0.7" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="4" Text="{Binding SizeText}" Opacity="0.7" TextAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <TextBlock Text="{Binding EmptyText}" FontSize="20" Opacity="0.7"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       IsVisible="{Binding EmptyText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <!-- short notices: "This is the root folder", "No access to the folder" -->
+            <Border VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,12,0,0" Padding="16,8"
+                    CornerRadius="8" Background="#E6303036"
+                    IsVisible="{Binding Toast, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding Toast}" Foreground="White" FontSize="16"/>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

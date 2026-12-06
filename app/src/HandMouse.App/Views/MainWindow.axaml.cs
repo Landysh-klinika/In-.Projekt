@@ -1,5 +1,7 @@
 using System;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using HandMouse.App.ViewModels;
 
 namespace HandMouse.App.Views;
@@ -29,5 +31,15 @@ public partial class MainWindow : Window
             _settings.Closed += (_, _) => _settings = null;
             _settings.Show(this);
         };
+
+        // Arrows / Enter / Backspace drive the page model (same as gestures, REQ §2.1), except while
+        // a combo box or text box needs them.
+        AddHandler(KeyDownEvent, (_, e) =>
+        {
+            if (e.Source is ComboBox or ComboBoxItem or TextBox)
+                return;
+            if (e.KeyModifiers == KeyModifiers.None && viewModel.HandleKey(e.Key))
+                e.Handled = true;
+        }, RoutingStrategies.Tunnel);
     }
 }

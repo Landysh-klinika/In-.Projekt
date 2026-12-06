@@ -35,6 +35,15 @@ public partial class OverlayViewModel : ViewModelBase
         };
         app.PropertyChanged += (_, e) =>
         {
+            if (e.PropertyName == nameof(AppController.NoticeAt))
+            {
+                GestureIcon = "";
+                GestureName = app.Notice;
+                GestureVisible = true;
+                _hideGesture.Stop();
+                _hideGesture.Start();
+            }
+
             if (e.PropertyName == nameof(AppController.LastGestureAt) && app.LastGesture is not null)
             {
                 GestureIcon = GestureText.IconKey(app.LastGesture);

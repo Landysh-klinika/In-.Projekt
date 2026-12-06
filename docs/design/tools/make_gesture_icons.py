@@ -128,17 +128,20 @@ class Body:
 
     Outline variant: silhouette contour + details as 2px strokes.
     Filled variant: solid silhouette with details cut out as thin gaps.
+    Holes (e.g. a play triangle) are solid in the outline variant and cut out in the filled one.
     Anything drawn earlier is cleared around the silhouette (occlusion).
     """
 
-    def __init__(self, shapes, details=(), occlude=True):
+    def __init__(self, shapes, details=(), occlude=True, holes=()):
         self.shape = union(*shapes)
         self.details = list(details)
         self.occlude = occlude
+        self.holes = list(holes)
 
     def transformed(self, m):
         b = Body([], [xf(d, m) for d in self.details], self.occlude)
         b.shape = xf(self.shape, m)
+        b.holes = [xf(h, m) for h in self.holes]
         return b
 
 
@@ -175,10 +178,14 @@ def render(elements, variant):
                 out = diff(out, expand(sil, SW / 2 + GAP))
             if variant == "outline":
                 out = union(out, stroke(sil, SW), *[stroke(d, SW) for d in el.details])
+                if el.holes:
+                    out = union(out, *el.holes)
             else:
                 body = expand(sil, SW / 2)
                 for d in el.details:
                     body = diff(body, stroke(d, CUT))
+                for h in el.holes:
+                    body = diff(body, h)
                 out = union(out, body)
         elif isinstance(el, Line):
             s = stroke(el.path, el.w, el.cap)
@@ -337,6 +344,50 @@ def low_light():
     return [ring, Solid(half, knockout=False)] + dots
 
 
+# ---------- file types (file explorer) ----------
+def folder():
+    tab = rrect(2.5, 3.5, 10.5, 10.0, 1.5)
+    slope = closed((8.5, 3.5), (10.0, 3.5), (12.5, 6.5), (8.5, 6.5))
+    back = rrect(2.5, 6.5, 21.5, 20.0, 2.0)
+    return [Body([tab, slope, back], [line((2.5, 10.0), (21.5, 10.0))])]
+
+
+def document():
+    page = closed((5.0, 2.5), (14.0, 2.5), (19.0, 7.5), (19.0, 21.5), (5.0, 21.5))
+    fold = line((14.0, 2.5), (14.0, 7.5), (19.0, 7.5))
+    text = [
+        line((8.5, 12.0), (15.5, 12.0)),
+        line((8.5, 15.0), (15.5, 15.0)),
+        line((8.5, 18.0), (12.5, 18.0)),
+    ]
+    return [Body([page], [fold] + text)]
+
+
+def image():
+    frame = rrect(2.5, 4.0, 21.5, 20.0, 2.5)
+    sun = circle(16.0, 9.0, 1.75)
+    hills = line((2.5, 18.0), (9.0, 11.5), (14.5, 17.0), (16.5, 15.0), (20.0, 18.5))
+    return [Body([frame], [sun, hills])]
+
+
+def video():
+    frame = rrect(2.5, 4.5, 21.5, 19.5, 3.0)
+    play = closed((10.0, 8.75), (10.0, 15.25), (15.5, 12.0))
+    play = expand(play, 0.6)
+    return [Body([frame], holes=[play])]
+
+
+def audio():
+    heads = [Body([circle(7.5, 18.0, 3.0)], occlude=False)]
+    heads.append(Body([circle(17.5, 16.0, 3.0)], occlude=False))
+    stems = [
+        Line(line((10.5, 18.0), (10.5, 6.5)), knockout=False),
+        Line(line((20.5, 16.0), (20.5, 4.5)), knockout=False),
+    ]
+    beam = Solid(expand(closed((10.5, 5.5), (20.5, 3.5), (20.5, 6.5), (10.5, 8.5)), 0.5), False)
+    return heads + stems + [beam]
+
+
 ICONS = {
     "open_palm": lambda: [open_palm()],
     "swipe_left": lambda: swipe("left"),
@@ -351,6 +402,11 @@ ICONS = {
     "camera_off": camera_off,
     "hand_present": hand_present,
     "low_light": low_light,
+    "folder": folder,
+    "document": document,
+    "image": image,
+    "video": video,
+    "audio": audio,
 }
 
 
@@ -419,7 +475,7 @@ def main():
         '<ResourceDictionary xmlns="https://github.com/avaloniaui"',
         '                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">',
         "  <!--",
-        "    Gesture and state icons (alternative to emoji). See docs/design/gesture-icons.md.",
+        "    Gesture, state and file-type icons. See docs/design/gesture-icons.md.",
         "    24x24 design grid, single colour, even-odd fill: use with",
         '      <PathIcon Data="{StaticResource Icon.thumbs_up}" Width="24" Height="24" />',
         "    and the colour follows Foreground, so the icons work in light and dark themes.",

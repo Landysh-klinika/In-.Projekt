@@ -11,6 +11,40 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-06 (file explorer, stage 3)
+
+### Added
+- `HandMouse.Core/Explorer`: `ExplorerModel`, `IFileSystem` / `PhysicalFileSystem`, `SupportedFormats`,
+  `ViewerPlaylist`; settings `explorerView`, `explorerSort`, `explorerFilter`.
+- `HandMouse.App`: `ExplorerView` / `ExplorerViewModel` (grid with thumbnails, list with type / date /
+  size, toolbar, toasts), `ViewerView` / `ViewerViewModel` (placeholder), `PageViewModel`,
+  `Services/ThumbnailService` (disk cache), gesture routing (`AppController.GestureCommand`) and notices
+  on the overlay (`ShowNotice`).
+- 27 new UI strings (102 in total).
+- Tests: 18 explorer tests (navigation, no wrap, grid rows, list by 10, root, empty, no access, deleted
+  folder, vanished folder, filter / sort, playlist, real file system). 68 C# tests.
+- ADR 0024; open question Q13 (TikTok layout — owner's direction: give it a part of the screen).
+- File-type icons `Icon.folder`, `Icon.document`, `Icon.image`, `Icon.video`, `Icon.audio` (outline +
+  filled) from the icon session, added via the generator; existing icons unchanged; generator re-run
+  reproduces the files byte-for-byte.
+
+### Changed
+- Main window: explorer on the whole window (maximized), status bar at the bottom instead of the
+  status page.
+
+### Verified
+- `dotnet build` 0 warnings, `dotnet test` 68 passed.
+- Live, on a generated test folder (12 images, a broken image, a subfolder, pdf / mp4 / txt): 12
+  thumbnails created (256×170 JPEG, ~3 KB), none for the broken image; second start used the cache
+  (0 new files); the app exited cleanly. The owner's `settings.json` was changed for the test and
+  restored.
+- Owner's check of the running app: gesture / keyboard / mouse navigation, grid and list, sort,
+  filter, viewer placeholder, status bar, file-type icons — all correct.
+
+### Decided
+- ADR 0024 — explorer on the whole window with toolbar and status bar, disk thumbnail cache with a
+  500 MB limit, viewer placeholder until stage 4, view / sort / filter remembered in settings.
+
 ## 2026-12-06 (outline gesture icons)
 
 ### Added

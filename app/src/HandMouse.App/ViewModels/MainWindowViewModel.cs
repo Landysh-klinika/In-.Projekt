@@ -10,15 +10,21 @@ using HandMouse.Core.Service;
 
 namespace HandMouse.App.ViewModels;
 
-/// <summary>Shell state: service, camera, recognition toggle, last gesture (stage 2).</summary>
+/// <summary>
+/// Shell: the active page (explorer, viewer) in the whole window and a status bar with service,
+/// camera, recognition toggle and last gesture (ADR 0024). Routes gestures and keys to the page.
+/// </summary>
 public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly AppController _app;
     private readonly Localizer _loc = Localizer.Instance;
 
-    public MainWindowViewModel(AppController app)
+    public MainWindowViewModel(AppController app, ThumbnailService thumbnails)
     {
         _app = app;
+        Explorer = new ExplorerViewModel(app, thumbnails) { OpenFile = OpenViewer };
+        _currentPage = Explorer;
+        app.GestureCommand += message => CurrentPage.HandleGesture(message);
         app.PropertyChanged += OnAppChanged;
         app.Settings.Changed += (_, _) => Refresh();
         _loc.LanguageChanged += Refresh;
@@ -27,6 +33,25 @@ public partial class MainWindowViewModel : ViewModelBase
 
     /// <summary>Opens the settings window; set by the view.</summary>
     public Action? ShowSettings { get; set; }
+
+    public ExplorerViewModel Explorer { get; }
+
+    [ObservableProperty]
+    private PageViewModel _currentPage;
+
+    /// <summary>Keyboard from the window; true if the page used the key.</summary>
+    public bool HandleKey(Avalonia.Input.Key key) => CurrentPage.HandleKey(key);
+
+    private void OpenViewer(HandMouse.Core.Explorer.ViewerPlaylist playlist)
+    {
+        var viewer = new ViewerViewModel(playlist);
+        viewer.Closed = lastFile =>
+        {
+            CurrentPage = Explorer;
+            Explorer.ReturnFromViewer(lastFile);
+        };
+        CurrentPage = viewer;
+    }
 
     [ObservableProperty]
     private string _recognitionText = "";

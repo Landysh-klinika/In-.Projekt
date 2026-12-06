@@ -35,9 +35,10 @@
 - [x] Compare emoji with own vector gesture icons — outline icons chosen (ADR 0023)
 
 ## Stage 3 — File explorer (`§2`)
-- [ ] Navigation, selection, root-folder rule, edge cases
-- [ ] Grid / list, sorting, filter, thumbnails + cache
-- [ ] Mouse and keyboard duplication
+- [x] Navigation, selection, root-folder rule, edge cases (ADR 0024)
+- [x] Grid / list, sorting, filter, image thumbnails + disk cache; view / sort / filter remembered
+- [x] Mouse and keyboard duplication; viewer placeholder with previous / next and close
+- [ ] Video / PDF thumbnails (with the stage 4 libraries)
 
 ## Stage 4 — Viewers (`§3`)
 - [ ] Images, zoom and pan during the frame gesture (ADR 0012)

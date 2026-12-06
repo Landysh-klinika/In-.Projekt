@@ -38,6 +38,15 @@ public sealed record AppSettings
     /// <summary>Screen corner of the recognition indicator: TopLeft, TopRight, BottomLeft, BottomRight.</summary>
     public string OverlayCorner { get; init; } = "BottomRight";
 
+    /// <summary>Explorer view: "Grid" (default) or "List"; one for all folders (ADR 0024).</summary>
+    public string ExplorerView { get; init; } = "Grid";
+
+    /// <summary>Explorer sort: "Name" (default), "Modified", "Type", "Size".</summary>
+    public string ExplorerSort { get; init; } = "Name";
+
+    /// <summary>Explorer filter: "All" (default), "Documents", "Images", "Video", "Audio".</summary>
+    public string ExplorerFilter { get; init; } = "All";
+
     /// <summary>Start folder of the explorer; null = the user's Pictures folder (REQ §2.1).</summary>
     public string? StartFolder { get; init; }
 

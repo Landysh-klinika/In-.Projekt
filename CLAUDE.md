@@ -16,13 +16,13 @@ Code name `HandMouse`. Layout (ADR 0004): `app/` — C# solution (`HandMouse.App
 `HandMouse.Core.Tests`); `gesture-service/` — Python package with pytest tests. Tests: xUnit + pytest,
 gesture tests on recorded landmark JSON — never on stored images/video (ADR 0005).
 
-Status: Stage 1 (gesture service) done; Stage 2 (app core) done (2a, 2b). Versions and tooling:
+Status: Stage 1 (gesture service), Stage 2 (app core) and Stage 3 (file explorer) done; next — viewers. Versions and tooling:
 ADR 0014.
 
 UI: Russian (default), Polish, English — every UI string goes into all three
 `app/src/HandMouse.App/Resources/Strings*.resx`; XAML uses `{loc:Tr Key}` (ADR 0021).
 User data: settings `%APPDATA%\HandMouse\settings.json`, service log
-`%LOCALAPPDATA%\HandMouse\logs\service.log`.
+`%LOCALAPPDATA%\HandMouse\logs\service.log`, thumbnails `%LOCALAPPDATA%\HandMouse\thumbs`.
 
 ## Commands
 

@@ -79,4 +79,31 @@
   <data name="ResetSettings" xml:space="preserve"><value>Сбросить все настройки</value></data>
   <data name="Overlay_ServiceProblem" xml:space="preserve"><value>сервис не работает</value></data>
   <data name="Overlay_Off" xml:space="preserve"><value>жесты выключены</value></data>
+  <data name="View_Grid" xml:space="preserve"><value>Сетка</value></data>
+  <data name="View_List" xml:space="preserve"><value>Список</value></data>
+  <data name="Sort" xml:space="preserve"><value>Сортировка</value></data>
+  <data name="Sort_Name" xml:space="preserve"><value>по имени</value></data>
+  <data name="Sort_Modified" xml:space="preserve"><value>по дате изменения</value></data>
+  <data name="Sort_Type" xml:space="preserve"><value>по типу</value></data>
+  <data name="Sort_Size" xml:space="preserve"><value>по размеру</value></data>
+  <data name="Filter" xml:space="preserve"><value>Показывать</value></data>
+  <data name="Filter_All" xml:space="preserve"><value>все</value></data>
+  <data name="Filter_Documents" xml:space="preserve"><value>документы</value></data>
+  <data name="Filter_Images" xml:space="preserve"><value>изображения</value></data>
+  <data name="Filter_Video" xml:space="preserve"><value>видео</value></data>
+  <data name="Filter_Audio" xml:space="preserve"><value>звук</value></data>
+  <data name="Notice_Empty" xml:space="preserve"><value>Нет поддерживаемых файлов</value></data>
+  <data name="Notice_AccessDenied" xml:space="preserve"><value>Нет доступа к папке</value></data>
+  <data name="Notice_RootReached" xml:space="preserve"><value>Это корневая папка</value></data>
+  <data name="Notice_FolderGone" xml:space="preserve"><value>Папка больше не существует</value></data>
+  <data name="Notice_OpenFailed" xml:space="preserve"><value>Не удалось открыть файл</value></data>
+  <data name="Kind_Folder" xml:space="preserve"><value>Папка</value></data>
+  <data name="Kind_Document" xml:space="preserve"><value>Документ</value></data>
+  <data name="Kind_Image" xml:space="preserve"><value>Изображение</value></data>
+  <data name="Kind_Video" xml:space="preserve"><value>Видео</value></data>
+  <data name="Kind_Audio" xml:space="preserve"><value>Звук</value></data>
+  <data name="Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="ViewerPosition" xml:space="preserve"><value>{0} из {1}</value></data>
+  <data name="ViewerPlaceholder" xml:space="preserve"><value>Встроенный просмотр файлов этого типа появится в следующей версии.</value></data>
+  <data name="ExplorerHint" xml:space="preserve"><value>Свайпы — выбор, лайк — открыть, дизлайк — назад. Мышь: двойной щелчок; клавиши: стрелки, Enter, Backspace.</value></data>
 </root>

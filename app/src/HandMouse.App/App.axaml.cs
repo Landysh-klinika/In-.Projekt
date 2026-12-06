@@ -46,7 +46,9 @@ public partial class App : Application
             var controller = _controller = new AppController(settings, service, GlobalHotkeyFactory.Create());
             controller.Start();
 
-            desktop.MainWindow = new MainWindow(new MainWindowViewModel(controller), () => new SettingsViewModel(controller));
+            var thumbnails = new ThumbnailService(ThumbnailService.DefaultDirectory);
+            Task.Run(thumbnails.Trim); // keep the cache under its limit (ADR 0024)
+            desktop.MainWindow = new MainWindow(new MainWindowViewModel(controller, thumbnails), () => new SettingsViewModel(controller));
             var overlay = new OverlayWindow(settings) { DataContext = new OverlayViewModel(controller) };
             desktop.MainWindow.Opened += (_, _) => overlay.Show();
             desktop.Exit += (_, _) =>

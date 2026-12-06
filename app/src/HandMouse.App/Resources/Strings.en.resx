@@ -79,4 +79,31 @@
   <data name="ResetSettings" xml:space="preserve"><value>Reset all settings</value></data>
   <data name="Overlay_ServiceProblem" xml:space="preserve"><value>service is not running</value></data>
   <data name="Overlay_Off" xml:space="preserve"><value>gestures off</value></data>
+  <data name="View_Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="View_List" xml:space="preserve"><value>List</value></data>
+  <data name="Sort" xml:space="preserve"><value>Sort</value></data>
+  <data name="Sort_Name" xml:space="preserve"><value>by name</value></data>
+  <data name="Sort_Modified" xml:space="preserve"><value>by date modified</value></data>
+  <data name="Sort_Type" xml:space="preserve"><value>by type</value></data>
+  <data name="Sort_Size" xml:space="preserve"><value>by size</value></data>
+  <data name="Filter" xml:space="preserve"><value>Show</value></data>
+  <data name="Filter_All" xml:space="preserve"><value>all</value></data>
+  <data name="Filter_Documents" xml:space="preserve"><value>documents</value></data>
+  <data name="Filter_Images" xml:space="preserve"><value>images</value></data>
+  <data name="Filter_Video" xml:space="preserve"><value>video</value></data>
+  <data name="Filter_Audio" xml:space="preserve"><value>audio</value></data>
+  <data name="Notice_Empty" xml:space="preserve"><value>No supported files</value></data>
+  <data name="Notice_AccessDenied" xml:space="preserve"><value>No access to the folder</value></data>
+  <data name="Notice_RootReached" xml:space="preserve"><value>This is the root folder</value></data>
+  <data name="Notice_FolderGone" xml:space="preserve"><value>The folder no longer exists</value></data>
+  <data name="Notice_OpenFailed" xml:space="preserve"><value>The file could not be opened</value></data>
+  <data name="Kind_Folder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Kind_Document" xml:space="preserve"><value>Document</value></data>
+  <data name="Kind_Image" xml:space="preserve"><value>Image</value></data>
+  <data name="Kind_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Kind_Audio" xml:space="preserve"><value>Audio</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="ViewerPosition" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="ViewerPlaceholder" xml:space="preserve"><value>Built-in viewing of this file type comes in the next version.</value></data>
+  <data name="ExplorerHint" xml:space="preserve"><value>Swipes — select, thumbs up — open, thumbs down — back. Mouse: double-click; keys: arrows, Enter, Backspace.</value></data>
 </root>

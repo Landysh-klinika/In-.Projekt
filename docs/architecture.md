@@ -40,6 +40,11 @@ source tree), `ProcessServiceLauncher` (`--port N --exit-on-stdin-eof`, stdin ke
 settings (language, theme, service config, hotkey); `Platform/` — `GlobalHotkey` (Win32
 `RegisterHotKey`), `ClickThrough` (overlay window styles); `Views/` — `MainWindow`,
 `OverlayWindow` (indicator), `SettingsWindow`; `ViewModels/` for each (ADR 0021, 0022).
+`HandMouse.Core/Explorer` (ADR 0024): `ExplorerModel` (navigation, edge cases, sort, filter),
+`IFileSystem` / `PhysicalFileSystem`, `ViewerPlaylist`. In `HandMouse.App`: `MainWindowViewModel` is the
+shell (current page + status bar), pages derive from `PageViewModel` (`ExplorerViewModel`,
+`ViewerViewModel` placeholder) and get gestures from `AppController.GestureCommand` and keys from the
+window; `Services/ThumbnailService` keeps the disk cache.
 `HandMouse.Core/Settings` also has `SettingsService` (current settings, save + change event) and
 `Hotkey` (parse / format `Ctrl+Alt+G`).
 

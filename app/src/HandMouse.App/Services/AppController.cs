@@ -49,11 +49,13 @@ public sealed partial class AppController : ObservableObject, IAsyncDisposable
         });
         service.StatusReceived += s => Ui(() => Status = s);
         service.GestureReceived += g => Ui(() => ShowGesture(g));
-        service.ZoomReceived += z =>
+        service.ZoomReceived += z => Ui(() =>
         {
-            if (z.Phase != ZoomPhase.Update)
-                Ui(() => ShowGesture(z));
-        };
+            if (z.Phase == ZoomPhase.Update)
+                GestureCommand?.Invoke(z); // continuous zoom goes to the page, not to the indicator
+            else
+                ShowGesture(z);
+        });
         service.CamerasReceived += c => Ui(() => Cameras = c.Cameras);
         settings.Changed += (old, updated) => Ui(() => Apply(old, updated));
     }
@@ -88,6 +90,22 @@ public sealed partial class AppController : ObservableObject, IAsyncDisposable
     [ObservableProperty]
     private DateTime? _lastGestureAt;
 
+    /// <summary>A short message for the indicator (e.g. "This is the root folder"), REQ §2.3.</summary>
+    [ObservableProperty]
+    private string _notice = "";
+
+    [ObservableProperty]
+    private DateTime? _noticeAt;
+
+    /// <summary>Gestures and zoom events for the active page (explorer, viewer), on the UI thread.</summary>
+    public event Action<ServiceMessage>? GestureCommand;
+
+    public void ShowNotice(string text)
+    {
+        Notice = text;
+        NoticeAt = DateTime.Now;
+    }
+
     public IReadOnlyList<string> ServiceOutput => _service.FailureOutput;
 
     public void Start()
@@ -112,6 +130,7 @@ public sealed partial class AppController : ObservableObject, IAsyncDisposable
     {
         LastGesture = message;
         LastGestureAt = DateTime.Now;
+        GestureCommand?.Invoke(message);
     }
 
     private void Apply(AppSettings old, AppSettings updated)

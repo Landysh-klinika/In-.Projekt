@@ -6,56 +6,45 @@
         x:Class="HandMouse.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Width="720" Height="460" MinWidth="520" MinHeight="380"
+        Width="1100" Height="720" MinWidth="720" MinHeight="480"
+        WindowState="Maximized"
         Title="{loc:Tr AppTitle}">
 
-    <DockPanel Margin="24">
-        <!-- header: settings -->
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-            <Button Content="{loc:Tr Settings}" Command="{Binding OpenSettingsCommand}"/>
-        </StackPanel>
-
-        <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,16,0,0">
-            <TextBlock Text="{Binding HotkeyHint}" Opacity="0.6" TextWrapping="Wrap"/>
-            <TextBlock Text="{loc:Tr KeyboardHint}" Opacity="0.6" TextWrapping="Wrap"/>
-        </StackPanel>
-
-        <StackPanel Spacing="18" Margin="0,12,0,0">
-            <!-- recognition toggle -->
-            <StackPanel Orientation="Horizontal" Spacing="12">
-                <TextBlock Text="{loc:Tr Recognition}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                <TextBlock Text="{Binding RecognitionText}" FontSize="20" VerticalAlignment="Center"/>
-            </StackPanel>
-            <Button Content="{Binding ToggleText}" Command="{Binding ToggleRecognitionCommand}" Padding="16,8"/>
-
-            <!-- status -->
-            <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="16">
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Tr Service}" Opacity="0.7"/>
-                <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="12">
-                    <TextBlock Text="{Binding ServiceText}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+    <DockPanel>
+        <!-- status bar: service, camera, recognition toggle, last gesture, settings (ADR 0024) -->
+        <Border DockPanel.Dock="Bottom" Padding="12,6" BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <Button Content="{Binding ToggleText}" Command="{Binding ToggleRecognitionCommand}"
+                            ToolTip.Tip="{Binding HotkeyHint}"/>
+                    <TextBlock VerticalAlignment="Center">
+                        <Run Text="{loc:Tr Service}"/><Run Text=": "/><Run Text="{Binding ServiceText}"/>
+                    </TextBlock>
                     <Button Content="{loc:Tr RestartService}" Command="{Binding RestartServiceCommand}"
                             IsVisible="{Binding ServiceFailed}"/>
+                    <TextBlock VerticalAlignment="Center" Opacity="0.8">
+                        <Run Text="{loc:Tr Camera}"/><Run Text=": "/><Run Text="{Binding CameraText}"/>
+                    </TextBlock>
+                    <TextBlock VerticalAlignment="Center" Opacity="0.8">
+                        <Run Text="{loc:Tr HandInFrame}"/><Run Text=": "/><Run Text="{Binding HandText}"/>
+                    </TextBlock>
+                    <Border IsVisible="{Binding LowLight}" Background="#33FFB300" CornerRadius="4" Padding="8,2">
+                        <TextBlock Text="{loc:Tr LowLight}"/>
+                    </Border>
                 </StackPanel>
-
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="{loc:Tr Camera}" Opacity="0.7"/>
-                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CameraText}" TextWrapping="Wrap"/>
-
-                <TextBlock Grid.Row="2" Grid.Column="0" Text="{loc:Tr HandInFrame}" Opacity="0.7"/>
-                <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding HandText}"/>
-
-                <TextBlock Grid.Row="3" Grid.Column="0" Text="{loc:Tr LastGesture}" Opacity="0.7"/>
-                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" Margin="16,0">
                     <PathIcon Data="{Binding LastGestureIcon, Converter={x:Static views:IconConverter.Instance}}"
-                              Width="22" Height="22"
+                              Width="20" Height="20"
                               IsVisible="{Binding LastGestureIcon, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
                     <TextBlock Text="{Binding LastGestureText}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                     <TextBlock Text="{Binding LastGestureTime}" Opacity="0.6" VerticalAlignment="Center"/>
                 </StackPanel>
+                <Button Grid.Column="3" Content="{loc:Tr Settings}" Command="{Binding OpenSettingsCommand}"/>
             </Grid>
+        </Border>
 
-            <Border IsVisible="{Binding LowLight}" Background="#33FFB300" CornerRadius="6" Padding="12,8">
-                <TextBlock Text="{loc:Tr LowLight}" TextWrapping="Wrap"/>
-            </Border>
-        </StackPanel>
+        <!-- the active page: explorer or viewer, on the whole window -->
+        <ContentControl Content="{Binding CurrentPage}"/>
     </DockPanel>
 </Window>

@@ -37,6 +37,7 @@ Rules:
 | [0021](0021-app-core-languages-service-host.md) | App core: UI languages, starting the service, hotkey, settings | Accepted | 2026-12-06 |
 | [0022](0022-overlay-icons-settings-window.md) | Overlay indicator, gesture icons, settings window | Accepted, icon part superseded by 0023 | 2026-12-06 |
 | [0023](0023-outline-gesture-icons.md) | Outline vector gesture icons instead of emoji | Accepted | 2026-12-06 |
+| [0024](0024-file-explorer.md) | File explorer: window layout, thumbnails cache, viewer placeholder | Accepted | 2026-12-06 |
 
 ## Open questions
 
@@ -46,3 +47,4 @@ and is removed from this list.
 | ID | Question | Options on the table | Needed before |
 |----|----------|----------------------|---------------|
 | Q7 | Installer tooling (`REQ §10`) | (a) Inno Setup; (b) WiX; (c) Velopack (installer + updates). Deferred by the owner until the packaging stage. Must also install the WebView2 runtime if missing (ADR 0009) | Release |
+| Q13 | TikTok section layout (`REQ §4`) | Owner's direction (2026-12-06): when TikTok starts, a part of the screen is given to it. To discuss: side-by-side with the explorer / a separate window on part of the screen / full window with the explorer hidden; which part and how it is chosen | Stage 5 |

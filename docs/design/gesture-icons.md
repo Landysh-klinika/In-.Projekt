@@ -1,7 +1,7 @@
 # Gesture icons (vector alternative to emoji)
 
 Icons for the recognition indicator (`REQ §8`: the indicator shows the last gesture as "icon
-and name"), made as an alternative to emoji.
+and name"), made as an alternative to emoji, plus file-type icons for the file explorer.
 
 **Decision (2026-12-06):** the owner chose the **outline** variant (`Icon.<name>`). The filled
 variant (`Icon.<name>.filled`) stays in the dictionary.
@@ -31,7 +31,8 @@ Files:
 | `Icon.<name>.filled` | Filled | solid silhouettes; finger separations and other details are cut out as thin gaps; reads better at 16–24 px and from a distance |
 
 Arrows, motion lines and dots are the same in both variants. `low_light` is the same in both
-variants (its half-filled disc already carries the meaning).
+variants (its half-filled disc already carries the meaning). The note stems and beam of `audio`
+are the same in both variants; only the note heads change (rings vs. solid).
 
 ## Icons
 
@@ -50,6 +51,19 @@ variants (its half-filled disc already carries the meaning).
 | `camera_off` | The webcam crossed out |
 | `hand_present` | Small open palm inside viewfinder corners (hand detected) |
 | `low_light` | Dim sun: half-filled disc with dot rays |
+
+### File types (file explorer)
+
+Shown at 24 px in the list view and at about 56 px as a placeholder in the grid view when a
+file has no thumbnail. Checked at both sizes.
+
+| Name | Shows | Used for |
+|------|-------|----------|
+| `folder` | Folder with a tab and a front-flap line | folders |
+| `document` | Page with a folded corner and three text lines | PDF, DOCX |
+| `image` | Picture frame with a sun and mountains | images |
+| `video` | Rounded rectangle with a play triangle (solid in the outline variant, cut out in the filled one) | video |
+| `audio` | Two beamed music notes | audio |
 
 ## Usage
 
