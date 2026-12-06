@@ -19,7 +19,9 @@ from dataclasses import dataclass
 from gesture_service.protocol import Config
 
 GRACE_MS = 150
-MIN_HOLD_MS = {"open_palm": 1500}  # per-gesture minimum hold, overrides a shorter hold_ms
+# per-gesture minimum hold, overrides a shorter hold_ms; the secret "T" must be held a moment so it
+# does not fire while the hands are only passing through it (ADR 0030)
+MIN_HOLD_MS = {"open_palm": 1500, "t_pose": 800}
 
 
 @dataclass(frozen=True)

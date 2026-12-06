@@ -11,6 +11,38 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-06 (secret "T" gesture for TikTok, ADR 0030)
+
+### Added
+- `diagnose --scenario t`; recording `session5_t.jsonl` (lamp on, ~30 FPS) + 7 tests; rule
+  `rules.t_pose` / `find_t_pose`; gesture `t_pose` (protocol v3, `hand: "both"`); fake-service key T.
+- C#: `GestureNames.TPose`, always added to `enabled_gestures`; the T opens TikTok
+  (`MainWindowViewModel`); `SecretGestureTests` (3 tests).
+- ADR 0030.
+
+### Changed
+- Protocol version 2 -> 3 (`docs/protocol.md`, `docs/protocol-examples/hello.json`, `config.json` with
+  `t_pose`), service and app.
+- Pipeline: the two hands of a T give no one-hand gestures; swipes are dropped while a T is seen;
+  hold 800 ms for the T.
+- Requirements §4.1: the TikTok section is opened with the secret "T" or the secret button — in both
+  the `.docx` and `docs/requirements.md`.
+- `docs/decisions/README.md`: ADR 0030 in the index, Q14 removed from the open questions.
+
+### Verified
+- `pytest` 116 passed, ruff clean; `dotnet build` 0 warnings, `dotnet test` 92 passed.
+- Session 5: T fired 3 of 3, no swipe while forming it, no T in any other phase of sessions 1-5.
+- Seen in session 5 (not changed): at ~30 FPS clapping / rubbing hands fired 3 false swipes and the
+  L-frame phase one; to be watched in the live check.
+- Owner's live check: a perfectly flat (palm-down) top hand is not found by MediaPipe (seen
+  edge-on), so the T is not recognized -> ADR 0031: the top hand faces the camera; requirements §4.1
+  wording updated in the `.docx` and `requirements.md`, no code change.
+- Owner's live check with the top palm to the camera: the T opens TikTok.
+
+### Decided
+- ADR 0031 — the top hand of the T is turned with the palm to the camera.
+- ADR 0030 — the "T" only opens TikTok, secret (not in the help, not a toggle); resolves Q14.
+
 ## 2026-12-06 (gesture tuning, ADR 0028, 0029)
 
 ### Verified

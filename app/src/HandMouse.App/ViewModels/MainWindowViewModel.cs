@@ -34,6 +34,14 @@ public partial class MainWindowViewModel : ViewModelBase
                 return;
             }
 
+            // the secret two-hand "T" opens TikTok from any page (Q14, ADR 0030)
+            if (message is GestureMessage { Gesture: GestureNames.TPose })
+            {
+                if (!TikTok.IsOpen)
+                    TikTok.Open();
+                return;
+            }
+
             if (!TikTok.HandleGesture(message))
                 CurrentPage.HandleGesture(message);
         };

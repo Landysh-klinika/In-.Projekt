@@ -1,6 +1,6 @@
 """HandMouse gesture recognition service (ADR 0004, 0006, 0008)."""
 
-PROTOCOL_VERSION = 2
+PROTOCOL_VERSION = 3
 """Protocol version implemented by the service (docs/protocol.md)."""
 
 DEFAULT_PORT = 8765

@@ -65,7 +65,8 @@ public sealed record AppSettings
         ConfidenceThreshold,
         HoldMs,
         CooldownMs,
-        EnabledGestures,
+        // the secret "T" is always on: it is not a settings toggle (ADR 0030)
+        EnabledGestures.Contains(GestureNames.TPose) ? EnabledGestures : [.. EnabledGestures, GestureNames.TPose],
         ZoomEnabled,
         CursorStream: false,
         Preview);

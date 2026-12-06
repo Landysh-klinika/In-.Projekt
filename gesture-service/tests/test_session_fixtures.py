@@ -141,3 +141,31 @@ def test_session4_zoom_in_and_out(session4):
     assert zoom_out[1:] == sorted(zoom_out[1:], reverse=True)
     assert zoom_out[-1] < 0.5
     assert zoom_out[1] < 0.85
+
+
+# --- session 5: the secret two-hand "T" at ~30 FPS, lamp on (ADR 0030) -------------------------
+
+
+@pytest.fixture(scope="module")
+def session5() -> dict[str, list[str]]:
+    return fired_per_phase(load("session5_t.jsonl"))
+
+
+def test_session5_t_pose_fires_once_per_hold(session5):
+    assert session5["t_pose"].count("t_pose") == 3
+    assert [e for e in session5["t_pose"] if e != "t_pose"] == []  # no swipe while forming the T
+
+
+def test_session5_two_palms_are_a_pause_not_a_t(session5):
+    assert "t_pose" not in session5["two_palms"]
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["session1_static", "session2_dynamic", "session3_tune", "session4_vertical", "session5_t"],
+)
+def test_no_t_pose_outside_its_phase(name):
+    fired = fired_per_phase(load(f"{name}.jsonl"))
+    for phase, events in fired.items():
+        if phase != "t_pose":
+            assert "t_pose" not in events, (name, phase)

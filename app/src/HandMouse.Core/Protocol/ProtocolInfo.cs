@@ -6,7 +6,7 @@ namespace HandMouse.Core.Protocol;
 public static class ProtocolInfo
 {
     /// <summary>Protocol version the app understands; compared with <c>hello.protocol_version</c>.</summary>
-    public const int Version = 2;
+    public const int Version = 3;
 
     /// <summary>Default WebSocket port passed to the service via <c>--port</c>.</summary>
     public const int DefaultPort = 8765;

@@ -43,6 +43,8 @@ Rules:
 | [0027](0027-screenshot-and-help.md) | Screenshot with the heart gesture, help screen | Accepted | 2026-12-06 |
 | [0028](0028-gesture-tuning-heart-swipes-zoom.md) | Gesture tuning: heart rule, simpler swipes, smoothed zoom | Accepted | 2026-12-06 |
 | [0029](0029-zoom-animation-and-camera-light.md) | Zoom animation in the app; camera frame rate depends on the light | Accepted | 2026-12-06 |
+| [0030](0030-secret-t-gesture-opens-tiktok.md) | Secret two-hand "T" gesture opens TikTok (resolves Q14) | Accepted | 2026-12-06 |
+| [0031](0031-t-gesture-top-palm-faces-camera.md) | "T" gesture: the top hand faces the camera | Accepted | 2026-12-06 |
 
 ## Open questions
 
@@ -52,4 +54,3 @@ and is removed from this list.
 | ID | Question | Options on the table | Needed before |
 |----|----------|----------------------|---------------|
 | Q7 | Installer tooling (`REQ §10`) | (a) Inno Setup; (b) WiX; (c) Velopack (installer + updates). Deferred by the owner until the packaging stage. Must also install the WebView2 runtime if missing (ADR 0009) | Release |
-| Q14 | Gesture to open TikTok (`REQ §4`: no mouse / keyboard) | Owner (2026-12-06): a "secret" launch gesture to be invented later; until then a secret button + Ctrl+Shift+T (ADR 0026). Options to discuss: a new pose (e.g. from the reserve row of the gesture table), a gesture sequence, a TikTok tile in the root folder | Before release |

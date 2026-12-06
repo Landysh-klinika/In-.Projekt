@@ -72,4 +72,4 @@ def test_invalid_messages(raw):
 
 
 def test_dumps_is_compact_json():
-    assert json.loads(protocol.dumps(protocol.hello(5)))["protocol_version"] == 2
+    assert json.loads(protocol.dumps(protocol.hello(5)))["protocol_version"] == 3

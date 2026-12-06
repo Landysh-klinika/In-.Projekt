@@ -24,7 +24,9 @@ MANDATORY_GESTURES: tuple[str, ...] = (
     "heart",
 )
 OPTIONAL_GESTURES: tuple[str, ...] = ("cross", "fixiki_click", "middle_finger", "digit")
-ALL_GESTURES: frozenset[str] = frozenset(MANDATORY_GESTURES + OPTIONAL_GESTURES)
+# not in the requirements' gesture table: the secret two-hand "T" that opens TikTok (Q14, ADR 0030)
+SECRET_GESTURES: tuple[str, ...] = ("t_pose",)
+ALL_GESTURES: frozenset[str] = frozenset(MANDATORY_GESTURES + OPTIONAL_GESTURES + SECRET_GESTURES)
 
 HANDS = frozenset({"left", "right", "both"})
 CAMERA_STATES = frozenset({"on", "off", "unavailable"})
@@ -149,7 +151,9 @@ class Config:
     confidence_threshold: float = 0.7
     hold_ms: int = 500
     cooldown_ms: int = 1000
-    enabled_gestures: frozenset[str] = field(default_factory=lambda: frozenset(MANDATORY_GESTURES))
+    enabled_gestures: frozenset[str] = field(
+        default_factory=lambda: frozenset(MANDATORY_GESTURES + SECRET_GESTURES)
+    )
     zoom_enabled: bool = True
     cursor_stream: bool = False
     preview: bool = False

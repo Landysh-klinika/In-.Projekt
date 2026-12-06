@@ -68,7 +68,7 @@ def test_session_flow():
             async with connect(f"ws://127.0.0.1:{port}") as ws:
                 hello = await recv(ws)
                 assert hello["type"] == "hello"
-                assert hello["protocol_version"] == 2
+                assert hello["protocol_version"] == 3
                 assert (await recv(ws))["type"] == "status"
 
                 await ws.send('{"type":"config","hold_ms":300}')

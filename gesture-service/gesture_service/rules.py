@@ -168,6 +168,39 @@ def frame_corner(lm: Sequence[Point]) -> tuple[float, float]:
     )
 
 
+def _finger_angle(lm: Sequence[Point]) -> float:
+    """Direction of the hand (middle finger MCP -> tip) in degrees: 0 = right, 90 = up."""
+    dx = lm[12][0] - lm[MIDDLE_MCP][0]
+    dy = lm[12][1] - lm[MIDDLE_MCP][1]
+    return math.degrees(math.atan2(-dy, dx))
+
+
+def t_pose(top: Sequence[Point], bottom: Sequence[Point]) -> float:
+    """Two-hand "T" (time-out, Q14 / ADR 0030): ``top`` is an open hand held flat (horizontal),
+    ``bottom`` an open hand pointing up whose middle fingertip touches ``top`` and whose wrist is
+    well below it. Tuned on the owner's recorded session 5."""
+    size = palm_size(top)
+    a = abs(_finger_angle(top))
+    horizontal = _ramp(min(a, 180 - a), 35, 20)
+    vertical = _ramp(abs(_finger_angle(bottom) - 90), 35, 20)
+    opened = min(open_palm(top), open_palm(bottom))
+    touch = _ramp(_segment_distance(bottom[12], top[WRIST], top[12]) / size, 1.1, 0.75)
+    below = _ramp((bottom[WRIST][1] - max(top[WRIST][1], top[12][1])) / size, 0.3, 0.8)
+    return min(horizontal, vertical, opened, touch, below)
+
+
+def find_t_pose(hands: Sequence[Sequence[Point]]) -> tuple[float, int, int]:
+    """Best "T" among the hands: (score, index of the top hand, index of the bottom hand);
+    score 0 when fewer than two hands are seen. Handedness labels are not used: they are often
+    wrong when the hands touch."""
+    best = (0.0, -1, -1)
+    for i, top in enumerate(hands):
+        for j, bottom in enumerate(hands):
+            if i != j and (score := t_pose(top, bottom)) > best[0]:
+                best = (score, i, j)
+    return best
+
+
 RULES = {
     "open_palm": open_palm,
     "thumbs_up": thumbs_up,

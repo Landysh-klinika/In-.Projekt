@@ -11,15 +11,16 @@ Order of precedence in a frame:
      ``OPPOSITE_BLOCK_MS`` - moving the hand back is not a swipe;
    - other static gestures are blocked for the cooldown, open palm (pause) for
      ``PALM_BLOCK_MS`` - the open hand resting between swipes is not a pause.
-3. Static gestures (open palm, like, dislike, heart) through the hold / cooldown filter; hands that
-   are moving fast are ignored.
+3. Static gestures (open palm, like, dislike, heart) and the two-hand "T" (ADR 0030) through the
+   hold / cooldown filter; hands that are moving fast are ignored. The two hands of a "T" give no
+   one-hand gestures (two open palms are not a pause).
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-from gesture_service import protocol
+from gesture_service import protocol, rules
 from gesture_service.dynamics import FrameZoomTracker, SwipeDetector
 from gesture_service.gesture_filter import Candidate, GestureFilter
 from gesture_service.protocol import Config
@@ -84,6 +85,11 @@ class GesturePipeline:
                 return messages
 
         swipe_events = self.swipes.update(hands, now)
+        t_score = rules.find_t_pose([h.landmarks for h in hands])[0]
+        if t_score >= self.config.confidence_threshold:
+            # the hands moving into a "T" are not a swipe (session 5, ADR 0030)
+            self.swipes.clear_history()
+            swipe_events = []
         if now < self._swipes_blocked_until:
             # after a swipe, any swipe (also the return movement) is blocked for the cooldown
             self.swipes.clear_history()
@@ -112,7 +118,15 @@ class GesturePipeline:
             self.filter.update([], now)
             return messages
         still = [h for h in hands if not (self.swipes.moving and h is self.swipes.tracked)]
-        candidates = static_candidates(still)
+        candidates = []
+        score, top, bottom = rules.find_t_pose([h.landmarks for h in still])
+        if score > 0:
+            t_hands = (still[top], still[bottom])
+            x = (t_hands[0].center[0] + t_hands[1].center[0]) / 2
+            y = (t_hands[0].center[1] + t_hands[1].center[1]) / 2
+            candidates.append(Candidate("t_pose", "both", score, x, y))
+            still = [h for h in still if h is not t_hands[0] and h is not t_hands[1]]
+        candidates += static_candidates(still)
         if now < self._palm_blocked_until:
             candidates = [c for c in candidates if c.gesture != "open_palm"]
         for fired in self.filter.update(candidates, now):

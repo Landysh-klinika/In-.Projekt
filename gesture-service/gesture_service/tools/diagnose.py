@@ -5,7 +5,7 @@
 The tool prompts the user through phases (``--scenario static``: open palm, like, dislike with each
 hand; ``--scenario dynamic``: swipes, heart, zoom frame, natural movements; ``--scenario tune``:
 heart vs like / dislike and many swipes; ``--scenario vertical``: up / down swipes and zoom,
-ADR 0028), classifies every frame
+ADR 0028; ``--scenario t``: the "T" pose for TikTok, Q14), classifies every frame
 with the service's recognizer and rules, and prints per phase:
 the share of frames with a hand, the share of frames where the rules see the expected gesture,
 and the events the service's ``GesturePipeline`` produces.
@@ -82,11 +82,26 @@ VERTICAL_PHASES: list[tuple[str, str | None, str, float]] = [
     ("natural", None, "Move naturally: raise / lower hands, NO gestures", 10),
     ("rest", None, "Hands DOWN, out of the frame", 3),
 ]
+# "T" (time-out) pose for opening TikTok - feasibility check (Q14).
+T_PHASES: list[tuple[str, str | None, str, float]] = [
+    ("prepare", None, "Get ready: sit ~50 cm from the camera, both hands free", 4),
+    (
+        "t_pose",
+        "t_pose",
+        "T: one palm flat on top, fingertips of the other hand up into it; hold 2 s, drop, x3",
+        16,
+    ),
+    ("two_palms", None, "Both OPEN palms side by side (not touching), hold, x2", 8),
+    ("zoom_frame", None, "BOTH hands L-frame, hold", 6),
+    ("natural", None, "Move naturally: touch hands, clap, rub hands, NO gestures", 10),
+    ("rest", None, "Hands DOWN, out of the frame", 3),
+]
 SCENARIOS = {
     "static": STATIC_PHASES,
     "dynamic": DYNAMIC_PHASES,
     "tune": TUNE_PHASES,
     "vertical": VERTICAL_PHASES,
+    "t": T_PHASES,
 }
 SETTLE_MS = 1000  # the first second of a phase is ignored in frame statistics
 

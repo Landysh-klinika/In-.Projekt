@@ -67,6 +67,30 @@ def test_heart_with_bent_index_is_not_a_like():
     assert rules.classify(lm)[0] == "heart"
 
 
+def t_hands() -> tuple[list, list]:
+    """Top hand flat pointing left, bottom hand pointing up into the middle of it."""
+    top = place(OPEN, 0.45, 0.4, 0.8, -90)  # fingers to the left
+    bottom = place(OPEN, 0.5, 0.62, 0.8)  # fingers up, the tip just under the top hand
+    return top, bottom
+
+
+def test_t_pose():
+    top, bottom = t_hands()
+    assert rules.t_pose(top, bottom) > 0.9
+    assert rules.t_pose(bottom, top) == 0  # the roles matter
+    assert rules.find_t_pose([bottom, top])[0] > 0.9
+    assert rules.find_t_pose([top])[0] == 0
+    # two open palms side by side are no T
+    assert rules.find_t_pose([place(OPEN, 0.3, 0.5), place(OPEN, 0.7, 0.5)])[0] == 0
+
+
+def test_t_pose_fires_as_both_and_not_as_open_palm():
+    top, bottom = t_hands()
+    frames = [[hand("right", top), hand("left", bottom)]] * 60  # ~2 s
+    msgs = [m for m in run_pipeline(frames) if m["type"] == "gesture"]
+    assert [(m["gesture"], m["hand"]) for m in msgs] == [("t_pose", "both")]
+
+
 def test_l_shape_pose():
     assert rules.l_shape(l_shape()) > 0.9
     assert rules.l_shape(place(l_shape(), 0.6, 0.3, 0.7, 180)) > 0.9  # rotation does not matter

@@ -30,6 +30,7 @@ KEY_GESTURES: dict[str, str] = {
     "backspace": "thumbs_down",
     "space": "open_palm",
     "h": "heart",
+    "t": "t_pose",
 }
 ZOOM_KEYS: dict[str, float] = {"+": 1.5, "=": 1.5, "-": 0.67}
 QUIT_KEYS = frozenset({"q", "esc"})
@@ -40,6 +41,7 @@ WORD_ALIASES: dict[str, str] = {
     "dislike": "backspace",
     "palm": "space",
     "heart": "h",
+    "tpose": "t",
     "zoom+": "+",
     "zoom-": "-",
     "quit": "q",
@@ -47,7 +49,7 @@ WORD_ALIASES: dict[str, str] = {
 
 HELP = (
     "Fake gestures: arrows = swipes, Enter = like, Backspace = dislike, Space = open palm, "
-    "H = heart, +/- = zoom in/out, Q/Esc = quit"
+    "H = heart, T = secret T pose, +/- = zoom in/out, Q/Esc = quit"
 )
 
 

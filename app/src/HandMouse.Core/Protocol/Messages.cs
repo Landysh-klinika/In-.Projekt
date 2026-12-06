@@ -16,6 +16,10 @@ public static class GestureNames
     public const string MiddleFinger = "middle_finger";
     public const string Digit = "digit";
 
+    /// <summary>Secret two-hand "T": opens TikTok (Q14, ADR 0030). Not in the help, not a settings
+    /// toggle: the app always enables it.</summary>
+    public const string TPose = "t_pose";
+
     public static readonly IReadOnlyList<string> Mandatory =
     [
         OpenPalm, SwipeLeft, SwipeRight, SwipeUp, SwipeDown, ThumbsUp, ThumbsDown, Heart,
@@ -93,7 +97,7 @@ public sealed record ServiceConfig(
         ConfidenceThreshold: 0.7,
         HoldMs: 500,
         CooldownMs: 1000,
-        EnabledGestures: GestureNames.Mandatory,
+        EnabledGestures: [.. GestureNames.Mandatory, GestureNames.TPose],
         ZoomEnabled: true,
         CursorStream: false,
         Preview: false);

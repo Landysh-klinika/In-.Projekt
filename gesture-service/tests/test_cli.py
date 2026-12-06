@@ -3,7 +3,7 @@ from gesture_service.__main__ import parse_args
 
 
 def test_protocol_version_matches_protocol_document():
-    assert PROTOCOL_VERSION == 2
+    assert PROTOCOL_VERSION == 3
 
 
 def test_defaults():

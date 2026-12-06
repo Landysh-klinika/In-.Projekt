@@ -147,6 +147,9 @@ TikTok, changes gesture settings. No registration or authentication in the appli
 - The user logs in to TikTok themselves in the embedded browser. The application does not store the
   login and password; the session is kept by the browser.
 - Without login, the general feed is available.
+- The section is opened with a secret two-hand "T" gesture (one hand held horizontally with the palm
+  turned to the camera, the fingertips of the other hand pointing up into its middle from below) or a
+  secret button in the application window; the gesture is not shown in the gesture help.
 
 #### 4.2 Gesture control
 - Swipe — next / previous video.

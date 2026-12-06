@@ -52,7 +52,7 @@
 - [x] Avalonia.Controls.WebView with a persistent profile, TikTok column 9:16 on the right
 - [x] Gestures: next / previous, pause, like, dislike closes; selectors in `tiktok.json`; offline message
 - [x] Secret button + Ctrl+Shift+T to open
-- [ ] Q14: launch gesture
+- [x] Q14: launch gesture — secret two-hand "T" (ADR 0030)
 
 ## Stage 6 — System actions and feedback (ADR 0027)
 - [x] Screenshot with the heart: screen with the app, PNG in the screenshot folder, popup with a thumbnail (`§5.1`)

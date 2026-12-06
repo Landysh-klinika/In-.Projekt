@@ -1,6 +1,6 @@
 # Gesture service protocol
 
-> **Status: baseline (ADR 0008), protocol_version 2** (v2: one-hand heart, ADR 0019). Implemented by the Python service and by
+> **Status: baseline (ADR 0008), protocol_version 3** (v2: one-hand heart, ADR 0019; v3: secret two-hand `t_pose`, ADR 0030). Implemented by the Python service and by
 > `HandMouse.Core`. Any change here must bump `protocol_version`, update both sides and their contract
 > tests, and be logged in [CHANGELOG.md](CHANGELOG.md).
 
@@ -37,7 +37,7 @@ right (as in a mirror), `y` grows downwards.
 
 ### `hello`
 ```json
-{ "type": "hello", "timestamp": 1764950400000, "protocol_version": 2, "service_version": "0.1.0" }
+{ "type": "hello", "timestamp": 1764950400000, "protocol_version": 3, "service_version": "0.1.0" }
 ```
 
 ### `gesture` — a fired discrete gesture
@@ -48,8 +48,8 @@ Open palm (pause) needs a 1.5 s hold and does not fire within 2 s after a swipe 
 { "type": "gesture", "timestamp": 1764950400123, "gesture": "thumbs_up", "hand": "right",
   "confidence": 0.92, "position": { "x": 0.51, "y": 0.42 } }
 ```
-`heart` is a one-hand finger heart (ADR 0019), so `hand` is that hand. `"both"` is reserved for
-future two-hand gestures (`position` is then the midpoint).
+`heart` is a one-hand finger heart (ADR 0019), so `hand` is that hand. Two-hand gestures use
+`"both"`, `position` is then the midpoint of the two hands (`t_pose`).
 
 Gesture names:
 
@@ -65,6 +65,7 @@ Gesture names:
 | `fixiki_click` | #9 Fixiki | Optional |
 | `middle_finger` | #10 Middle finger | Optional |
 | `digit` (+ `"value": 0..10`) | #11 Digits | Optional |
+| `t_pose` | — (secret "T" of two hands: opens TikTok, Q14 / ADR 0030; not in the help, not a settings toggle — the app always enables it) | Secret |
 
 Swipe direction is from the user's point of view: `swipe_right` = hand moves to the user's right.
 After a swipe, the opposite direction does not fire for 1.5 s and any swipe for 0.5 s (ADR 0019).
