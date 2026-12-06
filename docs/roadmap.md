@@ -47,9 +47,12 @@
 - [x] PDF / video thumbnails
 - [ ] DOCX — postponed by the owner (placeholder for now; ADR 0010 if taken up again)
 
-## Stage 5 — TikTok (`§4`, main feature)
-- [x] Resolve Q4 (WebView2, ADR 0009)
-- [ ] Embedded feed, gesture control, selectors in config, offline message
+## Stage 5 — TikTok (`§4`, main feature, ADR 0026)
+- [x] Resolve Q4 (WebView2, ADR 0009) and Q13 (right column)
+- [x] Avalonia.Controls.WebView with a persistent profile, TikTok column 9:16 on the right
+- [x] Gestures: next / previous, pause, like, dislike closes; selectors in `tiktok.json`; offline message
+- [x] Secret button + Ctrl+Shift+T to open
+- [ ] Q14: launch gesture
 
 ## Stage 6 — System actions and feedback
 - [ ] Screenshot with notification (`§5.1`)

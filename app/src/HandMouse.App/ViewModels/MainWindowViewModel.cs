@@ -24,7 +24,12 @@ public partial class MainWindowViewModel : ViewModelBase
         _app = app;
         Explorer = new ExplorerViewModel(app, thumbnails) { OpenFile = OpenViewer };
         _currentPage = Explorer;
-        app.GestureCommand += message => CurrentPage.HandleGesture(message);
+        // while the TikTok column is open, it gets the gestures (REQ §4.2)
+        app.GestureCommand += message =>
+        {
+            if (!TikTok.HandleGesture(message))
+                CurrentPage.HandleGesture(message);
+        };
         app.PropertyChanged += OnAppChanged;
         app.Settings.Changed += (_, _) => Refresh();
         _loc.LanguageChanged += Refresh;
@@ -36,11 +41,16 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public ExplorerViewModel Explorer { get; }
 
+    public TikTokViewModel TikTok { get; } = new();
+
     [ObservableProperty]
     private PageViewModel _currentPage;
 
     /// <summary>Keyboard from the window; true if the page used the key.</summary>
     public bool HandleKey(Avalonia.Input.Key key) => CurrentPage.HandleKey(key);
+
+    /// <summary>Ctrl+Shift+T: the "secret" TikTok shortcut until a gesture is chosen (Q14).</summary>
+    public void ToggleTikTok() => TikTok.Toggle();
 
     private void OpenViewer(HandMouse.Core.Explorer.ViewerPlaylist playlist)
     {

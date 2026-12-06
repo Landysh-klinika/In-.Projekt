@@ -1,0 +1,10 @@
+{
+  // TikTok page and element selectors (REQ §4.3, ADR 0026).
+  // If TikTok changes its markup and gestures stop working, update the selectors here, or put a
+  // copy of this file into %APPDATA%\HandMouse\tiktok.json (it takes precedence). No rebuild needed.
+  "url": "https://www.tiktok.com/foryou",
+  "next": ["[data-e2e='feed-navigation-next']", "button[aria-label*='next' i]"],
+  "previous": ["[data-e2e='feed-navigation-prev']", "button[aria-label*='prev' i]"],
+  "like": ["[data-e2e='like-icon']", "button[aria-label*='like' i]"],
+  "feedItem": ["[data-e2e='recommend-list-item-container']", "article"]
+}

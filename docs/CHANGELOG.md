@@ -11,6 +11,30 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-06 (TikTok, stage 5)
+
+### Added
+- Package Avalonia.Controls.WebView 12.1.2.
+- `HandMouse.Core/TikTok`: `TikTokConfig`, `TikTokScripts` + 9 tests (83 C# tests).
+- `HandMouse.App`: `tiktok.json` (copied next to the app), `TikTokViewModel`, `Views/TikTokPanel`; right
+  column in the main window; secret TikTok button in the status bar; Ctrl+Shift+T; 2 new strings.
+- ADR 0026; open question Q14 (launch gesture).
+
+### Changed
+- Gestures go to TikTok while its column is open.
+- ADR 0009 marked as refined by 0026; Q13 resolved; `docs/roadmap.md`, `docs/architecture.md`, `CLAUDE.md`.
+
+### Verified
+- TikTok feed structure checked in the built-in browser (data-e2e attributes for next / previous /
+  like / feed items; login dialog without an account).
+- `dotnet build` 0 warnings, `dotnet test` 83 passed; the app starts and exits cleanly.
+- Owner's check with the real TikTok page: column, gestures (next / previous, pause, like, close),
+  reopening, persistent login — all correct.
+
+### Decided
+- ADR 0026 — right column 9:16, Avalonia.Controls.WebView with a persistent profile, secret button +
+  Ctrl+Shift+T until a launch gesture is chosen, selectors in `tiktok.json`.
+
 ## 2026-12-06 (viewers, stage 4)
 
 ### Added

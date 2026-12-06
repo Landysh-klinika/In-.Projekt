@@ -106,5 +106,7 @@
   <data name="ViewerPosition" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="ViewerPlaceholder" xml:space="preserve"><value>Built-in viewing of this file type is not supported yet.</value></data>
   <data name="PdfPage" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="TikTok_Offline" xml:space="preserve"><value>No internet connection. TikTok works only online.</value></data>
+  <data name="TikTok_Retry" xml:space="preserve"><value>Retry</value></data>
   <data name="ExplorerHint" xml:space="preserve"><value>Swipes — select, thumbs up — open, thumbs down — back. Mouse: double-click; keys: arrows, Enter, Backspace.</value></data>
 </root>

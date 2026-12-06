@@ -1,6 +1,6 @@
 # 0009. Edge WebView2 for the TikTok section
 
-- **Status:** Accepted
+- **Status:** Accepted; the WebView control is refined by 0026 (Avalonia.Controls.WebView)
 - **Date:** 2026-12-05
 - **Related:** Q4, 0010, REQ §4, §8, §10, §11
 

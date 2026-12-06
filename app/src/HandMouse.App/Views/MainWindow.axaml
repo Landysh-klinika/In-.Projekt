@@ -10,6 +10,15 @@
         WindowState="Maximized"
         Title="{loc:Tr AppTitle}">
 
+    <Window.Styles>
+        <Style Selector="Button.secret">
+            <Setter Property="Opacity" Value="0.25"/>
+        </Style>
+        <Style Selector="Button.secret:pointerover">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+    </Window.Styles>
+
     <DockPanel>
         <!-- status bar: service, camera, recognition toggle, last gesture, settings (ADR 0024) -->
         <Border DockPanel.Dock="Bottom" Padding="12,6" BorderThickness="0,1,0,0"
@@ -40,11 +49,22 @@
                     <TextBlock Text="{Binding LastGestureText}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                     <TextBlock Text="{Binding LastGestureTime}" Opacity="0.6" VerticalAlignment="Center"/>
                 </StackPanel>
-                <Button Grid.Column="3" Content="{loc:Tr Settings}" Command="{Binding OpenSettingsCommand}"/>
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6">
+                    <!-- inconspicuous TikTok button (owner's "secret button" until a launch gesture exists, Q14) -->
+                    <Button Classes="secret" Command="{Binding TikTok.ToggleCommand}" ToolTip.Tip="TikTok"
+                            Background="Transparent" BorderThickness="0" Padding="4">
+                        <PathIcon Data="{StaticResource Icon.video}" Width="16" Height="16"/>
+                    </Button>
+                    <Button Content="{loc:Tr Settings}" Command="{Binding OpenSettingsCommand}"/>
+                </StackPanel>
             </Grid>
         </Border>
 
-        <!-- the active page: explorer or viewer, on the whole window -->
-        <ContentControl Content="{Binding CurrentPage}"/>
+        <!-- the active page (explorer or viewer) and, when open, the TikTok column on the right (ADR 0026) -->
+        <Grid ColumnDefinitions="*,Auto">
+            <ContentControl Content="{Binding CurrentPage}"/>
+            <views:TikTokPanel x:Name="TikTokColumn" Grid.Column="1" DataContext="{Binding TikTok}"
+                               IsVisible="{Binding IsOpen}"/>
+        </Grid>
     </DockPanel>
 </Window>

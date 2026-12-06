@@ -49,6 +49,10 @@ Viewers (ADR 0025): `HandMouse.Core/Viewers/ZoomPanState` (frame-gesture zoom / 
 `ViewerViewModel` hosts content view models (`ImageContentViewModel`, `PdfContentViewModel` with
 PDFtoImage, `MediaContentViewModel` with LibVLC + `Viewers/VideoFrameSink`, `PlaceholderContentViewModel`
 for DOCX); `Views/ZoomPanHost` applies zoom / pan to any content.
+TikTok (ADR 0026): `HandMouse.Core/TikTok` — `TikTokConfig` (`tiktok.json`, user override) and
+`TikTokScripts` (page scripts per action, tested); `TikTokViewModel` + `Views/TikTokPanel` (NativeWebView,
+profile `%LOCALAPPDATA%\HandMouse\webview`) in a right column of the main window; the shell routes
+gestures to TikTok while it is open.
 `HandMouse.Core/Settings` also has `SettingsService` (current settings, save + change event) and
 `Hotkey` (parse / format `Ctrl+Alt+G`).
 

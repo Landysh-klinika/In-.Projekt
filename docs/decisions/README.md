@@ -22,7 +22,7 @@ Rules:
 | [0006](0006-gesture-classification.md) | Gesture classification method (resolves Q3) | Accepted, built-in classifier part superseded by 0018 | 2026-12-05 |
 | [0007](0007-gesture-debounce-in-service.md) | Hold time, cooldown and threshold in the service (resolves Q6) | Accepted | 2026-12-05 |
 | [0008](0008-ipc-protocol.md) | IPC protocol, continuous zoom (resolves Q5) | Accepted | 2026-12-05 |
-| [0009](0009-webview2-for-tiktok.md) | Edge WebView2 for TikTok (resolves Q4) | Accepted | 2026-12-05 |
+| [0009](0009-webview2-for-tiktok.md) | Edge WebView2 for TikTok (resolves Q4) | Accepted, control refined by 0026 | 2026-12-05 |
 | [0010](0010-docx-rendering.md) | DOCX rendering via HTML and PDF (resolves Q2) | Accepted | 2026-12-05 |
 | [0011](0011-camera-preview-in-service.md) | Camera preview window shown by the service (resolves Q9) | Accepted | 2026-12-05 |
 | [0012](0012-pan-during-frame-gesture.md) | Panning during the frame gesture (resolves Q10) | Accepted | 2026-12-05 |
@@ -39,6 +39,7 @@ Rules:
 | [0023](0023-outline-gesture-icons.md) | Outline vector gesture icons instead of emoji | Accepted | 2026-12-06 |
 | [0024](0024-file-explorer.md) | File explorer: window layout, thumbnails cache, viewer placeholder | Accepted | 2026-12-06 |
 | [0025](0025-viewers.md) | Viewers: PDFtoImage for PDF, LibVLC frames for video, DOCX postponed | Accepted | 2026-12-06 |
+| [0026](0026-tiktok-section.md) | TikTok section: right column, Avalonia WebView, selectors in a config file (resolves Q13) | Accepted | 2026-12-06 |
 
 ## Open questions
 
@@ -48,4 +49,4 @@ and is removed from this list.
 | ID | Question | Options on the table | Needed before |
 |----|----------|----------------------|---------------|
 | Q7 | Installer tooling (`REQ §10`) | (a) Inno Setup; (b) WiX; (c) Velopack (installer + updates). Deferred by the owner until the packaging stage. Must also install the WebView2 runtime if missing (ADR 0009) | Release |
-| Q13 | TikTok section layout (`REQ §4`) | Owner's direction (2026-12-06): when TikTok starts, a part of the screen is given to it. To discuss: side-by-side with the explorer / a separate window on part of the screen / full window with the explorer hidden; which part and how it is chosen | Stage 5 |
+| Q14 | Gesture to open TikTok (`REQ §4`: no mouse / keyboard) | Owner (2026-12-06): a "secret" launch gesture to be invented later; until then a secret button + Ctrl+Shift+T (ADR 0026). Options to discuss: a new pose (e.g. from the reserve row of the gesture table), a gesture sequence, a TikTok tile in the root folder | Before release |

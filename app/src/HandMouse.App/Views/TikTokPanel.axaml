@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HandMouse.App.ViewModels"
+             xmlns:loc="using:HandMouse.App.Localization"
+             x:Class="HandMouse.App.Views.TikTokPanel"
+             x:DataType="vm:TikTokViewModel">
+    <Border BorderThickness="1,0,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+        <DockPanel>
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="12,8">
+                <TextBlock Text="TikTok" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="✕" Command="{Binding CloseCommand}" ToolTip.Tip="{loc:Tr Back}"/>
+            </Grid>
+            <Panel>
+                <!-- the WebView is created in code when the column opens (see TikTokPanel.axaml.cs) -->
+                <Panel x:Name="WebHost" IsVisible="{Binding !Offline}"/>
+                <StackPanel IsVisible="{Binding Offline}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+                    <TextBlock Text="{loc:Tr TikTok_Offline}" FontSize="16" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="320"/>
+                    <Button Content="{loc:Tr TikTok_Retry}" Command="{Binding RetryCommand}" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Panel>
+        </DockPanel>
+    </Border>
+</UserControl>
