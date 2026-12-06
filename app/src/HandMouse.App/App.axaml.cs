@@ -48,8 +48,13 @@ public partial class App : Application
 
             var thumbnails = new ThumbnailService(ThumbnailService.DefaultDirectory);
             Task.Run(thumbnails.Trim); // keep the cache under its limit (ADR 0024)
-            desktop.MainWindow = new MainWindow(new MainWindowViewModel(controller, thumbnails), () => new SettingsViewModel(controller));
+            var screenshots = new ScreenshotService(settings, controller);
+            desktop.MainWindow = new MainWindow(
+                new MainWindowViewModel(controller, thumbnails, screenshots.TakeAsync),
+                () => new SettingsViewModel(controller));
             var overlay = new OverlayWindow(settings) { DataContext = new OverlayViewModel(controller) };
+            screenshots.MainWindow = desktop.MainWindow;
+            screenshots.Overlay = overlay;
             desktop.MainWindow.Opened += (_, _) => overlay.Show();
             desktop.Exit += (_, _) =>
             {

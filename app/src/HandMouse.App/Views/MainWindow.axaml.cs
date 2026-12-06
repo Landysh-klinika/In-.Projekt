@@ -9,6 +9,7 @@ namespace HandMouse.App.Views;
 public partial class MainWindow : Window
 {
     private SettingsWindow? _settings;
+    private HelpWindow? _help;
 
     public MainWindow()
     {
@@ -32,6 +33,19 @@ public partial class MainWindow : Window
             _settings.Show(this);
         };
 
+        viewModel.ShowHelp = () =>
+        {
+            if (_help is { IsVisible: true })
+            {
+                _help.Activate();
+                return;
+            }
+
+            _help = new HelpWindow { DataContext = new HelpViewModel() };
+            _help.Closed += (_, _) => _help = null;
+            _help.Show(this);
+        };
+
         // TikTok column: 9:16 of the content height, like the vertical videos (ADR 0026)
         SizeChanged += (_, e) => TikTokColumn.Width = Math.Max(320, (e.NewSize.Height - 60) * 9 / 16);
 
@@ -41,6 +55,13 @@ public partial class MainWindow : Window
         {
             if (e.Source is ComboBox or ComboBoxItem or TextBox)
                 return;
+            if (e.Key == Key.F1)
+            {
+                viewModel.ShowHelp?.Invoke();
+                e.Handled = true;
+                return;
+            }
+
             if (e.Key == Key.T && e.KeyModifiers == (KeyModifiers.Control | KeyModifiers.Shift))
             {
                 viewModel.ToggleTikTok();

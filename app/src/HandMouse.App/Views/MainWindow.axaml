@@ -55,6 +55,7 @@
                             Background="Transparent" BorderThickness="0" Padding="4">
                         <PathIcon Data="{StaticResource Icon.video}" Width="16" Height="16"/>
                     </Button>
+                    <Button Content="?" Command="{Binding OpenHelpCommand}" ToolTip.Tip="{loc:Tr Help_Title}" MinWidth="36"/>
                     <Button Content="{loc:Tr Settings}" Command="{Binding OpenSettingsCommand}"/>
                 </StackPanel>
             </Grid>

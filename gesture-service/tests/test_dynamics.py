@@ -57,6 +57,16 @@ def test_heart_pose():
     assert rules.heart(FIST) < 0.3
 
 
+def test_heart_with_bent_index_is_not_a_like():
+    """The owner bends the index finger in a heart; four curled fingers + thumb up must still be a
+    heart, not a like (ADR 0028)."""
+    lm = list(finger_heart())
+    lm[6], lm[7], lm[8] = (0.44, 0.5, 0.0), (0.47, 0.44, 0.0), (0.49, 0.45, 0.0)
+    assert rules.heart(lm) > 0.8
+    assert rules.thumbs_up(lm) < 0.2
+    assert rules.classify(lm)[0] == "heart"
+
+
 def test_l_shape_pose():
     assert rules.l_shape(l_shape()) > 0.9
     assert rules.l_shape(place(l_shape(), 0.6, 0.3, 0.7, 180)) > 0.9  # rotation does not matter
@@ -82,6 +92,26 @@ def test_swipe_left_up_down():
     assert run_swipes(
         still(0.5, 0.3, 400) + path([(0.5, 0.3), (0.5, 0.65)], 330) + still(0.5, 0.65, 400)
     ) == ["swipe_down"]
+
+
+def test_swipe_without_a_full_stop():
+    """The hand need not stop after a swipe, slowing down inside the frame is enough (ADR 0028)."""
+    moves = (
+        still(0.7, 0.5, 400)
+        + path([(0.7, 0.5), (0.35, 0.5)], 330)
+        + path([(0.35, 0.5), (0.3, 0.5)], 600)  # keeps drifting slowly
+    )
+    assert run_swipes(moves) == ["swipe_left"]
+
+
+def test_swipe_at_low_fps_with_lost_frames():
+    """~8 FPS and the blurred hand lost in the middle of the movement (session 3, ADR 0028)."""
+    det = SwipeDetector()
+    frames = [(0, 0.7), (125, 0.7), (250, 0.7), (375, None), (500, 0.25), (625, 0.25), (750, 0.26)]
+    events = []
+    for t, x in frames:
+        events += det.update([] if x is None else [hand("right", place(OPEN, x, 0.6, 0.5))], t)
+    assert [e.gesture for e in events] == ["swipe_left"]
 
 
 def test_slow_movement_is_not_a_swipe():
@@ -186,3 +216,21 @@ def test_zoom_center_moves_with_hands():
     frames = [frame_hands(0.3, 0.5)] * 12 + [frame_hands(0.3, 0.5 - 0.01 * i) for i in range(10)]
     msgs = [m for m in run_pipeline(frames) if m["type"] == "zoom"]
     assert msgs[-1]["center"]["y"] < msgs[0]["center"]["y"] - 0.05
+
+
+def test_zoom_jitter_is_ignored():
+    frames = [frame_hands(0.3)] * 12 + [
+        frame_hands(0.3 + (0.002 if i % 2 else -0.002)) for i in range(20)
+    ]
+    msgs = [m for m in run_pipeline(frames) if m["type"] == "zoom"]
+    assert {m["scale"] for m in msgs} == {1.0}
+
+
+def test_zoom_is_smoothed():
+    """A sudden jump of the frame size is followed gradually, not in one step (ADR 0028)."""
+    frames = [frame_hands(0.3)] * 12 + [frame_hands(0.45)] * 15
+    scales = [m["scale"] for m in run_pipeline(frames) if m["type"] == "zoom"]
+    updates = [s for s in scales[1:] if s != 1.0]  # after the frames held still
+    assert 1.0 < updates[0] < 1.3
+    assert updates == sorted(updates)
+    assert updates[-1] > 1.45

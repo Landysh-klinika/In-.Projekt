@@ -19,7 +19,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly AppController _app;
     private readonly Localizer _loc = Localizer.Instance;
 
-    public MainWindowViewModel(AppController app, ThumbnailService thumbnails)
+    public MainWindowViewModel(AppController app, ThumbnailService thumbnails, Func<Task>? takeScreenshot = null)
     {
         _app = app;
         Explorer = new ExplorerViewModel(app, thumbnails) { OpenFile = OpenViewer };
@@ -27,6 +27,13 @@ public partial class MainWindowViewModel : ViewModelBase
         // while the TikTok column is open, it gets the gestures (REQ §4.2)
         app.GestureCommand += message =>
         {
+            // the heart is a global action: a screenshot everywhere, also over TikTok (REQ §5.1)
+            if (message is GestureMessage { Gesture: GestureNames.Heart })
+            {
+                _ = takeScreenshot?.Invoke();
+                return;
+            }
+
             if (!TikTok.HandleGesture(message))
                 CurrentPage.HandleGesture(message);
         };
@@ -38,6 +45,12 @@ public partial class MainWindowViewModel : ViewModelBase
 
     /// <summary>Opens the settings window; set by the view.</summary>
     public Action? ShowSettings { get; set; }
+
+    /// <summary>Opens the gesture help; set by the view.</summary>
+    public Action? ShowHelp { get; set; }
+
+    [RelayCommand]
+    private void OpenHelp() => ShowHelp?.Invoke();
 
     public ExplorerViewModel Explorer { get; }
 

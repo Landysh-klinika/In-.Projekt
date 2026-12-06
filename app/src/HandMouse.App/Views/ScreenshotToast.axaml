@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="HandMouse.App.Views.ScreenshotToast"
+        Title="HandMouse screenshot"
+        WindowDecorations="None"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        SizeToContent="WidthAndHeight"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent">
+    <!-- "Screenshot saved" with a thumbnail (REQ §5.1, ADR 0027); same look as the overlay indicator -->
+    <Border Background="#E6202124" CornerRadius="14" Padding="10" Margin="2">
+        <StackPanel Spacing="8">
+            <Border CornerRadius="6" ClipToBounds="True">
+                <Image x:Name="Thumb" MaxWidth="260" MaxHeight="150" Stretch="Uniform"/>
+            </Border>
+            <TextBlock x:Name="Caption" Foreground="White" FontSize="14" FontWeight="SemiBold"/>
+            <TextBlock x:Name="FileName" Foreground="#CCFFFFFF" FontSize="12" MaxWidth="260" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+    </Border>
+</Window>

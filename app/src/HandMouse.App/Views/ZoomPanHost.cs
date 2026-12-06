@@ -8,14 +8,18 @@ namespace HandMouse.App.Views;
 
 /// <summary>
 /// Shows its child zoomed and panned by a <see cref="ZoomPanState"/> (frame gesture, wheel, drag;
-/// ADR 0025). The child is laid out to fit; the state's scale / offset are applied as a transform.
+/// ADR 0025). The child is laid out to fit; the state's scale / offset are applied as a transform,
+/// approached smoothly on every screen frame (ADR 0028) - a mouse drag is shown at once.
 /// </summary>
 public sealed class ZoomPanHost : Decorator
 {
     public static readonly StyledProperty<ZoomPanState?> StateProperty =
         AvaloniaProperty.Register<ZoomPanHost, ZoomPanState?>(nameof(State));
 
+    private readonly ZoomPanAnimation _shown = new();
     private Point? _dragFrom;
+    private bool _animating;
+    private TimeSpan? _lastFrame;
 
     static ZoomPanHost()
     {
@@ -52,11 +56,56 @@ public sealed class ZoomPanHost : Decorator
 
     private void OnStateChanged(AvaloniaPropertyChangedEventArgs e)
     {
-        if (e.OldValue is ZoomPanState old)
-            old.Changed -= Apply;
         if (e.NewValue is ZoomPanState state)
-            state.Changed += Apply;
+        {
+            state.Changed += OnStateValuesChanged;
+            _shown.SnapTo(state);
+        }
+
+        if (e.OldValue is ZoomPanState previous)
+            previous.Changed -= OnStateValuesChanged;
         Apply();
+    }
+
+    private void OnStateValuesChanged()
+    {
+        if (State is null)
+            return;
+        if (_dragFrom is not null)
+        {
+            _shown.SnapTo(State);
+            Apply();
+            return;
+        }
+
+        if (_animating)
+            return;
+        _animating = true;
+        _lastFrame = null;
+        RequestFrame();
+    }
+
+    private void RequestFrame()
+    {
+        if (TopLevel.GetTopLevel(this) is { } top)
+            top.RequestAnimationFrame(OnFrame);
+        else
+            _animating = false;
+    }
+
+    private void OnFrame(TimeSpan time)
+    {
+        var elapsed = _lastFrame is { } last ? (time - last).TotalMilliseconds : 16;
+        _lastFrame = time;
+        if (State is null || !_shown.Step(State, elapsed))
+        {
+            _animating = false;
+            Apply();
+            return;
+        }
+
+        Apply();
+        RequestFrame();
     }
 
     protected override Size ArrangeOverride(Size finalSize)
@@ -70,9 +119,9 @@ public sealed class ZoomPanHost : Decorator
     {
         if (Child is null)
             return;
-        var s = State;
+        var s = _shown;
         Child.RenderTransformOrigin = RelativePoint.Center;
-        Child.RenderTransform = s is null
+        Child.RenderTransform = State is null
             ? null
             : new TransformGroup
             {

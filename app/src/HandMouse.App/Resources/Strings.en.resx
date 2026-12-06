@@ -108,5 +108,19 @@
   <data name="PdfPage" xml:space="preserve"><value>Page {0} of {1}</value></data>
   <data name="TikTok_Offline" xml:space="preserve"><value>No internet connection. TikTok works only online.</value></data>
   <data name="TikTok_Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Screenshot_Saved" xml:space="preserve"><value>Screenshot saved</value></data>
+  <data name="Screenshot_Failed" xml:space="preserve"><value>The screenshot could not be taken</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>Help: gestures</value></data>
+  <data name="Help_ZoomName" xml:space="preserve"><value>Two-hand frame</value></data>
+  <data name="Help_open_palm" xml:space="preserve"><value>Hold an open palm for 1.5 s: pause or resume video and audio.</value></data>
+  <data name="Help_swipe_left" xml:space="preserve"><value>Move an open hand quickly to the left: previous item, file or page.</value></data>
+  <data name="Help_swipe_right" xml:space="preserve"><value>Move an open hand quickly to the right: next item, file or page.</value></data>
+  <data name="Help_swipe_up" xml:space="preserve"><value>Move the hand up: one row up in the explorer.</value></data>
+  <data name="Help_swipe_down" xml:space="preserve"><value>Move the hand down: one row down in the explorer.</value></data>
+  <data name="Help_thumbs_up" xml:space="preserve"><value>Thumbs up: open a folder or file; in TikTok — like.</value></data>
+  <data name="Help_thumbs_down" xml:space="preserve"><value>Thumbs down: back — close the file, go to the parent folder or leave TikTok.</value></data>
+  <data name="Help_heart" xml:space="preserve"><value>Finger heart with the thumb and index finger of one hand: screenshot.</value></data>
+  <data name="Help_zoom" xml:space="preserve"><value>Make an L with both hands and hold: spread to zoom in, bring together to zoom out, move the frame to pan.</value></data>
+  <data name="Help_Keyboard" xml:space="preserve"><value>Everything also works with mouse and keyboard: arrows, Enter, Backspace, Space, +/−. F1 — this help, Ctrl+Alt+G — turn gestures on or off.</value></data>
   <data name="ExplorerHint" xml:space="preserve"><value>Swipes — select, thumbs up — open, thumbs down — back. Mouse: double-click; keys: arrows, Enter, Backspace.</value></data>
 </root>

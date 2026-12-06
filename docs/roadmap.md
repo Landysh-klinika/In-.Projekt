@@ -54,9 +54,10 @@
 - [x] Secret button + Ctrl+Shift+T to open
 - [ ] Q14: launch gesture
 
-## Stage 6 — System actions and feedback
-- [ ] Screenshot with notification (`§5.1`)
-- [ ] Help screen; camera preview window in the service (`§8`, ADR 0011)
+## Stage 6 — System actions and feedback (ADR 0027)
+- [x] Screenshot with the heart: screen with the app, PNG in the screenshot folder, popup with a thumbnail (`§5.1`)
+- [x] Help screen with the gestures ("?" button, F1) (`§8`)
+- [x] Camera preview window in the service (`§8`, ADR 0011 — done in stage 1)
 
 ## Stage 7 — Packaging
 - [ ] Resolve Q7 (installer; deferred until this stage)

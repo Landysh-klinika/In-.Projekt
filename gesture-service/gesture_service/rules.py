@@ -86,14 +86,6 @@ def open_palm(lm: Sequence[Point]) -> float:
     return min(finger_extended(lm, f) for f in FINGERS)
 
 
-def thumbs_up(lm: Sequence[Point]) -> float:
-    return min(_folded_four(lm), thumb_extended(lm), _ramp(thumb_vertical(lm), 0.4, 0.7))
-
-
-def thumbs_down(lm: Sequence[Point]) -> float:
-    return min(_folded_four(lm), thumb_extended(lm), _ramp(-thumb_vertical(lm), 0.4, 0.7))
-
-
 def _segment_distance(p: Point, a: Point, b: Point) -> float:
     dx, dy = b[0] - a[0], b[1] - a[1]
     length2 = dx * dx + dy * dy
@@ -103,22 +95,53 @@ def _segment_distance(p: Point, a: Point, b: Point) -> float:
     return math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy))
 
 
-def heart(lm: Sequence[Point]) -> float:
-    """One-hand "finger heart": index finger up, the thumb tip crossing it above its middle joint,
-    middle / ring / pinky curled (ADR 0019, tuned on the owner's recorded session)."""
-    size = palm_size(lm)
-    on_index = min(
+def thumb_index_distance(lm: Sequence[Point]) -> float:
+    """Distance from the thumb tip to the upper part of the index finger (PIP -> tip), in palm
+    sizes: < ~0.6 in a finger heart, > ~0.95 in a like / dislike (ADR 0028, session 3)."""
+    d = min(
         _segment_distance(lm[THUMB_TIP], lm[INDEX_PIP], lm[INDEX_DIP]),
         _segment_distance(lm[THUMB_TIP], lm[INDEX_DIP], lm[INDEX_TIP]),
     )
-    thumb_on_index = _ramp(on_index / size, 0.45, 0.3)
+    return d / palm_size(lm)
+
+
+# the thumb tip counts as "on the index finger" below ON, "off" above OFF (ADR 0028)
+THUMB_ON_INDEX = 0.6
+THUMB_OFF_INDEX = 0.8
+
+
+def heart(lm: Sequence[Point]) -> float:
+    """One-hand "finger heart": the thumb tip lies on the upper part of the index finger and is not
+    below its middle joint, middle / ring / pinky curled. The index finger may be bent - people
+    often bend it (ADR 0028, replaces the straight-index rule of ADR 0019)."""
+    size = palm_size(lm)
+    thumb_on_index = _ramp(thumb_index_distance(lm), THUMB_OFF_INDEX, THUMB_ON_INDEX)
     thumb_high = _ramp((lm[INDEX_PIP][1] - lm[THUMB_TIP][1]) / size, -0.15, 0.05)
+    # a fist also has the thumb on the index finger: in a heart the index tip is raised well above
+    # its knuckle and the thumb tip is far from the knuckle (sessions 1-3)
+    index_raised = _ramp((lm[INDEX_MCP][1] - lm[INDEX_TIP][1]) / size, 0.3, 0.8)
+    thumb_raised = _ramp(_dist(lm[THUMB_TIP], lm[INDEX_MCP]) / size, 0.8, 1.1)
     return min(
         _folded(lm, ("middle", "ring", "pinky")),
-        finger_extended(lm, "index"),
         thumb_on_index,
         thumb_high,
+        index_raised,
+        thumb_raised,
     )
+
+
+def thumbs_up(lm: Sequence[Point]) -> float:
+    # a heart with a bent index finger also has four fingers curled and the thumb up (ADR 0028)
+    return min(
+        _folded_four(lm),
+        thumb_extended(lm),
+        _ramp(thumb_vertical(lm), 0.4, 0.7),
+        1.0 - heart(lm),
+    )
+
+
+def thumbs_down(lm: Sequence[Point]) -> float:
+    return min(_folded_four(lm), thumb_extended(lm), _ramp(-thumb_vertical(lm), 0.4, 0.7))
 
 
 def l_shape(lm: Sequence[Point]) -> float:

@@ -16,8 +16,8 @@ Code name `HandMouse`. Layout (ADR 0004): `app/` — C# solution (`HandMouse.App
 `HandMouse.Core.Tests`); `gesture-service/` — Python package with pytest tests. Tests: xUnit + pytest,
 gesture tests on recorded landmark JSON — never on stored images/video (ADR 0005).
 
-Status: Stages 1–5 done (gesture service, app core, explorer, viewers — DOCX postponed, TikTok);
-next — system actions (screenshot). TikTok selectors live in `app/src/HandMouse.App/tiktok.json`.
+Status: Stages 1–6 done (gesture service, app core, explorer, viewers — DOCX postponed, TikTok,
+screenshot + help); next — packaging (stage 7, Q7). TikTok selectors live in `app/src/HandMouse.App/tiktok.json`.
 PDFtoImage is pinned to 5.2.x: newer versions need SkiaSharp 4, Avalonia 12 uses 3.119 (ADR 0025). Versions and tooling:
 ADR 0014.
 

@@ -40,6 +40,9 @@ Rules:
 | [0024](0024-file-explorer.md) | File explorer: window layout, thumbnails cache, viewer placeholder | Accepted | 2026-12-06 |
 | [0025](0025-viewers.md) | Viewers: PDFtoImage for PDF, LibVLC frames for video, DOCX postponed | Accepted | 2026-12-06 |
 | [0026](0026-tiktok-section.md) | TikTok section: right column, Avalonia WebView, selectors in a config file (resolves Q13) | Accepted | 2026-12-06 |
+| [0027](0027-screenshot-and-help.md) | Screenshot with the heart gesture, help screen | Accepted | 2026-12-06 |
+| [0028](0028-gesture-tuning-heart-swipes-zoom.md) | Gesture tuning: heart rule, simpler swipes, smoothed zoom | Accepted | 2026-12-06 |
+| [0029](0029-zoom-animation-and-camera-light.md) | Zoom animation in the app; camera frame rate depends on the light | Accepted | 2026-12-06 |
 
 ## Open questions
 

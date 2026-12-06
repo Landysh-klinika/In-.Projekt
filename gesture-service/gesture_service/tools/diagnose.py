@@ -3,7 +3,9 @@
     uv run python -m gesture_service.tools.diagnose --record session.jsonl
 
 The tool prompts the user through phases (``--scenario static``: open palm, like, dislike with each
-hand; ``--scenario dynamic``: swipes, heart, zoom frame, natural movements), classifies every frame
+hand; ``--scenario dynamic``: swipes, heart, zoom frame, natural movements; ``--scenario tune``:
+heart vs like / dislike and many swipes; ``--scenario vertical``: up / down swipes and zoom,
+ADR 0028), classifies every frame
 with the service's recognizer and rules, and prints per phase:
 the share of frames with a hand, the share of frames where the rules see the expected gesture,
 and the events the service's ``GesturePipeline`` produces.
@@ -52,7 +54,40 @@ DYNAMIC_PHASES: list[tuple[str, str | None, str, float]] = [
     ("natural", None, "Move naturally: raise / lower hands, scratch head, NO gestures", 10),
     ("rest", None, "Hands DOWN, out of the frame", 3),
 ]
-SCENARIOS = {"static": STATIC_PHASES, "dynamic": DYNAMIC_PHASES}
+# Tuning session for ADR 0028: the heart against like / dislike, many swipes per direction.
+TUNE_PHASES: list[tuple[str, str | None, str, float]] = [
+    ("prepare", None, "Get ready: sit ~50 cm from the camera, RIGHT hand", 4),
+    ("heart", "heart", "Finger HEART your usual way, hold 1-2 s, drop, repeat 4 times", 14),
+    ("like", "thumbs_up", "LIKE (thumb up), hold 1-2 s, drop, repeat 3 times", 10),
+    ("dislike", "thumbs_down", "DISLIKE (thumb down), hold 1-2 s, drop, repeat 3 times", 10),
+    ("swipe_left", "swipe_left", "OPEN hand: swipe LEFT 5 times, your natural way", 14),
+    ("swipe_right", "swipe_right", "OPEN hand: swipe RIGHT 5 times, your natural way", 14),
+    ("swipe_up", "swipe_up", "OPEN hand: swipe UP 5 times, your natural way", 14),
+    ("swipe_down", "swipe_down", "OPEN hand: swipe DOWN 5 times, your natural way", 14),
+    ("natural", None, "Move naturally: raise / lower hands, scratch head, NO gestures", 10),
+    ("rest", None, "Hands DOWN, out of the frame", 3),
+]
+# Vertical swipes and zoom out (ADR 0028, after the live check).
+VERTICAL_PHASES: list[tuple[str, str | None, str, float]] = [
+    ("prepare", None, "Get ready: sit ~50 cm from the camera, RIGHT hand", 4),
+    ("swipe_up", "swipe_up", "OPEN hand: swipe UP 5 times, your natural way", 14),
+    ("swipe_down", "swipe_down", "OPEN hand: swipe DOWN 5 times, your natural way", 14),
+    ("zoom_in", "zoom", "BOTH hands L-frame, hold, then SPREAD hands apart; repeat 2 times", 12),
+    (
+        "zoom_out",
+        "zoom",
+        "BOTH hands L-frame wide, hold, then bring hands TOGETHER; repeat 2 times",
+        12,
+    ),
+    ("natural", None, "Move naturally: raise / lower hands, NO gestures", 10),
+    ("rest", None, "Hands DOWN, out of the frame", 3),
+]
+SCENARIOS = {
+    "static": STATIC_PHASES,
+    "dynamic": DYNAMIC_PHASES,
+    "tune": TUNE_PHASES,
+    "vertical": VERTICAL_PHASES,
+}
 SETTLE_MS = 1000  # the first second of a phase is ignored in frame statistics
 
 

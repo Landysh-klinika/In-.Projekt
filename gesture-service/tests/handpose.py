@@ -49,10 +49,10 @@ def make_hand(extended: set[str] | bool, thumb: str) -> Landmarks:
 
 
 def finger_heart() -> Landmarks:
-    """One-hand heart as the owner shows it: index finger straight up, the thumb tip crossing it
-    near the DIP joint, other fingers curled."""
+    """One-hand heart as the owner shows it: index finger up, the thumb tip raised to it
+    near its tip, other fingers curled."""
     lm = make_hand({"index"}, "tucked")
-    thumb = [(0.47, 0.72), (0.49, 0.64), (0.47, 0.55), (0.445, 0.47)]
+    thumb = [(0.47, 0.72), (0.49, 0.6), (0.47, 0.46), (0.445, 0.36)]
     for i, (x, y) in enumerate(thumb, start=1):
         lm[i] = (x, y, 0.0)
     return lm

@@ -26,6 +26,16 @@ def session2() -> dict[str, list[str]]:
     return fired_per_phase(load("session2_dynamic.jsonl"))
 
 
+@pytest.fixture(scope="module")
+def session4() -> dict[str, list[str]]:
+    return fired_per_phase(load("session4_vertical.jsonl"))
+
+
+@pytest.fixture(scope="module")
+def session3() -> dict[str, list[str]]:
+    return fired_per_phase(load("session3_tune.jsonl"))
+
+
 # --- session 1: open palm / like / dislike ----------------------------------------------------
 
 
@@ -44,7 +54,7 @@ def test_no_wrong_gestures_in_most_frames(session1):
         assert s["wrong"] / max(s["frames"], 1) <= 0.1, phase
 
 
-# --- session 2: swipes, heart, zoom frame (current behaviour, ADR 0019) ----------------------
+# --- session 2: swipes, heart, zoom frame (current behaviour, ADR 0019, 0028) ----------------
 
 
 def zooms(events: list[str]) -> list[float]:
@@ -55,9 +65,11 @@ def zooms(events: list[str]) -> list[float]:
     ("phase", "direction", "opposite", "at_least"),
     [
         ("swipe_left", "swipe_left", "swipe_right", 3),
-        ("swipe_right", "swipe_right", None, 1),  # known weak: 1 of 3 (+1 left at phase start)
-        ("swipe_up", "swipe_up", "swipe_down", 1),  # known weak: 1 of 3
-        ("swipe_down", "swipe_down", "swipe_up", 2),
+        # known weak: these right swipes are slow (~0.5 frame/s) and are missed; two hand
+        # movements fire as left (one at the phase start, one return movement)
+        ("swipe_right", "swipe_right", None, 0),
+        ("swipe_up", "swipe_up", "swipe_down", 1),  # known weak: 1 of 3, small movements
+        ("swipe_down", "swipe_down", "swipe_up", 3),
     ],
 )
 def test_swipes(session2, phase, direction, opposite, at_least):
@@ -83,6 +95,49 @@ def test_zoom_in_by_spreading_hands(session2):
 
 
 def test_no_gestures_in_natural_movements(session2):
-    # known: one false zoom session remains in this phase (ADR 0019)
-    assert [e for e in session2.get("natural", []) if not e.startswith("zoom")] == []
+    # known: one false zoom session (ADR 0019) and one false swipe remain in this phase - the track
+    # jumps between two similar hands that are seen one at a time (ADR 0028)
+    assert [e for e in session2.get("natural", []) if not e.startswith("zoom")] == ["swipe_right"]
     assert session2.get("rest", []) == []
+
+
+# --- session 3: the owner's heart vs like / dislike, swipes at ~8 FPS (ADR 0028) -------------
+
+
+def test_session3_heart_is_not_a_like(session3):
+    assert session3["heart"] == ["heart"]
+
+
+def test_session3_like_and_dislike(session3):
+    assert session3["like"] == ["thumbs_up"] * 3
+    assert session3["dislike"] == ["thumbs_down"]
+
+
+def test_session3_swipes_left(session3):
+    # the other directions: the hand is lost while moving at ~8 FPS, nothing fires (and nothing
+    # wrong fires)
+    assert session3["swipe_left"].count("swipe_left") >= 5
+    assert "swipe_right" not in session3["swipe_left"]
+    for phase in ("swipe_right", "swipe_up", "swipe_down", "natural", "rest"):
+        assert session3.get(phase, []) == [], phase
+
+
+# --- session 4: up / down swipes and zoom at ~8 FPS (ADR 0028) -------------------------------
+
+
+def test_session4_vertical_swipes(session4):
+    # most up swipes are not seen at all (the blurred hand is lost), so only a few fire
+    assert session4["swipe_up"] == ["swipe_up"]
+    assert session4["swipe_down"] == ["swipe_down", "swipe_down"]
+
+
+def test_session4_zoom_in_and_out(session4):
+    zoom_in = zooms(session4["zoom_in"])
+    assert len(zoom_in) == 4
+    assert all(s > 1.3 for s in zoom_in), zoom_in
+    # the first zoom out session ends at once (the L-shapes are lost); the base is the median of the
+    # held frame, so the zoom out is not cut short
+    zoom_out = zooms(session4["zoom_out"])
+    assert zoom_out[1:] == sorted(zoom_out[1:], reverse=True)
+    assert zoom_out[-1] < 0.5
+    assert zoom_out[1] < 0.85

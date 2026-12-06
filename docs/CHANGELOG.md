@@ -11,6 +11,86 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-06 (gesture tuning, ADR 0028, 0029)
+
+### Verified
+- Owner's live check of stage 6: the heart almost never fires (seen as like / dislike), so the
+  screenshot could not be checked; like / dislike work well; the zoom frame works but is jerky; swipes
+  fire only after many attempts, sometimes in the wrong direction. Help window not checked yet.
+- Rules on `session2_dynamic.jsonl`: the heart rule matches ~40 % of the heart frames.
+- New recording `session3_tune.jsonl` (owner): the camera gave only ~8 FPS (session 2: ~15 FPS);
+  the hand was found in 13-27 % of the frames of the right / up / heart phases - while moving, the
+  blurred hand is lost. Before the changes: heart 0 of 4, left swipes fired as 3 x swipe_right.
+- After the changes (`pytest` 105 passed, ruff clean), events per phase:
+  - session 3: heart 1 (was 0, no likes), like 3, dislike 1, swipe left 6 with no wrong direction
+    (was 3 x right); right / up / down — nothing fires (hand not seen).
+  - session 2: left 5, up 1, down 3 (was 3 / 1 / 2), heart 2; right 0 + 2 wrong lefts (slow right
+    swipes ~0.5 frame/s are below the speed limit, their return movements fire); natural movements:
+    one false swipe (track jumps between two similar hands).
+  - session 1 (static): unchanged, every gesture fires once.
+- Owner's live check in the app after the changes (afternoon light): the heart works (screenshot
+  taken), left / right swipes are more stable, up / down swipes still work poorly, zoom is
+  smoother but needs more work. Help window still not checked.
+- New recording `session4_vertical.jsonl` (up / down swipes, zoom): still ~7.5 FPS. Camera probe
+  (frames not stored): auto exposure gives 7.5 FPS at brightness ~60; manual exposure gives 30 FPS
+  but an almost black picture - the room is too dark for this webcam, software cannot fix it. The
+  camera was left in auto exposure (checked). In most up swipes the hand is not seen while moving.
+- Zoom out started late: during the 300 ms hold the hands already move, and the base was the frame
+  size at the start. Now the base is the median size of the held frame and the smoothing weight
+  depends on the time between frames (time constant 120 ms) - less lag at ~8 FPS. Session 4: zoom in
+  x1.33-1.67 (4 of 4), zoom out x0.78 / x0.44 (was x0.71 / x0.51 with a later start); session 2:
+  zoom out x0.91 (was x1.08). `pytest` 107 passed (+2 tests on session 4).
+- ADR 0029: up / down swipes to be checked again with more light; zoom animated in the app -
+  `HandMouse.Core/Viewers/ZoomPanAnimation` + 4 tests (89 C# tests), `ZoomPanHost` follows it on every
+  screen frame (mouse drag shown at once). `dotnet build` 0 warnings, `dotnet test` 89 passed.
+  `docs/architecture.md`, `docs/decisions/README.md`.
+- Owner's live check with a lamp in front (after ADR 0029): everything works - heart (screenshot),
+  like / dislike, swipes in all four directions, zoom in / out (smooth), help window. Stage 6 is
+  verified.
+
+### Added
+- ADR 0028; `diagnose --scenario tune` (heart vs like / dislike, 5 swipes per direction);
+  fixture `session3_tune.jsonl` + 3 tests; tests: heart with a bent index, swipe without a full stop,
+  swipe at ~8 FPS with lost frames, zoom jitter ignored, zoom smoothing.
+
+### Changed
+- `rules.py`: heart = thumb tip on the upper index finger (`thumb_index_distance` < 0.6 palm
+  sizes) + index tip raised above its knuckle + thumb tip far from the knuckle + middle / ring /
+  pinky curled; the index finger may be bent. `thumbs_up` is capped by `1 - heart`.
+- `dynamics.py` swipes: travel 15 % (x) / 12 % (y) of the frame, axis ratio 1.5, mean speed >= 0.7
+  frame/s, the hand must be visible 100 ms before (2 frames at 8 FPS), start speed < 0.5, confirm
+  when the hand slows below 0.8 inside the frame (no full stop), at least half of the movement samples
+  with an open hand; tracking: a hand 2-3x smaller in place after a fast movement is the same hand,
+  among hands of similar size the one nearest to the track is followed.
+- `dynamics.py` zoom: exponential smoothing (0.35) of the frame size and center, dead zone 0.015
+  scale / 0.006 frame.
+- Tried and dropped: suppressing "return movements" by remembering small movements — it locked the
+  detector into the wrong direction after a missed swipe.
+
+### Decided
+- ADR 0028 — heart rule rewritten (bent index allowed, like / dislike need the thumb off the index),
+  simpler swipe detector, no fist gesture for now, zoom smoothing in the gesture service.
+
+## 2026-12-06 (screenshot and help, stage 6)
+
+### Added
+- `HandMouse.Core/Screenshots/ScreenshotNaming` + 2 tests (85 C# tests).
+- `HandMouse.App`: `Platform/ScreenCapture` (GDI BitBlt), `Services/ScreenshotService`,
+  `Views/ScreenshotToast`, `Views/HelpWindow` + `HelpViewModel`; "?" button and F1; 14 new strings
+  (119 in total).
+- ADR 0027.
+
+### Changed
+- The heart gesture is handled globally (screenshot on any page and over TikTok).
+- `docs/roadmap.md`, `docs/architecture.md`, `docs/decisions/README.md`, `CLAUDE.md`.
+
+### Verified
+- `dotnet build` 0 warnings, `dotnet test` 85 passed; the app starts and exits cleanly.
+- Not verified yet: the screenshot (file, popup) and the help window — for the owner.
+
+### Decided
+- ADR 0027 — screenshot of the screen with the app, own popup with a thumbnail, help via "?" and F1.
+
 ## 2026-12-06 (TikTok, stage 5)
 
 ### Added

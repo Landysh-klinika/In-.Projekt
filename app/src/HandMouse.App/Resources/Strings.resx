@@ -108,5 +108,19 @@
   <data name="PdfPage" xml:space="preserve"><value>Страница {0} из {1}</value></data>
   <data name="TikTok_Offline" xml:space="preserve"><value>Нет подключения к интернету. TikTok работает только онлайн.</value></data>
   <data name="TikTok_Retry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="Screenshot_Saved" xml:space="preserve"><value>Скриншот сохранён</value></data>
+  <data name="Screenshot_Failed" xml:space="preserve"><value>Не удалось сделать скриншот</value></data>
+  <data name="Help_Title" xml:space="preserve"><value>Подсказка: жесты</value></data>
+  <data name="Help_ZoomName" xml:space="preserve"><value>Рамка из двух рук</value></data>
+  <data name="Help_open_palm" xml:space="preserve"><value>Держите открытую ладонь 1,5 с: пауза или продолжение видео и звука.</value></data>
+  <data name="Help_swipe_left" xml:space="preserve"><value>Быстро проведите открытой рукой влево: предыдущий элемент, файл или страница.</value></data>
+  <data name="Help_swipe_right" xml:space="preserve"><value>Быстро проведите открытой рукой вправо: следующий элемент, файл или страница.</value></data>
+  <data name="Help_swipe_up" xml:space="preserve"><value>Проведите рукой вверх: строка выше в проводнике.</value></data>
+  <data name="Help_swipe_down" xml:space="preserve"><value>Проведите рукой вниз: строка ниже в проводнике.</value></data>
+  <data name="Help_thumbs_up" xml:space="preserve"><value>Большой палец вверх: открыть папку или файл; в TikTok — лайк.</value></data>
+  <data name="Help_thumbs_down" xml:space="preserve"><value>Большой палец вниз: назад — закрыть файл, выйти в родительскую папку или из TikTok.</value></data>
+  <data name="Help_heart" xml:space="preserve"><value>Сердечко из большого и указательного пальцев одной руки: скриншот экрана.</value></data>
+  <data name="Help_zoom" xml:space="preserve"><value>Сложите обе руки буквой L и подержите: разводите руки — приближение, сводите — отдаление, двигайте рамку — перемещение.</value></data>
+  <data name="Help_Keyboard" xml:space="preserve"><value>Всё то же работает мышью и клавиатурой: стрелки, Enter, Backspace, пробел, +/−. F1 — эта подсказка, Ctrl+Alt+G — включить или выключить жесты.</value></data>
   <data name="ExplorerHint" xml:space="preserve"><value>Свайпы — выбор, лайк — открыть, дизлайк — назад. Мышь: двойной щелчок; клавиши: стрелки, Enter, Backspace.</value></data>
 </root>
