@@ -10,6 +10,10 @@
     <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.2.1" />
     <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.1" />
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- Viewers (ADR 0025). PDFtoImage pinned: 5.3+ needs SkiaSharp 4, Avalonia 12 uses SkiaSharp 3.119 -->
+    <PackageVersion Include="PDFtoImage" Version="5.2.1" />
+    <PackageVersion Include="LibVLCSharp" Version="3.10.2" />
+    <PackageVersion Include="VideoLAN.LibVLC.Windows" Version="3.0.24" />
     <!-- Tests -->
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>

@@ -16,7 +16,8 @@ Code name `HandMouse`. Layout (ADR 0004): `app/` — C# solution (`HandMouse.App
 `HandMouse.Core.Tests`); `gesture-service/` — Python package with pytest tests. Tests: xUnit + pytest,
 gesture tests on recorded landmark JSON — never on stored images/video (ADR 0005).
 
-Status: Stage 1 (gesture service), Stage 2 (app core) and Stage 3 (file explorer) done; next — viewers. Versions and tooling:
+Status: Stages 1–4 done (gesture service, app core, explorer, viewers; DOCX postponed); next — TikTok.
+PDFtoImage is pinned to 5.2.x: newer versions need SkiaSharp 4, Avalonia 12 uses 3.119 (ADR 0025). Versions and tooling:
 ADR 0014.
 
 UI: Russian (default), Polish, English — every UI string goes into all three

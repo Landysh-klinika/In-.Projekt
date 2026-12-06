@@ -2,27 +2,22 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:HandMouse.App.ViewModels"
              xmlns:loc="using:HandMouse.App.Localization"
-             xmlns:views="using:HandMouse.App.Views"
              x:Class="HandMouse.App.Views.ViewerView"
              x:DataType="vm:ViewerViewModel">
     <DockPanel>
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="16,10,16,6">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto,Auto" Margin="16,10,16,6">
             <Button Content="{loc:Tr Back}" Command="{Binding CloseCommand}"/>
             <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="18" FontWeight="SemiBold"
                        Margin="16,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+            <TextBlock Grid.Column="2" Text="{Binding Status}" Opacity="0.75" Margin="0,0,16,0" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
                 <Button Content="‹" Command="{Binding PreviousCommand}" MinWidth="40"/>
                 <TextBlock Text="{Binding Position}" VerticalAlignment="Center"/>
                 <Button Content="›" Command="{Binding NextCommand}" MinWidth="40"/>
             </StackPanel>
         </Grid>
 
-        <Panel Margin="16">
-            <Image Source="{Binding Image}" Stretch="Uniform" IsVisible="{Binding IsImage}"/>
-            <StackPanel IsVisible="{Binding !IsImage}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
-                <PathIcon Data="{Binding IconKey, Converter={x:Static views:IconConverter.Instance}}" Width="96" Height="96"/>
-                <TextBlock Text="{Binding Message}" FontSize="18" Opacity="0.8" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="520"/>
-            </StackPanel>
-        </Panel>
+        <!-- ImageContentView / PdfContentView / MediaContentView / PlaceholderContentView via ViewLocator -->
+        <ContentControl Content="{Binding Content}" Margin="8"/>
     </DockPanel>
 </UserControl>

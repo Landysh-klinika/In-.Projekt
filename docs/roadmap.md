@@ -38,12 +38,14 @@
 - [x] Navigation, selection, root-folder rule, edge cases (ADR 0024)
 - [x] Grid / list, sorting, filter, image thumbnails + disk cache; view / sort / filter remembered
 - [x] Mouse and keyboard duplication; viewer placeholder with previous / next and close
-- [ ] Video / PDF thumbnails (with the stage 4 libraries)
+- [x] Video / PDF thumbnails (stage 4)
 
-## Stage 4 — Viewers (`§3`)
-- [ ] Images, zoom and pan during the frame gesture (ADR 0012)
-- [ ] PDF; DOCX via HTML → PDF (ADR 0010)
-- [ ] Video (and audio, optional) with progress bar
+## Stage 4 — Viewers (`§3`, ADR 0025)
+- [x] Images: fit, zoom 1–8× and pan with the frame gesture, wheel, drag, keys
+- [x] PDF (PDFtoImage 5.2.1): page by page, zoom 50–400 %, sharper re-render after zoom
+- [x] Video and audio (LibVLC, frames drawn by Avalonia): pause with open palm, progress bar, seek
+- [x] PDF / video thumbnails
+- [ ] DOCX — postponed by the owner (placeholder for now; ADR 0010 if taken up again)
 
 ## Stage 5 — TikTok (`§4`, main feature)
 - [x] Resolve Q4 (WebView2, ADR 0009)

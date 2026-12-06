@@ -104,6 +104,7 @@
   <data name="Kind_Audio" xml:space="preserve"><value>Dźwięk</value></data>
   <data name="Back" xml:space="preserve"><value>Wstecz</value></data>
   <data name="ViewerPosition" xml:space="preserve"><value>{0} z {1}</value></data>
-  <data name="ViewerPlaceholder" xml:space="preserve"><value>Wbudowany podgląd plików tego typu pojawi się w następnej wersji.</value></data>
+  <data name="ViewerPlaceholder" xml:space="preserve"><value>Wbudowany podgląd plików tego typu nie jest jeszcze obsługiwany.</value></data>
+  <data name="PdfPage" xml:space="preserve"><value>Strona {0} z {1}</value></data>
   <data name="ExplorerHint" xml:space="preserve"><value>Przesunięcia — wybór, kciuk w górę — otwórz, kciuk w dół — wstecz. Mysz: dwuklik; klawisze: strzałki, Enter, Backspace.</value></data>
 </root>

@@ -50,7 +50,14 @@ public partial class MainWindowViewModel : ViewModelBase
             CurrentPage = Explorer;
             Explorer.ReturnFromViewer(lastFile);
         };
+        viewer.Failed = (file, message) =>
+        {
+            CurrentPage = Explorer; // REQ §2.3: a broken file -> message, back to the explorer
+            Explorer.ReturnFromViewer(file);
+            Explorer.ShowToast(message);
+        };
         CurrentPage = viewer;
+        viewer.Start();
     }
 
     [ObservableProperty]

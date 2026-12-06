@@ -38,6 +38,7 @@ Rules:
 | [0022](0022-overlay-icons-settings-window.md) | Overlay indicator, gesture icons, settings window | Accepted, icon part superseded by 0023 | 2026-12-06 |
 | [0023](0023-outline-gesture-icons.md) | Outline vector gesture icons instead of emoji | Accepted | 2026-12-06 |
 | [0024](0024-file-explorer.md) | File explorer: window layout, thumbnails cache, viewer placeholder | Accepted | 2026-12-06 |
+| [0025](0025-viewers.md) | Viewers: PDFtoImage for PDF, LibVLC frames for video, DOCX postponed | Accepted | 2026-12-06 |
 
 ## Open questions
 

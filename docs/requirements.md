@@ -215,7 +215,7 @@ Recommended stack:
 | Main application language | C# (.NET 10) |
 | UI framework | AvaloniaUI (cross-platform) |
 | UI architecture | MVVM (CommunityToolkit.Mvvm) |
-| PDF viewing | PDFium (Docnet.Core) |
+| PDF viewing | PDFium (PDFtoImage 5.2.1 — the same SkiaSharp line as Avalonia 12; ADR 0025) |
 | DOCX viewing | Conversion DOCX → HTML (DocumentFormat.OpenXml) → PDF (printed via WebView2) → viewed with PDFium (ADR 0010) |
 | Video and audio | LibVLCSharp |
 | Embedded browser (TikTok) | Microsoft Edge WebView2 (Windows) behind an abstraction; Linux/macOS implementations later (ADR 0009) |

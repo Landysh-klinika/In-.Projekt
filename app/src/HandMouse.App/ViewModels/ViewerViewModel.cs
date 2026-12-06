@@ -1,19 +1,20 @@
 using System;
+using System.ComponentModel;
 using System.IO;
 using Avalonia.Input;
-using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HandMouse.App.Localization;
+using HandMouse.App.ViewModels.Viewers;
 using HandMouse.Core.Explorer;
 using HandMouse.Core.Protocol;
 
 namespace HandMouse.App.ViewModels;
 
 /// <summary>
-/// Viewer placeholder (stage 3, ADR 0024): shows images, a "coming in the next version" note for
-/// other types; swipes go to the previous / next file of the folder, dislike closes (REQ §2.3).
-/// Real viewers replace it in stage 4.
+/// Viewer page (REQ §3, ADR 0025): hosts the content for the current file (image, PDF, video /
+/// audio, placeholder for DOCX). Swipes go to the previous / next file of the folder (in a PDF they
+/// turn pages first), dislike closes and the explorer selects the last shown file (REQ §2.3).
 /// </summary>
 public partial class ViewerViewModel : PageViewModel
 {
@@ -23,12 +24,17 @@ public partial class ViewerViewModel : PageViewModel
     public ViewerViewModel(ViewerPlaylist playlist)
     {
         _playlist = playlist;
-        _loc.LanguageChanged += Load;
-        Load();
+        _loc.LanguageChanged += UpdateTexts;
     }
+
+    /// <summary>Loads the first file; call after <see cref="Closed"/> / <see cref="Failed"/> are set.</summary>
+    public void Start() => Load();
 
     /// <summary>Called with the last shown file when the viewer closes; set by the shell.</summary>
     public Action<string>? Closed { get; set; }
+
+    /// <summary>Called when a file cannot be opened, with the message (REQ §2.3: back to the explorer).</summary>
+    public Action<string, string>? Failed { get; set; }
 
     [ObservableProperty]
     private string _title = "";
@@ -37,44 +43,50 @@ public partial class ViewerViewModel : PageViewModel
     private string _position = "";
 
     [ObservableProperty]
-    private Bitmap? _image;
+    private string _status = "";
 
     [ObservableProperty]
-    private bool _isImage;
-
-    [ObservableProperty]
-    private string _iconKey = "";
-
-    [ObservableProperty]
-    private string _message = "";
+    private ViewerContentViewModel? _content;
 
     private void Load()
     {
         var file = _playlist.Current;
-        Title = file.Name;
+        if (Content is { } old)
+        {
+            old.PropertyChanged -= OnContentChanged;
+            old.Dispose();
+        }
+
+        try
+        {
+            Content = file.Kind switch
+            {
+                FileKind.Image => new ImageContentViewModel(file.FullPath),
+                FileKind.Document when file.Extension == ".pdf" && PdfContentViewModel.IsSupported => new PdfContentViewModel(file.FullPath),
+                FileKind.Video => new MediaContentViewModel(file.FullPath, isVideo: true),
+                FileKind.Audio => new MediaContentViewModel(file.FullPath, isVideo: false),
+                _ => new PlaceholderContentViewModel(new EntryViewModel(file).IconKey, _loc.Get("ViewerPlaceholder")),
+            };
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or InvalidOperationException or NotSupportedException or PDFtoImage.Exceptions.PdfException)
+        {
+            // REQ §2.3: a broken file -> error message, back to the explorer
+            Content = null;
+            Failed?.Invoke(file.FullPath, _loc.Get("Notice_OpenFailed"));
+            return;
+        }
+
+        Content.PropertyChanged += OnContentChanged;
+        UpdateTexts();
+    }
+
+    private void OnContentChanged(object? sender, PropertyChangedEventArgs e) => Status = Content?.Status ?? "";
+
+    private void UpdateTexts()
+    {
+        Title = _playlist.Current.Name;
         Position = _loc.Format("ViewerPosition", _playlist.Index + 1, _playlist.Count);
-        IconKey = new EntryViewModel(file).IconKey;
-        Image?.Dispose();
-        Image = null;
-        IsImage = false;
-        Message = "";
-        if (file.Kind == FileKind.Image)
-        {
-            try
-            {
-                using var stream = File.OpenRead(file.FullPath);
-                Image = Bitmap.DecodeToWidth(stream, 2560, BitmapInterpolationMode.HighQuality);
-                IsImage = true;
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException)
-            {
-                Message = _loc.Get("Notice_OpenFailed");
-            }
-        }
-        else
-        {
-            Message = _loc.Get("ViewerPlaceholder");
-        }
+        Status = Content?.Status ?? "";
     }
 
     [RelayCommand]
@@ -94,13 +106,16 @@ public partial class ViewerViewModel : PageViewModel
     [RelayCommand]
     private void Close()
     {
-        _loc.LanguageChanged -= Load;
-        Image?.Dispose();
+        _loc.LanguageChanged -= UpdateTexts;
+        Content?.Dispose();
+        Content = null;
         Closed?.Invoke(_playlist.Current.FullPath);
     }
 
     public override bool HandleGesture(ServiceMessage message)
     {
+        if (Content?.HandleGesture(message) == true)
+            return true;
         if (message is not GestureMessage g)
             return false;
         switch (g.Gesture)
@@ -121,6 +136,8 @@ public partial class ViewerViewModel : PageViewModel
 
     public override bool HandleKey(Key key)
     {
+        if (Content?.HandleKey(key) == true)
+            return true;
         switch (key)
         {
             case Key.Left:

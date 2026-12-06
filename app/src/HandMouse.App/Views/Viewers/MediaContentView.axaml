@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HandMouse.App.ViewModels.Viewers"
+             xmlns:views="using:HandMouse.App.Views"
+             xmlns:loc="using:HandMouse.App.Localization"
+             x:Class="HandMouse.App.Views.Viewers.MediaContentView"
+             x:DataType="vm:MediaContentViewModel">
+    <DockPanel>
+        <!-- controls: play / pause, progress, time (REQ §3.4) -->
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*,Auto" Margin="8,8,8,0">
+            <Button x:Name="PlayButton" Command="{Binding TogglePauseCommand}" MinWidth="48">
+                <Panel>
+                    <TextBlock Text="❚❚" IsVisible="{Binding IsPlaying}"/>
+                    <TextBlock Text="▶" IsVisible="{Binding !IsPlaying}"/>
+                </Panel>
+            </Button>
+            <ProgressBar x:Name="ProgressBar" Grid.Column="1" Minimum="0" Maximum="1" Value="{Binding Progress}"
+                         Height="10" Margin="12,0" VerticalAlignment="Center" Cursor="Hand"/>
+            <TextBlock Grid.Column="2" Text="{Binding TimeText}" VerticalAlignment="Center" FontFamily="Consolas,monospace"/>
+        </Grid>
+
+        <Panel>
+            <views:ZoomPanHost State="{Binding Zoom}" Background="Black" IsVisible="{Binding IsVideo}">
+                <Image x:Name="VideoImage" Source="{Binding Frame}" Stretch="Uniform"/>
+            </views:ZoomPanHost>
+            <PathIcon Data="{StaticResource Icon.audio}" Width="120" Height="120" IsVisible="{Binding !IsVideo}"/>
+            <TextBlock Text="{loc:Tr Notice_OpenFailed}" IsVisible="{Binding Failed}" FontSize="18"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Panel>
+    </DockPanel>
+</UserControl>

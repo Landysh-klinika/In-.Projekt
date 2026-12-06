@@ -45,6 +45,10 @@ settings (language, theme, service config, hotkey); `Platform/` — `GlobalHotke
 shell (current page + status bar), pages derive from `PageViewModel` (`ExplorerViewModel`,
 `ViewerViewModel` placeholder) and get gestures from `AppController.GestureCommand` and keys from the
 window; `Services/ThumbnailService` keeps the disk cache.
+Viewers (ADR 0025): `HandMouse.Core/Viewers/ZoomPanState` (frame-gesture zoom / pan, tested);
+`ViewerViewModel` hosts content view models (`ImageContentViewModel`, `PdfContentViewModel` with
+PDFtoImage, `MediaContentViewModel` with LibVLC + `Viewers/VideoFrameSink`, `PlaceholderContentViewModel`
+for DOCX); `Views/ZoomPanHost` applies zoom / pan to any content.
 `HandMouse.Core/Settings` also has `SettingsService` (current settings, save + change event) and
 `Hotkey` (parse / format `Ctrl+Alt+G`).
 

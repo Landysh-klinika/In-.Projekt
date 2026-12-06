@@ -104,6 +104,7 @@
   <data name="Kind_Audio" xml:space="preserve"><value>Audio</value></data>
   <data name="Back" xml:space="preserve"><value>Back</value></data>
   <data name="ViewerPosition" xml:space="preserve"><value>{0} of {1}</value></data>
-  <data name="ViewerPlaceholder" xml:space="preserve"><value>Built-in viewing of this file type comes in the next version.</value></data>
+  <data name="ViewerPlaceholder" xml:space="preserve"><value>Built-in viewing of this file type is not supported yet.</value></data>
+  <data name="PdfPage" xml:space="preserve"><value>Page {0} of {1}</value></data>
   <data name="ExplorerHint" xml:space="preserve"><value>Swipes — select, thumbs up — open, thumbs down — back. Mouse: double-click; keys: arrows, Enter, Backspace.</value></data>
 </root>

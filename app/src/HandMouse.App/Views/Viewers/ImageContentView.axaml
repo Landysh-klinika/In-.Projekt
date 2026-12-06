@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HandMouse.App.ViewModels.Viewers"
+             xmlns:views="using:HandMouse.App.Views"
+             x:Class="HandMouse.App.Views.Viewers.ImageContentView"
+             x:DataType="vm:ImageContentViewModel">
+    <views:ZoomPanHost State="{Binding Zoom}">
+        <Image Source="{Binding Image}" Stretch="Uniform"/>
+    </views:ZoomPanHost>
+</UserControl>

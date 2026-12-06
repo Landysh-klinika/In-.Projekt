@@ -11,6 +11,38 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-06 (viewers, stage 4)
+
+### Added
+- Packages: PDFtoImage 5.2.1 (pinned), LibVLCSharp 3.10.2, VideoLAN.LibVLC.Windows 3.0.24.
+- `HandMouse.Core/Viewers/ZoomPanState` + 6 tests (74 C# tests).
+- `HandMouse.App`: `Viewers/Bitmaps`, `Viewers/Vlc` + `VideoFrameSink`, `Views/ZoomPanHost`, content view
+  models and views for image, PDF, media (video / audio) and placeholder (DOCX); PDF and video thumbnails.
+- ADR 0025.
+
+### Changed
+- Requirements §11: PDF viewing — PDFtoImage 5.2.1 instead of Docnet.Core, in both the `.docx` and
+  `requirements.md`.
+- `ViewerViewModel` hosts content; a file that fails to open returns to the explorer with a message.
+- `docs/roadmap.md`, `docs/architecture.md`, `docs/decisions/README.md`, `CLAUDE.md`.
+
+### Verified
+- `dotnet build` 0 warnings, `dotnet test` 74 passed.
+- Generated samples (2-page PDF, 3 s MP4, WAV, PNG): thumbnails created for the PDF (first page),
+  the PNG and the MP4 (first frame "frame 0", ~15 s after start — LibVLC start-up); the app ran through
+  a scripted key walk and exited with code 0; the owner's `settings.json` was changed for the test and
+  restored.
+- The key walk did not reach the app (another window was in front), so the viewers themselves were
+  not verified by it; synthetic key presses to the desktop are not used any more. Viewers to be
+  checked by the owner.
+- Owner's first check: the viewer showed the content type name instead of the image. Cause: the
+  content view models derived from `ObservableObject`, while the template `ViewLocator` builds views
+  only for `ViewModelBase`. Fixed (`ViewerContentViewModel : ViewModelBase`).
+- Owner's check after the fix: images, PDF, video and audio viewers work.
+
+### Decided
+- ADR 0025 — PDFtoImage 5.2.1, LibVLC frames drawn by Avalonia, DOCX postponed, whole stage at once.
+
 ## 2026-12-06 (file explorer, stage 3)
 
 ### Added

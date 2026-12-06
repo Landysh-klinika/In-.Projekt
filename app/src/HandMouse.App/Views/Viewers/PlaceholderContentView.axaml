@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HandMouse.App.ViewModels.Viewers"
+             xmlns:views="using:HandMouse.App.Views"
+             x:Class="HandMouse.App.Views.Viewers.PlaceholderContentView"
+             x:DataType="vm:PlaceholderContentViewModel">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+        <PathIcon Data="{Binding IconKey, Converter={x:Static views:IconConverter.Instance}}" Width="96" Height="96"/>
+        <TextBlock Text="{Binding Message}" FontSize="18" Opacity="0.8" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="520"/>
+    </StackPanel>
+</UserControl>

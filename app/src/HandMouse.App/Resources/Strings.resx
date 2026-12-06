@@ -104,6 +104,7 @@
   <data name="Kind_Audio" xml:space="preserve"><value>Звук</value></data>
   <data name="Back" xml:space="preserve"><value>Назад</value></data>
   <data name="ViewerPosition" xml:space="preserve"><value>{0} из {1}</value></data>
-  <data name="ViewerPlaceholder" xml:space="preserve"><value>Встроенный просмотр файлов этого типа появится в следующей версии.</value></data>
+  <data name="ViewerPlaceholder" xml:space="preserve"><value>Встроенный просмотр файлов этого типа пока не поддерживается.</value></data>
+  <data name="PdfPage" xml:space="preserve"><value>Страница {0} из {1}</value></data>
   <data name="ExplorerHint" xml:space="preserve"><value>Свайпы — выбор, лайк — открыть, дизлайк — назад. Мышь: двойной щелчок; клавиши: стрелки, Enter, Backspace.</value></data>
 </root>
