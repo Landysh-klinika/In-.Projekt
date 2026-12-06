@@ -28,6 +28,21 @@ The system consists of two local processes on the user's computer:
 
 ## 2. Main application (C#)
 
+`HandMouse.Core` (no UI): `Protocol/` — messages and JSON serializer (contract-tested against
+`docs/protocol-examples`); `Settings/` — `AppSettings`, `SettingsStore`
+(`%APPDATA%\HandMouse\settings.json`); `Service/` — `ServiceLocator` (bundled exe or `uv run` in the
+source tree), `ProcessServiceLauncher` (`--port N --exit-on-stdin-eof`, stdin kept open, stderr to
+`%LOCALAPPDATA%\HandMouse\logs\service.log`), `WebSocketServiceConnector`, `ServiceSupervisor`
+(start, connect, config / control, up to 3 restarts, manual restart; ADR 0021).
+
+`HandMouse.App`: `Localization/` — `Localizer` + `{loc:Tr Key}` over `Resources/Strings*.resx`
+(ru / pl / en, live switch); `Services/AppController` — app-wide state on the UI thread, applies
+settings (language, theme, service config, hotkey); `Platform/` — `GlobalHotkey` (Win32
+`RegisterHotKey`), `ClickThrough` (overlay window styles); `Views/` — `MainWindow`,
+`OverlayWindow` (indicator), `SettingsWindow`; `ViewModels/` for each (ADR 0021, 0022).
+`HandMouse.Core/Settings` also has `SettingsService` (current settings, save + change event) and
+`Hotkey` (parse / format `Ctrl+Alt+G`).
+
 | Area | Responsibility | Requirement |
 |------|----------------|-------------|
 | Shell / navigation | Switch between Explorer, Viewer, TikTok sections | §2, §3, §4 |

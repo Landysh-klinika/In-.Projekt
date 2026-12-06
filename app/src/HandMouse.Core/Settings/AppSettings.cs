@@ -1,0 +1,63 @@
+using System.Text.Json.Serialization;
+using HandMouse.Core.Protocol;
+
+namespace HandMouse.Core.Settings;
+
+/// <summary>User settings stored in a local JSON file (REQ §9).</summary>
+public sealed record AppSettings
+{
+    /// <summary>UI language: "ru" (default for now), "pl", "en" (REQ §8, ADR 0021).</summary>
+    public string Language { get; init; } = "ru";
+
+    public int CameraIndex { get; init; }
+
+    public double ConfidenceThreshold { get; init; } = 0.7;
+
+    public int HoldMs { get; init; } = 500;
+
+    public int CooldownMs { get; init; } = 1000;
+
+    public IReadOnlyList<string> EnabledGestures { get; init; } = GestureNames.Mandatory;
+
+    public bool ZoomEnabled { get; init; } = true;
+
+    public bool Preview { get; init; }
+
+    /// <summary>Recognition on at start-up (REQ §2.3: the camera turns on at launch).</summary>
+    public bool RecognitionEnabled { get; init; } = true;
+
+    /// <summary>WebSocket port; 0 = any free port on every start (ADR 0021).</summary>
+    public int ServicePort { get; init; }
+
+    /// <summary>Global hotkey that toggles recognition (REQ §1.4, ADR 0021).</summary>
+    public string ToggleHotkey { get; init; } = "Ctrl+Alt+G";
+
+    /// <summary>"System" (default), "Light" or "Dark" (REQ §8).</summary>
+    public string Theme { get; init; } = "System";
+
+    /// <summary>Screen corner of the recognition indicator: TopLeft, TopRight, BottomLeft, BottomRight.</summary>
+    public string OverlayCorner { get; init; } = "BottomRight";
+
+    /// <summary>Start folder of the explorer; null = the user's Pictures folder (REQ §2.1).</summary>
+    public string? StartFolder { get; init; }
+
+    /// <summary>Screenshot folder; null = Pictures/Screenshots (REQ §5.1).</summary>
+    public string? ScreenshotFolder { get; init; }
+
+    [JsonIgnore]
+    public string ResolvedStartFolder => StartFolder ?? Environment.GetFolderPath(Environment.SpecialFolder.MyPictures);
+
+    [JsonIgnore]
+    public string ResolvedScreenshotFolder => ScreenshotFolder ?? System.IO.Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Screenshots");
+
+    public ServiceConfig ToServiceConfig() => new(
+        CameraIndex,
+        ConfidenceThreshold,
+        HoldMs,
+        CooldownMs,
+        EnabledGestures,
+        ZoomEnabled,
+        CursorStream: false,
+        Preview);
+}

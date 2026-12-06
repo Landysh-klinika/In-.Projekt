@@ -1,0 +1,116 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HandMouse.App.ViewModels"
+        xmlns:loc="using:HandMouse.App.Localization"
+        xmlns:views="using:HandMouse.App.Views"
+        x:Class="HandMouse.App.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="620" Height="720" MinWidth="480" MinHeight="400"
+        WindowStartupLocation="CenterOwner"
+        Title="{loc:Tr Settings}">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.h">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,12,0,4"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Opacity" Value="0.75"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="24,12,24,16">
+        <Button DockPanel.Dock="Bottom" HorizontalAlignment="Left" Margin="0,12,0,0"
+                Content="{loc:Tr ResetSettings}" Command="{Binding ResetCommand}"/>
+
+        <ScrollViewer>
+            <StackPanel Spacing="8" Margin="0,0,12,0">
+                <!-- Interface -->
+                <TextBlock Classes="h" Text="{loc:Tr SettingsInterface}"/>
+                <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                    <TextBlock Classes="label" Text="{loc:Tr Language}"/>
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding LanguageNames}" SelectedIndex="{Binding LanguageIndex}" MinWidth="220"/>
+                    <TextBlock Grid.Row="1" Classes="label" Text="{loc:Tr Theme}"/>
+                    <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding ThemeNames}" SelectedIndex="{Binding ThemeIndex}" MinWidth="220"/>
+                    <TextBlock Grid.Row="2" Classes="label" Text="{loc:Tr OverlayCorner}"/>
+                    <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding CornerNames}" SelectedIndex="{Binding CornerIndex}" MinWidth="220"/>
+                </Grid>
+
+                <!-- Recognition -->
+                <TextBlock Classes="h" Text="{loc:Tr SettingsRecognition}"/>
+                <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
+                    <TextBlock Classes="label" Text="{loc:Tr Camera}"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <ComboBox ItemsSource="{Binding CameraNames}" SelectedIndex="{Binding CameraPosition}" MinWidth="220"/>
+                        <Button Content="{loc:Tr RefreshCameras}" Command="{Binding RefreshCamerasCommand}"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" Classes="label" Text="{loc:Tr ConfidenceThreshold}"/>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                        <Slider Minimum="0.5" Maximum="0.95" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                                Value="{Binding Confidence}" Width="220"/>
+                        <TextBlock Text="{Binding ConfidenceText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="2" Classes="label" Text="{loc:Tr HoldTime}"/>
+                    <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                        <Slider Minimum="0.5" Maximum="1.5" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                                Value="{Binding HoldSeconds}" Width="220"/>
+                        <TextBlock Text="{Binding HoldText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="3" Classes="label" Text="{loc:Tr Hotkey}" TextWrapping="Wrap"/>
+                    <StackPanel Grid.Row="3" Grid.Column="1" Spacing="4">
+                        <TextBox Text="{Binding HotkeyText}" Width="220" HorizontalAlignment="Left">
+                            <TextBox.KeyBindings>
+                                <KeyBinding Gesture="Enter" Command="{Binding ApplyHotkeyCommand}"/>
+                            </TextBox.KeyBindings>
+                        </TextBox>
+                        <TextBlock Text="{Binding HotkeyStatus}" Opacity="0.75" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Classes="label" Text="{loc:Tr EnabledGestures}" Margin="0,8,0,0"/>
+                <ItemsControl ItemsSource="{Binding Gestures}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GestureToggle">
+                            <CheckBox IsChecked="{Binding IsEnabled}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <PathIcon Data="{Binding IconKey, Converter={x:Static views:IconConverter.Instance}}"
+                                              Width="18" Height="18"/>
+                                    <TextBlock Text="{Binding Label}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </CheckBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <CheckBox Content="{loc:Tr ZoomEnabled}" IsChecked="{Binding ZoomEnabled}"/>
+                <CheckBox Content="{loc:Tr Preview}" IsChecked="{Binding Preview}"/>
+
+                <!-- Folders -->
+                <TextBlock Classes="h" Text="{loc:Tr Folders}"/>
+                <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto" RowSpacing="8">
+                    <TextBlock Classes="label" Text="{loc:Tr StartFolder}"/>
+                    <StackPanel Grid.Column="1" Spacing="4">
+                        <TextBlock Text="{Binding StartFolder}" TextWrapping="Wrap"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="{loc:Tr Choose}" Command="{Binding ChooseStartFolderCommand}"/>
+                            <Button Content="{loc:Tr UseDefault}" Command="{Binding DefaultStartFolderCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Grid.Row="1" Classes="label" Text="{loc:Tr ScreenshotFolder}"/>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                        <TextBlock Text="{Binding ScreenshotFolder}" TextWrapping="Wrap"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="{loc:Tr Choose}" Command="{Binding ChooseScreenshotFolderCommand}"/>
+                            <Button Content="{loc:Tr UseDefault}" Command="{Binding DefaultScreenshotFolderCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

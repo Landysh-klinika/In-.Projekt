@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>HandMouse — беспроводная мышь из ручек</value></data>
+  <data name="Recognition" xml:space="preserve"><value>Распознавание жестов</value></data>
+  <data name="RecognitionOn" xml:space="preserve"><value>включено</value></data>
+  <data name="RecognitionOff" xml:space="preserve"><value>выключено</value></data>
+  <data name="TurnRecognitionOn" xml:space="preserve"><value>Включить распознавание</value></data>
+  <data name="TurnRecognitionOff" xml:space="preserve"><value>Выключить распознавание</value></data>
+  <data name="Service" xml:space="preserve"><value>Сервис распознавания</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>остановлен</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>запуск…</value></data>
+  <data name="ServiceRestarting" xml:space="preserve"><value>перезапуск (попытка {0} из {1})…</value></data>
+  <data name="ServiceConnected" xml:space="preserve"><value>работает</value></data>
+  <data name="ServiceFailedNotFound" xml:space="preserve"><value>не найден. Переустановите приложение.</value></data>
+  <data name="ServiceFailedStart" xml:space="preserve"><value>не удалось запустить.</value></data>
+  <data name="ServiceFailedLost" xml:space="preserve"><value>связь потеряна после {0} попыток перезапуска.</value></data>
+  <data name="ServiceFailedVersion" xml:space="preserve"><value>несовместимая версия сервиса.</value></data>
+  <data name="RestartService" xml:space="preserve"><value>Перезапустить сервис</value></data>
+  <data name="Camera" xml:space="preserve"><value>Камера</value></data>
+  <data name="CameraOn" xml:space="preserve"><value>включена</value></data>
+  <data name="CameraOff" xml:space="preserve"><value>выключена</value></data>
+  <data name="CameraUnavailable" xml:space="preserve"><value>недоступна</value></data>
+  <data name="CameraError_camera_busy" xml:space="preserve"><value>камера занята другой программой или перестала отвечать</value></data>
+  <data name="CameraError_camera_not_found" xml:space="preserve"><value>камера не найдена</value></data>
+  <data name="CameraError_model_load_failed" xml:space="preserve"><value>не удалось загрузить модель распознавания</value></data>
+  <data name="CameraError_internal" xml:space="preserve"><value>внутренняя ошибка сервиса</value></data>
+  <data name="HandInFrame" xml:space="preserve"><value>Рука в кадре</value></data>
+  <data name="Yes" xml:space="preserve"><value>да</value></data>
+  <data name="No" xml:space="preserve"><value>нет</value></data>
+  <data name="LowLight" xml:space="preserve"><value>Слабое освещение — жесты могут распознаваться хуже</value></data>
+  <data name="LastGesture" xml:space="preserve"><value>Последний жест</value></data>
+  <data name="NoGestureYet" xml:space="preserve"><value>—</value></data>
+  <data name="Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="KeyboardHint" xml:space="preserve"><value>Мышь и клавиатура работают всегда. Жесты — дополнительный способ управления.</value></data>
+  <data name="Gesture_open_palm" xml:space="preserve"><value>Открытая ладонь (пауза)</value></data>
+  <data name="Gesture_swipe_left" xml:space="preserve"><value>Свайп влево</value></data>
+  <data name="Gesture_swipe_right" xml:space="preserve"><value>Свайп вправо</value></data>
+  <data name="Gesture_swipe_up" xml:space="preserve"><value>Свайп вверх</value></data>
+  <data name="Gesture_swipe_down" xml:space="preserve"><value>Свайп вниз</value></data>
+  <data name="Gesture_thumbs_up" xml:space="preserve"><value>Лайк</value></data>
+  <data name="Gesture_thumbs_down" xml:space="preserve"><value>Дизлайк</value></data>
+  <data name="Gesture_heart" xml:space="preserve"><value>Сердечко (скриншот)</value></data>
+  <data name="Gesture_zoom" xml:space="preserve"><value>Зум рамкой ×{0:0.00}</value></data>
+  <data name="Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="SettingsInterface" xml:space="preserve"><value>Интерфейс</value></data>
+  <data name="Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Как в системе</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Светлая</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Тёмная</value></data>
+  <data name="OverlayCorner" xml:space="preserve"><value>Индикатор распознавания</value></data>
+  <data name="Corner_TopLeft" xml:space="preserve"><value>левый верхний угол</value></data>
+  <data name="Corner_TopRight" xml:space="preserve"><value>правый верхний угол</value></data>
+  <data name="Corner_BottomLeft" xml:space="preserve"><value>левый нижний угол</value></data>
+  <data name="Corner_BottomRight" xml:space="preserve"><value>правый нижний угол</value></data>
+  <data name="SettingsRecognition" xml:space="preserve"><value>Распознавание</value></data>
+  <data name="CameraNumbered" xml:space="preserve"><value>Камера {0}</value></data>
+  <data name="RefreshCameras" xml:space="preserve"><value>Обновить список</value></data>
+  <data name="ConfidenceThreshold" xml:space="preserve"><value>Порог уверенности</value></data>
+  <data name="HoldTime" xml:space="preserve"><value>Время удержания жеста</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0:0.0} с</value></data>
+  <data name="EnabledGestures" xml:space="preserve"><value>Жесты</value></data>
+  <data name="ZoomEnabled" xml:space="preserve"><value>Зум рамкой из двух рук</value></data>
+  <data name="Preview" xml:space="preserve"><value>Окно предпросмотра камеры (для отладки и обучения)</value></data>
+  <data name="Hotkey" xml:space="preserve"><value>Горячая клавиша вкл/выкл распознавания</value></data>
+  <data name="HotkeyActive" xml:space="preserve"><value>работает</value></data>
+  <data name="HotkeyInvalid" xml:space="preserve"><value>неверная комбинация: нужен Ctrl, Alt или Win и клавиша</value></data>
+  <data name="HotkeyBusy" xml:space="preserve"><value>комбинация занята другой программой</value></data>
+  <data name="HotkeyUnsupported" xml:space="preserve"><value>глобальные горячие клавиши в этой ОС пока не поддерживаются</value></data>
+  <data name="HotkeyHint" xml:space="preserve"><value>{0} — включить или выключить распознавание</value></data>
+  <data name="Folders" xml:space="preserve"><value>Папки</value></data>
+  <data name="StartFolder" xml:space="preserve"><value>Стартовая папка</value></data>
+  <data name="ScreenshotFolder" xml:space="preserve"><value>Папка для скриншотов</value></data>
+  <data name="Choose" xml:space="preserve"><value>Выбрать…</value></data>
+  <data name="UseDefault" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="ResetSettings" xml:space="preserve"><value>Сбросить все настройки</value></data>
+  <data name="Overlay_ServiceProblem" xml:space="preserve"><value>сервис не работает</value></data>
+  <data name="Overlay_Off" xml:space="preserve"><value>жесты выключены</value></data>
+</root>

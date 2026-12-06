@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>HandMouse — bezprzewodowa mysz z rąk</value></data>
+  <data name="Recognition" xml:space="preserve"><value>Rozpoznawanie gestów</value></data>
+  <data name="RecognitionOn" xml:space="preserve"><value>włączone</value></data>
+  <data name="RecognitionOff" xml:space="preserve"><value>wyłączone</value></data>
+  <data name="TurnRecognitionOn" xml:space="preserve"><value>Włącz rozpoznawanie</value></data>
+  <data name="TurnRecognitionOff" xml:space="preserve"><value>Wyłącz rozpoznawanie</value></data>
+  <data name="Service" xml:space="preserve"><value>Usługa rozpoznawania</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>zatrzymana</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>uruchamianie…</value></data>
+  <data name="ServiceRestarting" xml:space="preserve"><value>ponowne uruchamianie (próba {0} z {1})…</value></data>
+  <data name="ServiceConnected" xml:space="preserve"><value>działa</value></data>
+  <data name="ServiceFailedNotFound" xml:space="preserve"><value>nie znaleziono. Zainstaluj aplikację ponownie.</value></data>
+  <data name="ServiceFailedStart" xml:space="preserve"><value>nie udało się uruchomić.</value></data>
+  <data name="ServiceFailedLost" xml:space="preserve"><value>utracono połączenie po {0} próbach ponownego uruchomienia.</value></data>
+  <data name="ServiceFailedVersion" xml:space="preserve"><value>niezgodna wersja usługi.</value></data>
+  <data name="RestartService" xml:space="preserve"><value>Uruchom usługę ponownie</value></data>
+  <data name="Camera" xml:space="preserve"><value>Kamera</value></data>
+  <data name="CameraOn" xml:space="preserve"><value>włączona</value></data>
+  <data name="CameraOff" xml:space="preserve"><value>wyłączona</value></data>
+  <data name="CameraUnavailable" xml:space="preserve"><value>niedostępna</value></data>
+  <data name="CameraError_camera_busy" xml:space="preserve"><value>kamera jest zajęta przez inny program lub przestała odpowiadać</value></data>
+  <data name="CameraError_camera_not_found" xml:space="preserve"><value>nie znaleziono kamery</value></data>
+  <data name="CameraError_model_load_failed" xml:space="preserve"><value>nie udało się wczytać modelu rozpoznawania</value></data>
+  <data name="CameraError_internal" xml:space="preserve"><value>wewnętrzny błąd usługi</value></data>
+  <data name="HandInFrame" xml:space="preserve"><value>Dłoń w kadrze</value></data>
+  <data name="Yes" xml:space="preserve"><value>tak</value></data>
+  <data name="No" xml:space="preserve"><value>nie</value></data>
+  <data name="LowLight" xml:space="preserve"><value>Słabe oświetlenie — gesty mogą być rozpoznawane gorzej</value></data>
+  <data name="LastGesture" xml:space="preserve"><value>Ostatni gest</value></data>
+  <data name="NoGestureYet" xml:space="preserve"><value>—</value></data>
+  <data name="Language" xml:space="preserve"><value>Język</value></data>
+  <data name="KeyboardHint" xml:space="preserve"><value>Mysz i klawiatura działają zawsze. Gesty to dodatkowy sposób sterowania.</value></data>
+  <data name="Gesture_open_palm" xml:space="preserve"><value>Otwarta dłoń (pauza)</value></data>
+  <data name="Gesture_swipe_left" xml:space="preserve"><value>Przesunięcie w lewo</value></data>
+  <data name="Gesture_swipe_right" xml:space="preserve"><value>Przesunięcie w prawo</value></data>
+  <data name="Gesture_swipe_up" xml:space="preserve"><value>Przesunięcie w górę</value></data>
+  <data name="Gesture_swipe_down" xml:space="preserve"><value>Przesunięcie w dół</value></data>
+  <data name="Gesture_thumbs_up" xml:space="preserve"><value>Kciuk w górę</value></data>
+  <data name="Gesture_thumbs_down" xml:space="preserve"><value>Kciuk w dół</value></data>
+  <data name="Gesture_heart" xml:space="preserve"><value>Serduszko (zrzut ekranu)</value></data>
+  <data name="Gesture_zoom" xml:space="preserve"><value>Powiększenie ramką ×{0:0.00}</value></data>
+  <data name="Settings" xml:space="preserve"><value>Ustawienia</value></data>
+  <data name="SettingsInterface" xml:space="preserve"><value>Interfejs</value></data>
+  <data name="Theme" xml:space="preserve"><value>Motyw</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Jak w systemie</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Jasny</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Ciemny</value></data>
+  <data name="OverlayCorner" xml:space="preserve"><value>Wskaźnik rozpoznawania</value></data>
+  <data name="Corner_TopLeft" xml:space="preserve"><value>lewy górny róg</value></data>
+  <data name="Corner_TopRight" xml:space="preserve"><value>prawy górny róg</value></data>
+  <data name="Corner_BottomLeft" xml:space="preserve"><value>lewy dolny róg</value></data>
+  <data name="Corner_BottomRight" xml:space="preserve"><value>prawy dolny róg</value></data>
+  <data name="SettingsRecognition" xml:space="preserve"><value>Rozpoznawanie</value></data>
+  <data name="CameraNumbered" xml:space="preserve"><value>Kamera {0}</value></data>
+  <data name="RefreshCameras" xml:space="preserve"><value>Odśwież listę</value></data>
+  <data name="ConfidenceThreshold" xml:space="preserve"><value>Próg pewności</value></data>
+  <data name="HoldTime" xml:space="preserve"><value>Czas przytrzymania gestu</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0:0.0} s</value></data>
+  <data name="EnabledGestures" xml:space="preserve"><value>Gesty</value></data>
+  <data name="ZoomEnabled" xml:space="preserve"><value>Powiększanie ramką z dwóch dłoni</value></data>
+  <data name="Preview" xml:space="preserve"><value>Okno podglądu kamery (do debugowania i nauki)</value></data>
+  <data name="Hotkey" xml:space="preserve"><value>Skrót włączania/wyłączania rozpoznawania</value></data>
+  <data name="HotkeyActive" xml:space="preserve"><value>działa</value></data>
+  <data name="HotkeyInvalid" xml:space="preserve"><value>nieprawidłowy skrót: wymagany Ctrl, Alt lub Win i klawisz</value></data>
+  <data name="HotkeyBusy" xml:space="preserve"><value>skrót jest zajęty przez inny program</value></data>
+  <data name="HotkeyUnsupported" xml:space="preserve"><value>globalne skróty nie są jeszcze obsługiwane w tym systemie</value></data>
+  <data name="HotkeyHint" xml:space="preserve"><value>{0} — włącz lub wyłącz rozpoznawanie</value></data>
+  <data name="Folders" xml:space="preserve"><value>Foldery</value></data>
+  <data name="StartFolder" xml:space="preserve"><value>Folder startowy</value></data>
+  <data name="ScreenshotFolder" xml:space="preserve"><value>Folder zrzutów ekranu</value></data>
+  <data name="Choose" xml:space="preserve"><value>Wybierz…</value></data>
+  <data name="UseDefault" xml:space="preserve"><value>Domyślny</value></data>
+  <data name="ResetSettings" xml:space="preserve"><value>Przywróć ustawienia domyślne</value></data>
+  <data name="Overlay_ServiceProblem" xml:space="preserve"><value>usługa nie działa</value></data>
+  <data name="Overlay_Off" xml:space="preserve"><value>gesty wyłączone</value></data>
+</root>

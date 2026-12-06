@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>HandMouse — wireless mouse from hands</value></data>
+  <data name="Recognition" xml:space="preserve"><value>Gesture recognition</value></data>
+  <data name="RecognitionOn" xml:space="preserve"><value>on</value></data>
+  <data name="RecognitionOff" xml:space="preserve"><value>off</value></data>
+  <data name="TurnRecognitionOn" xml:space="preserve"><value>Turn recognition on</value></data>
+  <data name="TurnRecognitionOff" xml:space="preserve"><value>Turn recognition off</value></data>
+  <data name="Service" xml:space="preserve"><value>Recognition service</value></data>
+  <data name="ServiceStopped" xml:space="preserve"><value>stopped</value></data>
+  <data name="ServiceStarting" xml:space="preserve"><value>starting…</value></data>
+  <data name="ServiceRestarting" xml:space="preserve"><value>restarting (attempt {0} of {1})…</value></data>
+  <data name="ServiceConnected" xml:space="preserve"><value>running</value></data>
+  <data name="ServiceFailedNotFound" xml:space="preserve"><value>not found. Reinstall the application.</value></data>
+  <data name="ServiceFailedStart" xml:space="preserve"><value>could not be started.</value></data>
+  <data name="ServiceFailedLost" xml:space="preserve"><value>connection lost after {0} restart attempts.</value></data>
+  <data name="ServiceFailedVersion" xml:space="preserve"><value>incompatible service version.</value></data>
+  <data name="RestartService" xml:space="preserve"><value>Restart the service</value></data>
+  <data name="Camera" xml:space="preserve"><value>Camera</value></data>
+  <data name="CameraOn" xml:space="preserve"><value>on</value></data>
+  <data name="CameraOff" xml:space="preserve"><value>off</value></data>
+  <data name="CameraUnavailable" xml:space="preserve"><value>unavailable</value></data>
+  <data name="CameraError_camera_busy" xml:space="preserve"><value>the camera is busy or stopped responding</value></data>
+  <data name="CameraError_camera_not_found" xml:space="preserve"><value>camera not found</value></data>
+  <data name="CameraError_model_load_failed" xml:space="preserve"><value>the recognition model could not be loaded</value></data>
+  <data name="CameraError_internal" xml:space="preserve"><value>internal service error</value></data>
+  <data name="HandInFrame" xml:space="preserve"><value>Hand in frame</value></data>
+  <data name="Yes" xml:space="preserve"><value>yes</value></data>
+  <data name="No" xml:space="preserve"><value>no</value></data>
+  <data name="LowLight" xml:space="preserve"><value>Low light — gestures may be recognized less reliably</value></data>
+  <data name="LastGesture" xml:space="preserve"><value>Last gesture</value></data>
+  <data name="NoGestureYet" xml:space="preserve"><value>—</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="KeyboardHint" xml:space="preserve"><value>Mouse and keyboard always work. Gestures are an additional way of control.</value></data>
+  <data name="Gesture_open_palm" xml:space="preserve"><value>Open palm (pause)</value></data>
+  <data name="Gesture_swipe_left" xml:space="preserve"><value>Swipe left</value></data>
+  <data name="Gesture_swipe_right" xml:space="preserve"><value>Swipe right</value></data>
+  <data name="Gesture_swipe_up" xml:space="preserve"><value>Swipe up</value></data>
+  <data name="Gesture_swipe_down" xml:space="preserve"><value>Swipe down</value></data>
+  <data name="Gesture_thumbs_up" xml:space="preserve"><value>Thumbs up</value></data>
+  <data name="Gesture_thumbs_down" xml:space="preserve"><value>Thumbs down</value></data>
+  <data name="Gesture_heart" xml:space="preserve"><value>Heart (screenshot)</value></data>
+  <data name="Gesture_zoom" xml:space="preserve"><value>Frame zoom ×{0:0.00}</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsInterface" xml:space="preserve"><value>Interface</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Same as system</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="OverlayCorner" xml:space="preserve"><value>Recognition indicator</value></data>
+  <data name="Corner_TopLeft" xml:space="preserve"><value>top left corner</value></data>
+  <data name="Corner_TopRight" xml:space="preserve"><value>top right corner</value></data>
+  <data name="Corner_BottomLeft" xml:space="preserve"><value>bottom left corner</value></data>
+  <data name="Corner_BottomRight" xml:space="preserve"><value>bottom right corner</value></data>
+  <data name="SettingsRecognition" xml:space="preserve"><value>Recognition</value></data>
+  <data name="CameraNumbered" xml:space="preserve"><value>Camera {0}</value></data>
+  <data name="RefreshCameras" xml:space="preserve"><value>Refresh list</value></data>
+  <data name="ConfidenceThreshold" xml:space="preserve"><value>Confidence threshold</value></data>
+  <data name="HoldTime" xml:space="preserve"><value>Gesture hold time</value></data>
+  <data name="Seconds" xml:space="preserve"><value>{0:0.0} s</value></data>
+  <data name="EnabledGestures" xml:space="preserve"><value>Gestures</value></data>
+  <data name="ZoomEnabled" xml:space="preserve"><value>Two-hand frame zoom</value></data>
+  <data name="Preview" xml:space="preserve"><value>Camera preview window (for debugging and learning)</value></data>
+  <data name="Hotkey" xml:space="preserve"><value>Hotkey to turn recognition on/off</value></data>
+  <data name="HotkeyActive" xml:space="preserve"><value>active</value></data>
+  <data name="HotkeyInvalid" xml:space="preserve"><value>invalid shortcut: Ctrl, Alt or Win plus a key is required</value></data>
+  <data name="HotkeyBusy" xml:space="preserve"><value>the shortcut is used by another program</value></data>
+  <data name="HotkeyUnsupported" xml:space="preserve"><value>global hotkeys are not supported on this OS yet</value></data>
+  <data name="HotkeyHint" xml:space="preserve"><value>{0} — turn recognition on or off</value></data>
+  <data name="Folders" xml:space="preserve"><value>Folders</value></data>
+  <data name="StartFolder" xml:space="preserve"><value>Start folder</value></data>
+  <data name="ScreenshotFolder" xml:space="preserve"><value>Screenshot folder</value></data>
+  <data name="Choose" xml:space="preserve"><value>Choose…</value></data>
+  <data name="UseDefault" xml:space="preserve"><value>Default</value></data>
+  <data name="ResetSettings" xml:space="preserve"><value>Reset all settings</value></data>
+  <data name="Overlay_ServiceProblem" xml:space="preserve"><value>service is not running</value></data>
+  <data name="Overlay_Off" xml:space="preserve"><value>gestures off</value></data>
+</root>

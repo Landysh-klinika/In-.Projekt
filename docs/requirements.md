@@ -5,7 +5,7 @@
 > requirements is applied to **both** files and logged in [CHANGELOG.md](CHANGELOG.md).
 > Section numbers match the original so they can be referenced as `REQ §N.N`.
 >
-> Last synced with the original: 2026-12-05.
+> Last synced with the original: 2026-12-06.
 
 ## General description
 
@@ -188,6 +188,8 @@ TikTok, changes gesture settings. No registration or authentication in the appli
 - Camera preview window with a hand skeleton — enabled in settings (for debugging and learning).
 - Help screen with the list of gestures, opened from the menu.
 - Light and dark themes.
+- Interface languages: Polish, Russian, English; the language is chosen in settings and changes
+  without a restart. Default — Russian (later — Polish).
 
 ### 9. Settings
 - Camera selection.

@@ -13,6 +13,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Shared protocol examples for contract tests (ADR 0005) -->
+    <None Include="..\..\..\docs\protocol-examples\*.json" LinkBase="protocol-examples" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\HandMouse.Core\HandMouse.Core.csproj" />
   </ItemGroup>
 </Project>

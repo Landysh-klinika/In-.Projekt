@@ -34,6 +34,9 @@ Rules:
 | [0018](0018-static-gestures-by-landmark-rules.md) | Static gestures by landmark rules; Hand Landmarker only | Accepted | 2026-12-05 |
 | [0019](0019-dynamic-gestures.md) | Swipes, one-hand heart and two-hand zoom frame | Accepted | 2026-12-06 |
 | [0020](0020-service-lifecycle-light-cameras.md) | Exit with the app, camera list library, low-light rule | Accepted | 2026-12-06 |
+| [0021](0021-app-core-languages-service-host.md) | App core: UI languages, starting the service, hotkey, settings | Accepted | 2026-12-06 |
+| [0022](0022-overlay-icons-settings-window.md) | Overlay indicator, gesture icons, settings window | Accepted, icon part superseded by 0023 | 2026-12-06 |
+| [0023](0023-outline-gesture-icons.md) | Outline vector gesture icons instead of emoji | Accepted | 2026-12-06 |
 
 ## Open questions
 

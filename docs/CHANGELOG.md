@@ -11,6 +11,108 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-06 (outline gesture icons)
+
+### Added
+- From the parallel session "Vector gesture icons": `app/src/HandMouse.App/Assets/GestureIcons.axaml`
+  (13 icons, outline + filled), `docs/design/gesture-icons-preview.svg`, `docs/design/gesture-icons.md`.
+- `Views/IconConverter` (icon key → geometry); `GestureText.IconKey`.
+- `docs/design/tools/make_gesture_icons.py` — icon generator (Skia path ops; run with
+  `uv run --no-project --python 3.12 --with skia-python==144.1 ...`, see `docs/design/gesture-icons.md`).
+- ADR 0023.
+
+### Changed
+- Emoji replaced by outline icons in the overlay (camera icon coloured by state, hand, low light,
+  last gesture), the main window (last gesture) and the settings window (gesture list); icon
+  dictionary merged in `App.axaml`.
+- ADR 0022 marked as partly superseded.
+
+### Verified
+- Owner's check of step 2b: overlay, hotkey, settings window, themes — all working.
+- `dotnet build` 0 warnings; the app starts with the icons and exits cleanly (exit code 0, service
+  stopped).
+- Icon generator re-run: `GestureIcons.axaml` and the preview SVG reproduced byte-for-byte.
+- Owner's check of the icons in the running app (overlay, main window, settings) — correct.
+
+### Decided
+- ADR 0023 — outline vector icons (owner's choice after comparing with emoji and the filled variant).
+
+## 2026-12-06 (app core, stage 2 step 2b)
+
+### Added
+- `HandMouse.Core/Settings`: `SettingsService` (shared current settings, immediate save, change
+  event), `Hotkey` (parse / format); settings `theme`, `overlayCorner`, resolved default folders.
+- `HandMouse.App`: `Services/AppController`, `Platform/GlobalHotkey` (Win32 `RegisterHotKey` on its own
+  thread), `Platform/ClickThrough`, `Views/OverlayWindow` + `OverlayViewModel` (indicator),
+  `Views/SettingsWindow` + `SettingsViewModel`, `ViewModels/GestureText` (emoji + localized names).
+- 34 new UI strings in ru / pl / en (75 in total). Tests for settings service and hotkey parsing;
+  50 C# tests.
+- ADR 0022.
+- Parallel session started to draw own vector gesture icons for comparison (owner's request).
+
+### Changed
+- Main window: "Settings" button and hotkey hint instead of the language selector; uses
+  `AppController`. App shuts down with the main window (the overlay is a window too).
+- `docs/architecture.md`, `docs/roadmap.md`, `CLAUDE.md`.
+
+### Verified
+- `dotnet build` 0 warnings, `dotnet test` 50 passed.
+- Live: overlay window "HandMouse indicator" at the bottom right of the working area
+  ((1800,974)-(1904,1016) on 1920×1032), click-through, topmost, tool window. Simulated Ctrl+Alt+G:
+  recognition stopped and the camera was released; second press — camera on again.
+- Found and fixed: the app did not exit when the main window was closed (the overlay kept it alive);
+  after the fix the app exits and the service releases the camera.
+- The settings window, overlay look, themes and corner switching were checked by the owner (see the
+  next entry).
+
+### Decided
+- ADR 0022 — click-through overlay with corner in settings, emoji icons for now (own icons in
+  parallel), settings window that applies changes immediately.
+
+## 2026-12-06 (app core, stage 2 step 2a)
+
+### Added
+- Requirements §8: interface languages Polish / Russian / English, chosen in settings, switched
+  without a restart, default Russian (later Polish) — in both `docx/ТЗ — Беспроводная мышь из ручек.docx`
+  and `docs/requirements.md`.
+- `HandMouse.Core`: `Protocol/Messages.cs`, `Protocol/ProtocolSerializer.cs`, `Settings/AppSettings.cs`,
+  `Settings/SettingsStore.cs`, `Service/` (abstractions, `ServiceLocator`, `ProcessServiceLauncher`,
+  `WebSocketServiceConnector`, `ServiceSupervisor`).
+- `HandMouse.App`: `Localization/Localizer.cs`, `Localization/TrExtension.cs`,
+  `Resources/Strings.resx` / `.pl.resx` / `.en.resx` (41 strings), new `MainWindow` and view model,
+  composition in `App.axaml.cs` (settings → language → service supervisor → window; stop on exit).
+- Tests: protocol contract tests on `docs/protocol-examples` (linked into the test project),
+  settings store, service locator, supervisor with fake process / connection. 33 C# tests.
+- ADR 0021.
+
+### Changed
+- `docs/architecture.md`, `docs/roadmap.md` (step 2a done, 2b listed), `CLAUDE.md`.
+
+### Verified
+- `dotnet build` 0 warnings, `dotnet test` 33 passed.
+- Live: the app started the service itself (`uv run`, free port), connected, sent config and start,
+  the camera opened; window title in Russian. Closing the window → the service got stdin EOF,
+  released the camera and exited. Killing the app process (simulated crash) → the service exited by
+  itself; no leftover processes.
+- Owner's check of the running app: window contents, gestures in "last gesture", recognition
+  on/off (camera released), live switching Russian / Polish / English, camera off on close — all correct.
+
+### Decided
+- ADR 0021 — UI in Polish / Russian / English with live switching (Russian default for now),
+  service auto-detect + free port, up to 3 restarts then manual, global hotkey Ctrl+Alt+G (step 2b),
+  step 2a first.
+
+## 2026-12-06 (live check: preview window and full service)
+
+### Verified
+- Service + monitor `--preview`, 40 s, owner in front of the camera: the window "HandMouse - camera
+  preview" was created by the service process; recognized through the full service pipeline:
+  open palm ×2, heart, like, dislike (all right hand); one swipe_down while raising the hand at the
+  start. Window closed and camera released after the client disconnected.
+- Room light: brightness 40–77 but only 7.5 FPS, so `low_light` turned on by the FPS rule.
+- Visual check by the owner: frame, hand skeleton over the hand, hand label and gesture, status lines
+  — all correct.
+
 ## 2026-12-06 (gesture service, stage 1 step 4)
 
 ### Added

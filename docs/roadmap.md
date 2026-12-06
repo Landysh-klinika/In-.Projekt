@@ -20,14 +20,19 @@
   false zoom in natural movements (ADR 0019)
 - [x] Step 4: low-light warning by brightness or FPS (`§1.5`), camera list (ADR 0013), preview
   window (ADR 0011), exit on stdin EOF together with the app (ADR 0020)
-- [ ] Live check of the preview window with the owner
+- [x] Live check of the preview window with the owner (2026-12-06)
 - [x] Live check of palm / like / dislike with a real hand — scripted test, 6/6 with rules (ADR 0018)
 - [ ] Confirm the rules on a second recorded session (another time / lighting / person)
 
 ## Stage 2 — Main application core
-- [ ] Shell, settings JSON (`§9`), themes (`§8`), camera list from the service (ADR 0013)
-- [ ] Service lifecycle: start, 3 restarts, manual restart, on/off toggle + hotkey (`§1.2–1.4`)
-- [ ] Recognition indicator and last-gesture display (`§8`)
+- [x] Step 2a (ADR 0021): settings JSON (`§9`), protocol client + contract tests, service
+  supervisor (start, free port, 3 restarts, manual restart, exit with the app), recognition
+  on/off button (`§1.2–1.4`), main window with service / camera / hand / low light / last gesture,
+  UI in Russian / Polish / English with live switching (`§8`)
+- [x] Step 2b (ADR 0022): click-through overlay indicator with the last gesture, global hotkey
+  Ctrl+Alt+G, light / dark / system theme, settings window (applies immediately) with camera
+  choice, thresholds, gestures, hotkey, folders, preview
+- [x] Compare emoji with own vector gesture icons — outline icons chosen (ADR 0023)
 
 ## Stage 3 — File explorer (`§2`)
 - [ ] Navigation, selection, root-folder rule, edge cases

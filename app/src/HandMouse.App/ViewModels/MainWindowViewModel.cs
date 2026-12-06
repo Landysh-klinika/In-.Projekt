@@ -1,8 +1,114 @@
+using System;
+using System.ComponentModel;
+using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using HandMouse.App.Localization;
+using HandMouse.App.Services;
 using HandMouse.Core.Protocol;
+using HandMouse.Core.Service;
 
 namespace HandMouse.App.ViewModels;
 
+/// <summary>Shell state: service, camera, recognition toggle, last gesture (stage 2).</summary>
 public partial class MainWindowViewModel : ViewModelBase
 {
-    public string Greeting { get; } = $"HandMouse — skeleton (protocol v{ProtocolInfo.Version})";
+    private readonly AppController _app;
+    private readonly Localizer _loc = Localizer.Instance;
+
+    public MainWindowViewModel(AppController app)
+    {
+        _app = app;
+        app.PropertyChanged += OnAppChanged;
+        app.Settings.Changed += (_, _) => Refresh();
+        _loc.LanguageChanged += Refresh;
+        Refresh();
+    }
+
+    /// <summary>Opens the settings window; set by the view.</summary>
+    public Action? ShowSettings { get; set; }
+
+    [ObservableProperty]
+    private string _recognitionText = "";
+
+    [ObservableProperty]
+    private string _toggleText = "";
+
+    [ObservableProperty]
+    private string _serviceText = "";
+
+    [ObservableProperty]
+    private bool _serviceFailed;
+
+    [ObservableProperty]
+    private string _cameraText = "";
+
+    [ObservableProperty]
+    private string _handText = "";
+
+    [ObservableProperty]
+    private bool _lowLight;
+
+    [ObservableProperty]
+    private string _lastGestureText = "";
+
+    [ObservableProperty]
+    private string _lastGestureTime = "";
+
+    [ObservableProperty]
+    private string _lastGestureIcon = "";
+
+    [ObservableProperty]
+    private string _hotkeyHint = "";
+
+    [RelayCommand]
+    private Task ToggleRecognition() => _app.ToggleRecognitionAsync();
+
+    [RelayCommand]
+    private void RestartService() => _app.RestartService();
+
+    [RelayCommand]
+    private void OpenSettings() => ShowSettings?.Invoke();
+
+    private void OnAppChanged(object? sender, PropertyChangedEventArgs e) => Refresh();
+
+    private void Refresh()
+    {
+        RecognitionText = _loc.Get(_app.RecognitionEnabled ? "RecognitionOn" : "RecognitionOff");
+        ToggleText = _loc.Get(_app.RecognitionEnabled ? "TurnRecognitionOff" : "TurnRecognitionOn");
+
+        ServiceFailed = _app.ServiceState == ServiceState.Failed;
+        ServiceText = _app.ServiceState switch
+        {
+            ServiceState.Starting when _app.ServiceAttempt > 0 =>
+                _loc.Format("ServiceRestarting", _app.ServiceAttempt, ServiceSupervisor.MaxRestarts),
+            ServiceState.Starting => _loc.Get("ServiceStarting"),
+            ServiceState.Connected => _loc.Get("ServiceConnected"),
+            ServiceState.Failed => _app.ServiceFailure switch
+            {
+                ServiceFailure.NotFound => _loc.Get("ServiceFailedNotFound"),
+                ServiceFailure.VersionMismatch => _loc.Get("ServiceFailedVersion"),
+                ServiceFailure.ConnectionLost => _loc.Format("ServiceFailedLost", ServiceSupervisor.MaxRestarts),
+                _ => _loc.Get("ServiceFailedStart"),
+            },
+            _ => _loc.Get("ServiceStopped"),
+        };
+
+        var status = _app.Status;
+        CameraText = status?.Camera switch
+        {
+            CameraState.On => _loc.Get("CameraOn"),
+            CameraState.Unavailable when status.Error is { } e => $"{_loc.Get("CameraUnavailable")}: {_loc.Get("CameraError_" + e.Code)}",
+            CameraState.Unavailable => _loc.Get("CameraUnavailable"),
+            _ => _loc.Get("CameraOff"),
+        };
+        HandText = _loc.Get(status?.HandPresent == true ? "Yes" : "No");
+        LowLight = status?.LowLight == true;
+
+        var gesture = _app.LastGesture;
+        LastGestureText = GestureText.Name(gesture);
+        LastGestureIcon = GestureText.IconKey(gesture);
+        LastGestureTime = _app.LastGestureAt?.ToString("HH:mm:ss") ?? "";
+        HotkeyHint = _loc.Format("HotkeyHint", _app.Settings.Current.ToggleHotkey);
+    }
 }

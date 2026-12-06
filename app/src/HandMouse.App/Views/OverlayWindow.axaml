@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HandMouse.App.ViewModels"
+        xmlns:views="using:HandMouse.App.Views"
+        x:Class="HandMouse.App.Views.OverlayWindow"
+        x:DataType="vm:OverlayViewModel"
+        Title="HandMouse indicator"
+        WindowDecorations="None"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        CanResize="False"
+        SizeToContent="WidthAndHeight"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent">
+
+    <!-- Always dark with white text: readable over any content, in light and dark themes. -->
+    <Border Background="#D9202124" CornerRadius="14" Padding="12,8" Margin="2">
+        <StackPanel Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <PathIcon Data="{Binding CameraIcon, Converter={x:Static views:IconConverter.Instance}}"
+                          Foreground="{Binding CameraBrush}" Width="20" Height="20"/>
+                <PathIcon Data="{StaticResource Icon.hand_present}" Foreground="White"
+                          Opacity="{Binding HandOpacity}" Width="20" Height="20"/>
+                <PathIcon Data="{StaticResource Icon.low_light}" Foreground="#FFD60A"
+                          IsVisible="{Binding LowLight}" Width="20" Height="20"/>
+                <TextBlock Text="{Binding Note}" IsVisible="{Binding NoteVisible}" Foreground="White"
+                           FontSize="13" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding GestureVisible}">
+                <PathIcon Data="{Binding GestureIcon, Converter={x:Static views:IconConverter.Instance}}"
+                          Foreground="White" Width="28" Height="28"/>
+                <TextBlock Text="{Binding GestureName}" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
