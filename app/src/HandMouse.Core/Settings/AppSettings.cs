@@ -23,6 +23,9 @@ public sealed record AppSettings
 
     public bool Preview { get; init; }
 
+    /// <summary>Sound on in the TikTok feed (ADR 0035).</summary>
+    public bool TikTokSound { get; init; } = true;
+
     /// <summary>Recognition on at start-up (REQ §2.3: the camera turns on at launch).</summary>
     public bool RecognitionEnabled { get; init; } = true;
 

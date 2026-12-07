@@ -201,11 +201,46 @@ def find_t_pose(hands: Sequence[Sequence[Point]]) -> tuple[float, int, int]:
     return best
 
 
+def _index_angle(lm: Sequence[Point]) -> float:
+    """Direction of the index finger (MCP -> tip) in degrees: 0 = right, 90 = up, -90 = down."""
+    dx = lm[INDEX_TIP][0] - lm[INDEX_MCP][0]
+    dy = lm[INDEX_TIP][1] - lm[INDEX_MCP][1]
+    return math.degrees(math.atan2(-dy, dx))
+
+
+def _pointing(lm: Sequence[Point], target_angle: float) -> float:
+    """Index finger straight and pointing at ``target_angle``, middle / ring / pinky curled, the
+    thumb kept at the curled fingers (not spread as in the zoom L), and not a heart. ADR 0034."""
+    size = palm_size(lm)
+    off = abs((_index_angle(lm) - target_angle + 180) % 360 - 180)
+    thumb_in = _ramp(_dist(lm[THUMB_TIP], lm[FINGERS["middle"][0]]) / size, 0.9, 0.6)
+    # a finger pointing down is often foreshortened (towards the camera): a softer "straight"
+    # than finger_extended (session 8)
+    straight = _ramp(finger_extension_ratio(lm, "index"), 0.95, 1.05)
+    return min(
+        straight,
+        _folded(lm, ("middle", "ring", "pinky")),
+        _ramp(off, 35, 20),
+        thumb_in,
+        1.0 - heart(lm),  # the thumb often lies along the index finger, a heart is different
+    )
+
+
+def point_up(lm: Sequence[Point]) -> float:
+    return _pointing(lm, 90)
+
+
+def point_down(lm: Sequence[Point]) -> float:
+    return _pointing(lm, -90)
+
+
 RULES = {
     "open_palm": open_palm,
     "thumbs_up": thumbs_up,
     "thumbs_down": thumbs_down,
     "heart": heart,
+    "point_up": point_up,
+    "point_down": point_down,
 }
 
 

@@ -63,11 +63,51 @@ public enum TikTokAction
     Previous,
     TogglePause,
     Like,
+
+    /// <summary>Play the video in view (the column was opened again).</summary>
+    Resume,
 }
 
 /// <summary>JavaScript run in the TikTok page for each gesture action (REQ §4.2).</summary>
 public static class TikTokScripts
 {
+    /// <summary>
+    /// The column was closed (ADR 0035): the WebView stays alive to keep the feed position, so all
+    /// videos are paused and muted - nothing plays while TikTok is not shown.
+    /// </summary>
+    public static string Silence() => """
+        (() => {
+          window.__handMouseSound = false;
+          for (const v of document.querySelectorAll('video')) { v.pause(); v.muted = true; }
+          return 'ok:silence';
+        })()
+        """;
+
+    /// <summary>The column was opened again: play the video in view (sound: <see cref="Sound"/>).</summary>
+    public static string Resume(TikTokConfig config) => For(TikTokAction.Resume, config);
+
+    /// <summary>
+    /// Sound in the feed (ADR 0035). TikTok starts its videos muted; the WebView is started with an
+    /// autoplay policy that allows sound without a click, and this script keeps the visible videos
+    /// unmuted while <paramref name="on"/> (installed once per page, the flag can be changed later).
+    /// With <paramref name="on"/> false TikTok's own mute state is left as it is.
+    /// </summary>
+    public static string Sound(bool on) => $$"""
+        (() => {
+          window.__handMouseSound = {{(on ? "true" : "false")}};
+          if (!window.__handMouseSoundTimer) {
+            window.__handMouseSoundTimer = setInterval(() => {
+              if (!window.__handMouseSound) return;
+              for (const v of document.querySelectorAll('video')) {
+                if (v.muted) v.muted = false;
+                if (v.volume === 0) v.volume = 1;
+              }
+            }, 500);
+          }
+          return 'ok:sound=' + window.__handMouseSound;
+        })()
+        """;
+
     /// <summary>
     /// A self-contained script; returns a short result string ("ok:...", "none") for logging.
     /// Selectors are embedded as JSON, so quotes in them cannot break the script.
@@ -80,6 +120,7 @@ public static class TikTokScripts
             TikTokAction.Next => $"return click({JsonSerializer.Serialize(config.Next)}, document) || scrollBy(+1);",
             TikTokAction.Previous => $"return click({JsonSerializer.Serialize(config.Previous)}, document) || scrollBy(-1);",
             TikTokAction.Like => $"const it = current(); return it ? (click({JsonSerializer.Serialize(config.Like)}, it) || 'none') : 'none';",
+            TikTokAction.Resume => "const v = currentVideo(); if (!v) return 'none'; v.play(); return 'ok:play';",
             _ => "const v = currentVideo(); if (!v) return 'none'; if (v.paused) { v.play(); return 'ok:play'; } v.pause(); return 'ok:pause';",
         };
         return $$"""

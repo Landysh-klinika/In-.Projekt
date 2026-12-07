@@ -95,9 +95,11 @@ def test_zoom_in_by_spreading_hands(session2):
 
 
 def test_no_gestures_in_natural_movements(session2):
-    # known: one false zoom session (ADR 0019) and one false swipe remain in this phase - the track
-    # jumps between two similar hands that are seen one at a time (ADR 0028)
-    assert [e for e in session2.get("natural", []) if not e.startswith("zoom")] == ["swipe_right"]
+    # known: one false zoom session (ADR 0019) and two false swipes remain in this phase - the track
+    # jumps between two similar hands that are seen one at a time (ADR 0028), and a swipe that
+    # starts from a moving hand counts since ADR 0033
+    swipes = [e for e in session2.get("natural", []) if not e.startswith("zoom")]
+    assert swipes == ["swipe_left", "swipe_right"]
     assert session2.get("rest", []) == []
 
 
@@ -128,7 +130,8 @@ def test_session3_swipes_left(session3):
 def test_session4_vertical_swipes(session4):
     # most up swipes are not seen at all (the blurred hand is lost), so only a few fire
     assert session4["swipe_up"] == ["swipe_up"]
-    assert session4["swipe_down"] == ["swipe_down", "swipe_down"]
+    # known: raising the open hand inside the frame before a swipe down looks like a swipe up
+    assert session4["swipe_down"] == ["swipe_up", "swipe_down", "swipe_down"]
 
 
 def test_session4_zoom_in_and_out(session4):
@@ -169,3 +172,44 @@ def test_no_t_pose_outside_its_phase(name):
     for phase, events in fired.items():
         if phase != "t_pose":
             assert "t_pose" not in events, (name, phase)
+
+
+# --- session 6: swipes at ~30 FPS, lamp on, the owner's natural way (ADR 0033) ----------------
+
+
+@pytest.fixture(scope="module")
+def session6() -> dict[str, list[str]]:
+    return fired_per_phase(load("session6_swipes.jsonl"))
+
+
+def test_session6_left_and_right_swipes(session6):
+    # every left / right swipe of the phase fires (the hand starts moving at once after it is
+    # raised, and is often lost for a moment at the end of the movement)
+    assert session6["swipe_left"] == ["swipe_left"] * 7
+    assert session6["swipe_right"] == ["swipe_right"] * 7
+
+
+def test_session6_swipes_from_outside_the_frame_do_not_count(session6):
+    # the owner swipes up starting below the frame and down out of it: the same movement as raising
+    # and lowering the hand, so it is not a swipe; vertical swipes are made inside the frame
+    assert "swipe_up" not in session6.get("swipe_up", [])
+    assert session6["swipe_down"].count("swipe_down") <= 1
+
+
+# --- sessions 7-8: short swipes, alternating, pointing up / down (ADR 0034) --------------------
+
+
+def test_session7_alternating_left_right():
+    # left / right alternated about every 1.2 s: the opposite direction is blocked for 1 s only
+    fired = fired_per_phase(load("session7_short.jsonl"))
+    events = fired["alternate"]
+    assert events.count("swipe_left") >= 3
+    assert events.count("swipe_right") >= 4
+
+
+def test_session8_pointing_up_and_down():
+    fired = fired_per_phase(load("session8_point.jsonl"))
+    assert fired["point_up"].count("swipe_up") >= 4
+    assert fired["point_down"].count("swipe_down") >= 3
+    assert "thumbs_down" not in fired["point_down"]  # a finger pointing down is not a dislike
+    assert "swipe_down" not in fired["point_up"] and "swipe_up" not in fired["point_down"]

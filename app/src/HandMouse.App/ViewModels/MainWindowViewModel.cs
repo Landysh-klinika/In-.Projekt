@@ -137,6 +137,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private void Refresh()
     {
+        TikTok.SoundEnabled = _app.Settings.Current.TikTokSound;
         RecognitionText = _loc.Get(_app.RecognitionEnabled ? "RecognitionOn" : "RecognitionOff");
         ToggleText = _loc.Get(_app.RecognitionEnabled ? "TurnRecognitionOff" : "TurnRecognitionOn");
 

@@ -18,6 +18,7 @@ Order of precedence in a frame:
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from gesture_service import protocol, rules
@@ -27,8 +28,15 @@ from gesture_service.protocol import Config
 from gesture_service.recognizer import HandObservation
 
 ANY_SWIPE_BLOCK_MS = 500  # any swipe; the same direction also waits for the 1 s cooldown
-OPPOSITE_BLOCK_MS = 1500
+OPPOSITE_BLOCK_MS = 1000  # 1.5 s blocked swipes alternated every ~1.2 s (session 7, ADR 0034)
 PALM_BLOCK_MS = 2000
+# Pause needs a still open palm (ADR 0032): a hand that moved sharply (a swipe, also one that was
+# not recognized) cannot pause for PALM_BLOCK_MS, and the 2 s hold starts again when the palm moves
+# more than PALM_STILL_MOVE (share of the frame) from where the hold started.
+SHARP_MOVE_SPEED = 0.8
+# a hand that has just appeared (raised into the frame) is not a sharp movement
+SHARP_MOVE_MIN_AGE_MS = 300
+PALM_STILL_MOVE = 0.1
 OPPOSITE = {
     "swipe_left": "swipe_right",
     "swipe_right": "swipe_left",
@@ -37,13 +45,19 @@ OPPOSITE = {
 }
 
 
+# Pointing up / down is a second way to make the swipe up / down (ADR 0034): it is sent under the
+# swipe's name, so the app and the enabled-gesture list need no change.
+STATIC_ALIASES = {"point_up": "swipe_up", "point_down": "swipe_down"}
+
+
 def static_candidates(hands: list[HandObservation]) -> list[Candidate]:
     """Static gestures of the frame as filter candidates."""
     out: list[Candidate] = []
     for h in hands:
         if h.gesture is not None:
             x, y = h.center
-            out.append(Candidate(h.gesture, h.hand, h.gesture_score, x, y))
+            name = STATIC_ALIASES.get(h.gesture, h.gesture)
+            out.append(Candidate(name, h.hand, h.gesture_score, x, y))
     return out
 
 
@@ -55,6 +69,7 @@ class GesturePipeline:
         self.zoom = FrameZoomTracker()
         self._static_blocked_until = 0
         self._palm_blocked_until = 0
+        self._palm_anchor: tuple[float, float] | None = None
         self._swipes_blocked_until = 0
         self._blocked_direction: str | None = None
         self._direction_blocked_until = 0
@@ -69,6 +84,7 @@ class GesturePipeline:
         self.zoom.reset()
         self._static_blocked_until = 0
         self._palm_blocked_until = 0
+        self._palm_anchor: tuple[float, float] | None = None
         self._swipes_blocked_until = 0
         self._blocked_direction = None
         self._direction_blocked_until = 0
@@ -85,6 +101,8 @@ class GesturePipeline:
                 return messages
 
         swipe_events = self.swipes.update(hands, now)
+        if self.swipes.speed > SHARP_MOVE_SPEED and self.swipes.track_age > SHARP_MOVE_MIN_AGE_MS:
+            self._palm_blocked_until = max(self._palm_blocked_until, now + PALM_BLOCK_MS)
         t_score = rules.find_t_pose([h.landmarks for h in hands])[0]
         if t_score >= self.config.confidence_threshold:
             # the hands moving into a "T" are not a swipe (session 5, ADR 0030)
@@ -129,6 +147,7 @@ class GesturePipeline:
         candidates += static_candidates(still)
         if now < self._palm_blocked_until:
             candidates = [c for c in candidates if c.gesture != "open_palm"]
+        self._check_palm_still(candidates, now)
         for fired in self.filter.update(candidates, now):
             messages.append(
                 protocol.gesture(
@@ -141,3 +160,18 @@ class GesturePipeline:
                 )
             )
         return messages
+
+    def _check_palm_still(self, candidates: list[Candidate], now: int) -> None:
+        """The pause hold starts again when the palm moves (ADR 0032)."""
+        palms = [c for c in candidates if c.gesture == "open_palm"]
+        if not palms:
+            self._palm_anchor = None
+            return
+        anchor = self._palm_anchor
+        # with two open palms, follow the one nearest to where the hold started
+        palm = min(palms, key=lambda c: math.dist((c.x, c.y), anchor)) if anchor else palms[0]
+        if self._palm_anchor is None:
+            self._palm_anchor = (palm.x, palm.y)
+        elif math.dist((palm.x, palm.y), self._palm_anchor) > PALM_STILL_MOVE:
+            self._palm_anchor = (palm.x, palm.y)
+            self.filter.restart("open_palm", now)

@@ -9,7 +9,7 @@ Rules:
 - Dynamic gestures (swipes) are fired directly with ``fire_instant``; only threshold,
   enabled list and cooldown apply.
 - Open palm (pause) needs a longer hold, ``MIN_HOLD_MS``: an open hand also makes swipes and
-  rests between them (ADR 0019).
+  rests between them (ADR 0019, 0032).
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from gesture_service.protocol import Config
 GRACE_MS = 150
 # per-gesture minimum hold, overrides a shorter hold_ms; the secret "T" must be held a moment so it
 # does not fire while the hands are only passing through it (ADR 0030)
-MIN_HOLD_MS = {"open_palm": 1500, "t_pose": 800}
+MIN_HOLD_MS = {"open_palm": 2000, "t_pose": 800}  # palm: 2 s, ADR 0032
 
 
 @dataclass(frozen=True)
@@ -106,6 +106,12 @@ class GestureFilter:
         for name in [n for n, h in self._holds.items() if now_ms - h.last_seen > GRACE_MS]:
             del self._holds[name]
         return fired
+
+    def restart(self, gesture: str, now_ms: int) -> None:
+        """Start the hold of a gesture again (e.g. the hand moved while holding it)."""
+        hold = self._holds.get(gesture)
+        if hold is not None and not hold.fired:
+            hold.first_seen = now_ms
 
     def fire_instant(self, c: Candidate, now_ms: int) -> Fired | None:
         """For dynamic gestures: fire immediately if enabled, confident and cooled down."""

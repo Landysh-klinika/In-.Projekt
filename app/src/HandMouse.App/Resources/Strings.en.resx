@@ -31,7 +31,8 @@
   <data name="HandInFrame" xml:space="preserve"><value>Hand in frame</value></data>
   <data name="Yes" xml:space="preserve"><value>yes</value></data>
   <data name="No" xml:space="preserve"><value>no</value></data>
-  <data name="LowLight" xml:space="preserve"><value>Low light — gestures may be recognized less reliably</value></data>
+  <data name="LowLight" xml:space="preserve"><value>Low light: swipes work poorly. Turn on a light in front of you</value></data>
+  <data name="LowLightShort" xml:space="preserve"><value>Low light</value></data>
   <data name="LastGesture" xml:space="preserve"><value>Last gesture</value></data>
   <data name="NoGestureYet" xml:space="preserve"><value>—</value></data>
   <data name="Language" xml:space="preserve"><value>Language</value></data>
@@ -64,6 +65,7 @@
   <data name="Seconds" xml:space="preserve"><value>{0:0.0} s</value></data>
   <data name="EnabledGestures" xml:space="preserve"><value>Gestures</value></data>
   <data name="ZoomEnabled" xml:space="preserve"><value>Two-hand frame zoom</value></data>
+  <data name="TikTokSound" xml:space="preserve"><value>Sound in TikTok</value></data>
   <data name="Preview" xml:space="preserve"><value>Camera preview window (for debugging and learning)</value></data>
   <data name="Hotkey" xml:space="preserve"><value>Hotkey to turn recognition on/off</value></data>
   <data name="HotkeyActive" xml:space="preserve"><value>active</value></data>
@@ -112,11 +114,11 @@
   <data name="Screenshot_Failed" xml:space="preserve"><value>The screenshot could not be taken</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Help: gestures</value></data>
   <data name="Help_ZoomName" xml:space="preserve"><value>Two-hand frame</value></data>
-  <data name="Help_open_palm" xml:space="preserve"><value>Hold an open palm for 1.5 s: pause or resume video and audio.</value></data>
+  <data name="Help_open_palm" xml:space="preserve"><value>Hold an open palm still for 2 s: pause or resume video and audio.</value></data>
   <data name="Help_swipe_left" xml:space="preserve"><value>Move an open hand quickly to the left: previous item, file or page.</value></data>
   <data name="Help_swipe_right" xml:space="preserve"><value>Move an open hand quickly to the right: next item, file or page.</value></data>
-  <data name="Help_swipe_up" xml:space="preserve"><value>Move the hand up: one row up in the explorer.</value></data>
-  <data name="Help_swipe_down" xml:space="preserve"><value>Move the hand down: one row down in the explorer.</value></data>
+  <data name="Help_swipe_up" xml:space="preserve"><value>Point the index finger up (other fingers curled) for half a second — or move an open palm up inside the frame: one row up in the explorer.</value></data>
+  <data name="Help_swipe_down" xml:space="preserve"><value>Point the index finger down (other fingers curled) for half a second — or move an open palm down inside the frame: one row down in the explorer.</value></data>
   <data name="Help_thumbs_up" xml:space="preserve"><value>Thumbs up: open a folder or file; in TikTok — like.</value></data>
   <data name="Help_thumbs_down" xml:space="preserve"><value>Thumbs down: back — close the file, go to the parent folder or leave TikTok.</value></data>
   <data name="Help_heart" xml:space="preserve"><value>Finger heart with the thumb and index finger of one hand: screenshot.</value></data>

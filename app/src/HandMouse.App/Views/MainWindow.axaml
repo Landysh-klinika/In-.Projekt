@@ -5,7 +5,7 @@
         xmlns:views="using:HandMouse.App.Views"
         x:Class="HandMouse.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/app.ico"
         Width="1100" Height="720" MinWidth="720" MinHeight="480"
         WindowState="Maximized"
         Title="{loc:Tr AppTitle}">
@@ -38,8 +38,11 @@
                     <TextBlock VerticalAlignment="Center" Opacity="0.8">
                         <Run Text="{loc:Tr HandInFrame}"/><Run Text=": "/><Run Text="{Binding HandText}"/>
                     </TextBlock>
-                    <Border IsVisible="{Binding LowLight}" Background="#33FFB300" CornerRadius="4" Padding="8,2">
-                        <TextBlock Text="{loc:Tr LowLight}"/>
+                    <Border IsVisible="{Binding LowLight}" Background="#66FFB300" CornerRadius="4" Padding="8,2">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <PathIcon Data="{StaticResource Icon.low_light}" Width="16" Height="16"/>
+                            <TextBlock Text="{loc:Tr LowLight}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </StackPanel>
                     </Border>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" Margin="16,0">

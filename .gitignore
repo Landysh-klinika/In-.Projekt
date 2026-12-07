@@ -432,3 +432,6 @@ FodyWeavers.xsd
 gesture-service/build/
 gesture-service/dist/
 *.spec.bak
+
+# installer build output (stage 7)
+installer/out/

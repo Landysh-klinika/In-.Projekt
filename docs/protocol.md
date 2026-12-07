@@ -43,7 +43,9 @@ right (as in a mirror), `y` grows downwards.
 ### `gesture` — a fired discrete gesture
 Sent only after threshold, hold time, cooldown and the enabled list are applied (ADR 0007).
 A static gesture fires once per hold; to repeat it, the user releases and shows it again (ADR 0016).
-Open palm (pause) needs a 1.5 s hold and does not fire within 2 s after a swipe (ADR 0019).
+Open palm (pause) needs a 2 s hold of a still palm (the hold starts again when the palm moves more
+than 0.1 of the frame) and does not fire within 2 s after a swipe or any sharp movement of a hand
+already in the frame (ADR 0019, 0032).
 ```json
 { "type": "gesture", "timestamp": 1764950400123, "gesture": "thumbs_up", "hand": "right",
   "confidence": 0.92, "position": { "x": 0.51, "y": 0.42 } }
@@ -68,7 +70,9 @@ Gesture names:
 | `t_pose` | — (secret "T" of two hands: opens TikTok, Q14 / ADR 0030; not in the help, not a settings toggle — the app always enables it) | Secret |
 
 Swipe direction is from the user's point of view: `swipe_right` = hand moves to the user's right.
-After a swipe, the opposite direction does not fire for 1.5 s and any swipe for 0.5 s (ADR 0019).
+After a swipe, the opposite direction does not fire for 1 s and any swipe for 0.5 s (ADR 0019, 0034).
+`swipe_up` / `swipe_down` are also sent for the index finger pointing up / down, held like a static
+gesture - once per hold (ADR 0034).
 
 ### `zoom` — continuous "frame" gesture (#6)
 ```json

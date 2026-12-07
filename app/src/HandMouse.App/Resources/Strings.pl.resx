@@ -31,7 +31,8 @@
   <data name="HandInFrame" xml:space="preserve"><value>Dłoń w kadrze</value></data>
   <data name="Yes" xml:space="preserve"><value>tak</value></data>
   <data name="No" xml:space="preserve"><value>nie</value></data>
-  <data name="LowLight" xml:space="preserve"><value>Słabe oświetlenie — gesty mogą być rozpoznawane gorzej</value></data>
+  <data name="LowLight" xml:space="preserve"><value>Za mało światła: przesunięcia działają słabo. Włącz światło przed sobą</value></data>
+  <data name="LowLightShort" xml:space="preserve"><value>Mało światła</value></data>
   <data name="LastGesture" xml:space="preserve"><value>Ostatni gest</value></data>
   <data name="NoGestureYet" xml:space="preserve"><value>—</value></data>
   <data name="Language" xml:space="preserve"><value>Język</value></data>
@@ -64,6 +65,7 @@
   <data name="Seconds" xml:space="preserve"><value>{0:0.0} s</value></data>
   <data name="EnabledGestures" xml:space="preserve"><value>Gesty</value></data>
   <data name="ZoomEnabled" xml:space="preserve"><value>Powiększanie ramką z dwóch dłoni</value></data>
+  <data name="TikTokSound" xml:space="preserve"><value>Dźwięk w TikToku</value></data>
   <data name="Preview" xml:space="preserve"><value>Okno podglądu kamery (do debugowania i nauki)</value></data>
   <data name="Hotkey" xml:space="preserve"><value>Skrót włączania/wyłączania rozpoznawania</value></data>
   <data name="HotkeyActive" xml:space="preserve"><value>działa</value></data>
@@ -112,11 +114,11 @@
   <data name="Screenshot_Failed" xml:space="preserve"><value>Nie udało się zrobić zrzutu ekranu</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Pomoc: gesty</value></data>
   <data name="Help_ZoomName" xml:space="preserve"><value>Ramka z dwóch dłoni</value></data>
-  <data name="Help_open_palm" xml:space="preserve"><value>Przytrzymaj otwartą dłoń 1,5 s: pauza lub wznowienie wideo i dźwięku.</value></data>
+  <data name="Help_open_palm" xml:space="preserve"><value>Przytrzymaj otwartą dłoń nieruchomo 2 s: pauza lub wznowienie wideo i dźwięku.</value></data>
   <data name="Help_swipe_left" xml:space="preserve"><value>Szybko przesuń otwartą dłoń w lewo: poprzedni element, plik lub strona.</value></data>
   <data name="Help_swipe_right" xml:space="preserve"><value>Szybko przesuń otwartą dłoń w prawo: następny element, plik lub strona.</value></data>
-  <data name="Help_swipe_up" xml:space="preserve"><value>Przesuń dłoń w górę: wiersz wyżej w eksploratorze.</value></data>
-  <data name="Help_swipe_down" xml:space="preserve"><value>Przesuń dłoń w dół: wiersz niżej w eksploratorze.</value></data>
+  <data name="Help_swipe_up" xml:space="preserve"><value>Pokaż palec wskazujący w górę (pozostałe zgięte) przez pół sekundy — albo przesuń otwartą dłoń w górę w kadrze: wiersz wyżej w eksploratorze.</value></data>
+  <data name="Help_swipe_down" xml:space="preserve"><value>Pokaż palec wskazujący w dół (pozostałe zgięte) przez pół sekundy — albo przesuń otwartą dłoń w dół w kadrze: wiersz niżej w eksploratorze.</value></data>
   <data name="Help_thumbs_up" xml:space="preserve"><value>Kciuk w górę: otwórz folder lub plik; w TikToku — polubienie.</value></data>
   <data name="Help_thumbs_down" xml:space="preserve"><value>Kciuk w dół: wstecz — zamknij plik, przejdź do folderu nadrzędnego lub wyjdź z TikToka.</value></data>
   <data name="Help_heart" xml:space="preserve"><value>Serduszko z kciuka i palca wskazującego jednej dłoni: zrzut ekranu.</value></data>

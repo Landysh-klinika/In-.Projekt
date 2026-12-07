@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:HandMouse.App.ViewModels"
         xmlns:views="using:HandMouse.App.Views"
+        xmlns:loc="using:HandMouse.App.Localization"
         x:Class="HandMouse.App.Views.OverlayWindow"
         x:DataType="vm:OverlayViewModel"
         Title="HandMouse indicator"
@@ -22,8 +23,11 @@
                           Foreground="{Binding CameraBrush}" Width="20" Height="20"/>
                 <PathIcon Data="{StaticResource Icon.hand_present}" Foreground="White"
                           Opacity="{Binding HandOpacity}" Width="20" Height="20"/>
-                <PathIcon Data="{StaticResource Icon.low_light}" Foreground="#FFD60A"
-                          IsVisible="{Binding LowLight}" Width="20" Height="20"/>
+                <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding LowLight}">
+                    <PathIcon Data="{StaticResource Icon.low_light}" Foreground="#FFD60A" Width="20" Height="20"/>
+                    <TextBlock Text="{loc:Tr LowLightShort}" Foreground="#FFD60A" FontSize="13"
+                               FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
                 <TextBlock Text="{Binding Note}" IsVisible="{Binding NoteVisible}" Foreground="White"
                            FontSize="13" VerticalAlignment="Center"/>
             </StackPanel>

@@ -31,8 +31,14 @@ SWIPE_OPEN_MIN = 0.5  # open-palm score that counts as "open hand"
 SWIPE_OPEN_BEFORE_MS = 250  # the hand must be open at the start or shortly before it
 SWIPE_OPEN_SHARE = 0.5  # share of open-hand samples during the movement
 EDGE_MARGIN = 0.03  # a swipe that ends this close to the frame edge is treated as leaving
-MOVING_SPEED = 0.5  # frame units per second: faster hands do not count as static gestures
-START_SPEED = 0.5  # a swipe starts from a hand slower than this (not entering the frame)
+MOVING_SPEED = 1.0  # frame units per second: faster hands do not count as static gestures
+# (0.5 broke the hold of a pointing finger that drifts a little, session 8, ADR 0034)
+# a swipe starts from a hand slower than this - not a hand entering the frame; people raise the hand
+# and swipe in one motion, so it need not be at rest (session 6, ~30 FPS)
+START_SPEED = 0.7
+# a pending swipe whose hand is lost (blurred) at least this far from the frame edge in the swipe
+# direction still counts (not for swipes down: a lowered hand is lost too; session 6)
+LOST_EDGE_MARGIN = 0.15
 # a swipe is confirmed once the hand slows down below this inside the frame; it need not stop
 # (ADR 0028) - a hand lowered out of the frame keeps going and is not confirmed
 CONFIRM_SPEED = 0.8
@@ -64,6 +70,7 @@ class _Track:
     started: int
     samples: deque[_Sample] = field(default_factory=deque)
     pending: tuple[str, int, float] | None = None  # (direction, detected at, confidence)
+    hand: str = "right"  # handedness label of the last sample
 
 
 @dataclass(frozen=True)
@@ -86,6 +93,8 @@ class SwipeDetector:
     def __init__(self) -> None:
         self._track: _Track | None = None
         self.moving = False  # the tracked hand is moving fast in the current frame
+        self.speed = 0.0  # speed of the tracked hand in the current frame, frame units per second
+        self.track_age = 0  # ms since the tracked hand appeared
         self.tracked: HandObservation | None = None  # the hand tracked in the current frame
 
     def reset(self) -> None:
@@ -95,8 +104,14 @@ class SwipeDetector:
 
     def update(self, hands: list[HandObservation], now: int) -> list[SwipeEvent]:
         self.moving = False
+        self.speed = 0.0
+        self.track_age = 0
         self.tracked = None
         track = self._track
+        if track is not None and track.pending is not None and not hands:
+            event = self._lost_while_pending(track)
+            if event is not None:
+                return [event]
         if track is not None and now - track.samples[-1].t > TRACK_GAP_MS:
             track = self._track = None  # hand gone: a pending swipe is discarded
         if not hands:
@@ -110,10 +125,13 @@ class SwipeDetector:
             track = self._track = _Track(started=now)
         open_hand = rules.open_palm(h.landmarks) >= SWIPE_OPEN_MIN
         track.samples.append(_Sample(now, x, y, open_hand, h.size))
+        track.hand = h.hand
         while now - track.samples[0].t > SWIPE_WINDOW_MS + SWIPE_CONFIRM_TIMEOUT_MS + 300:
             track.samples.popleft()
         track.samples[-1].speed = self._speed(track)
-        self.moving = track.samples[-1].speed > MOVING_SPEED
+        self.speed = track.samples[-1].speed
+        self.track_age = now - track.started
+        self.moving = self.speed > MOVING_SPEED
         event = self._check(h.hand, track, now)
         if event is not None:
             self._restart(track)  # the same movement must not fire twice
@@ -127,6 +145,26 @@ class SwipeDetector:
         if abs(dy) >= min_y and abs(dy) >= SWIPE_AXIS_RATIO * abs(dx):
             return "swipe_down" if dy > 0 else "swipe_up"
         return None
+
+    def _lost_while_pending(self, track: _Track) -> SwipeEvent | None:
+        """The hand of a detected swipe disappeared (motion blur): fire if it was lost well inside
+        the frame in the swipe direction, otherwise drop the swipe. Not swipes down: a hand
+        lowered to rest blurs and is lost the same way (ADR 0033)."""
+        direction, _, confidence = track.pending  # type: ignore[misc]
+        track.pending = None
+        if direction == "swipe_down":
+            return None
+        last = track.samples[-1]
+        room = {
+            "swipe_left": last.x,
+            "swipe_right": 1 - last.x,
+            "swipe_up": last.y,
+            "swipe_down": 1 - last.y,
+        }[direction]
+        if room < LOST_EDGE_MARGIN:
+            return None
+        self._restart(track)
+        return SwipeEvent(direction, track.hand, confidence, last.x, last.y)
 
     @staticmethod
     def _pick(hands: list[HandObservation], track: _Track | None) -> HandObservation:
@@ -192,13 +230,16 @@ class SwipeDetector:
             return None
         samples = list(track.samples)
         for i, start in enumerate(samples):
-            if now - start.t > SWIPE_WINDOW_MS or start.t - track.started < SWIPE_SETTLED_MS:
-                continue
-            if start.speed > START_SPEED:  # the movement must start slowly (not entering)
+            if now - start.t > SWIPE_WINDOW_MS:
                 continue
             dx, dy = last.x - start.x, last.y - start.y
             direction = self._direction(dx, dy, SWIPE_MIN_X, SWIPE_MIN_Y)
             if direction is None:
+                continue
+            # a hand entering the frame (just appeared or already fast) is being raised, not
+            # swiping: a swipe up from below the frame looks the same as raising the hand, so
+            # vertical swipes are made inside the frame (session 6, ADR 0033)
+            if start.t - track.started < SWIPE_SETTLED_MS or start.speed > START_SPEED:
                 continue
             if direction in ("swipe_left", "swipe_right"):
                 travel, need = abs(dx), SWIPE_MIN_X

@@ -91,6 +91,40 @@ def test_t_pose_fires_as_both_and_not_as_open_palm():
     assert [(m["gesture"], m["hand"]) for m in msgs] == [("t_pose", "both")]
 
 
+def pointing(up: bool) -> list:
+    """Index finger straight, other fingers curled, the thumb over the curled middle finger."""
+    lm = list(make_pointing())
+    return lm if up else [(x, 1.6 - y, z) for x, y, z in lm]
+
+
+def make_pointing() -> list:
+    lm = list(FIST)
+    lm[6], lm[7], lm[8] = (0.44, 0.5, 0.0), (0.44, 0.45, 0.0), (0.44, 0.4, 0.0)
+    lm[1], lm[2], lm[3], lm[4] = (
+        (0.45, 0.72, 0.0),
+        (0.47, 0.66, 0.0),
+        (0.49, 0.6, 0.0),
+        (0.5, 0.56, 0.0),
+    )
+    return lm
+
+
+def test_pointing_up_and_down():
+    assert rules.point_up(pointing(True)) > 0.9
+    assert rules.point_down(pointing(True)) == 0
+    assert rules.point_down(pointing(False)) > 0.9
+    assert rules.classify(pointing(True))[0] == "point_up"
+    assert rules.classify(pointing(False))[0] == "point_down"
+    for other in (OPEN, LIKE, FIST, l_shape(), finger_heart()):
+        assert rules.point_up(other) < 0.3 and rules.point_down(other) < 0.3
+
+
+def test_pointing_is_sent_as_a_swipe_once_per_hold():
+    frames = [[hand("right", place(pointing(False), 0.5, 0.5, 0.5))]] * 40
+    gestures = [m["gesture"] for m in run_pipeline(frames) if m["type"] == "gesture"]
+    assert gestures == ["swipe_down"]
+
+
 def test_l_shape_pose():
     assert rules.l_shape(l_shape()) > 0.9
     assert rules.l_shape(place(l_shape(), 0.6, 0.3, 0.7, 180)) > 0.9  # rotation does not matter
@@ -136,6 +170,26 @@ def test_swipe_at_low_fps_with_lost_frames():
     for t, x in frames:
         events += det.update([] if x is None else [hand("right", place(OPEN, x, 0.6, 0.5))], t)
     assert [e.gesture for e in events] == ["swipe_left"]
+
+
+def test_swipe_counts_when_the_hand_is_lost_at_the_end():
+    """The blurred hand disappears right after a fast swipe, well inside the frame (ADR 0033)."""
+    moves = still(0.3, 0.5, 400) + path([(0.3, 0.5), (0.65, 0.5)], 230) + [(None, None)] * 15
+    assert run_swipes(moves) == ["swipe_right"]
+
+
+def test_swipe_down_does_not_count_when_the_hand_is_lost():
+    """A hand lowered to rest blurs and is lost too: no swipe down on loss (ADR 0033)."""
+    moves = still(0.5, 0.3, 400) + path([(0.5, 0.3), (0.5, 0.62)], 230) + [(None, None)] * 15
+    assert run_swipes(moves) == []
+
+
+def test_swipe_may_start_from_a_slowly_moving_hand():
+    """People raise the hand and swipe in one motion (session 6, ADR 0033)."""
+    drift = path([(0.3, 0.55), (0.33, 0.5)], 200)  # ~0.3 frame/s, still settling
+    moves = still(0.3, 0.55, 150) + drift + path([(0.33, 0.5), (0.68, 0.5)], 260)
+    moves += still(0.68, 0.5, 400)
+    assert run_swipes(moves) == ["swipe_right"]
 
 
 def test_slow_movement_is_not_a_swipe():
@@ -189,6 +243,40 @@ def test_open_palm_held_still_fires_once():
     frames = [[hand("right", place(OPEN, 0.5, 0.5, 0.5))]] * 80
     gestures = [m["gesture"] for m in run_pipeline(frames) if m["type"] == "gesture"]
     assert gestures == ["open_palm"]
+
+
+def palm_times(frames) -> list[int]:
+    """Times (ms) at which a pause fires."""
+    return [m["timestamp"] for m in run_pipeline(frames) if m.get("gesture") == "open_palm"]
+
+
+def test_pause_needs_two_seconds():
+    """ADR 0032: the open palm must be held 2 s."""
+    times = palm_times([[hand("right", place(OPEN, 0.5, 0.5, 0.5))]] * 80)
+    assert len(times) == 1
+    assert 2000 <= times[0] <= 2200
+
+
+def test_pause_hold_restarts_when_the_palm_moves():
+    """A palm that drifts more than 0.1 of the frame starts the 2 s again (ADR 0032)."""
+    drift = [(0.5 + 0.004 * i, 0.5) for i in range(40)]  # 0.16 in ~1.3 s, slower than a swipe
+    still = [(0.66, 0.5)] * 70
+    frames = [[hand("right", place(OPEN, x, y, 0.5))] for x, y in drift + still]
+    times = palm_times(frames)
+    assert len(times) == 1
+    assert times[0] >= 40 * STEP + 1500  # counted again from the drift, not from the start
+
+
+def test_no_pause_after_a_sharp_unrecognized_movement():
+    """A fast diagonal movement (no swipe) blocks the pause for 2 s (ADR 0032)."""
+    before = [(0.3, 0.3)] * 15
+    sharp = [(0.3 + 0.03 * i, 0.3 + 0.03 * i) for i in range(1, 11)]  # diagonal, ~0.9 frame/s+
+    after = [(0.6, 0.6)] * 130
+    frames = [[hand("right", place(OPEN, x, y, 0.5))] for x, y in before + sharp + after]
+    gestures = [m["gesture"] for m in run_pipeline(frames) if m["type"] == "gesture"]
+    assert gestures == ["open_palm"]
+    times = palm_times(frames)
+    assert times[0] >= (15 + 10) * STEP + 2000 + 1500  # block 2 s, then the 2 s hold
 
 
 def test_heart_held_fires_once():

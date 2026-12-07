@@ -47,6 +47,9 @@ uv run python -m gesture_service.tools.monitor           # dev client: config+st
                                                           #   (--preview, --list-cameras)
 uv run python -m gesture_service.tools.diagnose --record tests/fixtures/<name>.jsonl  # scripted live test
 ```
+Installer (ADR 0037; needs Inno Setup 6): `powershell -ExecutionPolicy Bypass -File installer\build.ps1`
+-> `installer/out/HandMouse-Setup-<ver>.exe` (PyInstaller service + self-contained app).
+
 The service turns the webcam on only between `control:start` and `stop`/disconnect. The app must
 start it with `--port N --exit-on-stdin-eof` and keep its stdin open (ADR 0020).
 

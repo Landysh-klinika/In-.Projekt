@@ -49,7 +49,11 @@ public partial class TikTokPanel : UserControl
         _web.EnvironmentRequested += (_, args) =>
         {
             if (args is WindowsWebView2EnvironmentRequestedEventArgs windows)
+            {
                 windows.UserDataFolder = TikTokViewModel.ProfileFolder;
+                // let the page play sound without a click in it (ADR 0035)
+                windows.AdditionalBrowserArguments = "--autoplay-policy=no-user-gesture-required";
+            }
         };
         _web.NavigationCompleted += (_, args) => vm.NavigationCompleted(args.IsSuccess);
         _web.Source = vm.Url;

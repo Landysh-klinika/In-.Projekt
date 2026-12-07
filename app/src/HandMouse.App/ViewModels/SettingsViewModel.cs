@@ -106,6 +106,9 @@ public partial class SettingsViewModel : ViewModelBase
     private bool _preview;
 
     [ObservableProperty]
+    private bool _tikTokSound;
+
+    [ObservableProperty]
     private string _hotkeyText = "";
 
     [ObservableProperty]
@@ -147,6 +150,7 @@ public partial class SettingsViewModel : ViewModelBase
             HoldText = _loc.Format("Seconds", s.HoldMs / 1000.0);
             ZoomEnabled = s.ZoomEnabled;
             Preview = s.Preview;
+            TikTokSound = s.TikTokSound;
             foreach (var toggle in Gestures)
             {
                 toggle.Label = _loc.Get("Gesture_" + toggle.Gesture);
@@ -205,6 +209,8 @@ public partial class SettingsViewModel : ViewModelBase
     partial void OnZoomEnabledChanged(bool value) => Update(s => s with { ZoomEnabled = value });
 
     partial void OnPreviewChanged(bool value) => Update(s => s with { Preview = value });
+
+    partial void OnTikTokSoundChanged(bool value) => Update(s => s with { TikTokSound = value });
 
     private void OnGestureToggled(object? sender, PropertyChangedEventArgs e)
     {

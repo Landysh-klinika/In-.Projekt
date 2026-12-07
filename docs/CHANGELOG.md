@@ -11,6 +11,162 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-07 (installer, stage 7, ADR 0037)
+
+### Added
+- `gesture-service/gesture-service.spec` (PyInstaller, one folder), PyInstaller as a dev dependency;
+  `installer/HandMouse.iss` (Inno Setup: Program Files, ru / pl / en, shortcuts, uninstaller, WebView2
+  check), `installer/build.ps1`; `installer/out/` in `.gitignore`; ADR 0037.
+- Inno Setup 6.7.3 installed on the build PC (winget, with the owner's permission).
+
+### Changed
+- `HandMouse.App.csproj`: LibVLC for win-x64 only.
+- `docs/decisions/README.md` (Q7 resolved), `docs/roadmap.md`, `CLAUDE.md` (installer command).
+
+### Verified
+- The PyInstaller service started without a camera: `hello` (protocol 3), `status` without error, exit
+  code 0 on stdin EOF. The first build failed (`matplotlib` excluded, mediapipe imports it) - fixed.
+- `installer/build.ps1`: `installer/out/HandMouse-Setup-0.1.0.exe`, 149 MB.
+- Owner installed it (Program Files) and checked the installed app: everything works (the bundled
+  service starts without uv / the source tree).
+
+### Decided
+- ADR 0037 — Inno Setup, all users / Program Files, self-contained .NET; resolves Q7.
+
+## 2026-12-07 (application icon, ADR 0036)
+
+### Added
+- `docs/design/tools/make_app_icon.py` (three concepts, preview `docs/design/app-icon-options.png`),
+  `app/src/HandMouse.App/Assets/app.ico` (16-256 px), `docs/design/app-icon.png`; ADR 0036.
+
+### Changed
+- `HandMouse.App.csproj`: `ApplicationIcon`; main / settings / help windows use `app.ico`.
+
+### Removed
+- `Assets/avalonia-logo.ico` (template logo).
+
+### Decided
+- ADR 0036 — the owner chose concept 2: open palm with a mouse cursor.
+
+### Verified
+- `dotnet build` 0 warnings.
+
+## 2026-12-07 (TikTok: silence when the column is closed)
+
+### Changed
+- Owner: closing the TikTok column must stop the sound (the WebView stays alive to keep the feed
+  position, so the video kept playing). `TikTokViewModel.OnIsOpenChanged`: on close
+  `TikTokScripts.Silence` pauses and mutes all videos; on open the sound setting is applied again and
+  `TikTokScripts.Resume` plays the video in view (`TikTokAction.Resume`). + 1 test (95 C# tests);
+  ADR 0035 consequence, no new decision.
+
+### Verified
+- Owner: TikTok sound and feed direction work (ADR 0035). `dotnet build` 0 warnings, `dotnet test`
+  95 passed. Owner's live check: closing the column silences TikTok, reopening resumes the video.
+
+## 2026-12-07 (TikTok: feed direction and sound, ADR 0035)
+
+### Changed
+- `TikTokViewModel`: swipe down / finger down = next video, swipe up = previous (owner's request).
+- `TikTokPanel`: WebView2 started with `--autoplay-policy=no-user-gesture-required`.
+
+### Added
+- `TikTokScripts.Sound` (keeps the visible videos unmuted while on) + 2 tests (94 C# tests);
+  settings `TikTokSound` (default on), checkbox "Sound in TikTok" (ru / pl / en, 121 strings);
+  ADR 0035.
+
+### Verified
+- `dotnet build` 0 warnings, `dotnet test` 94 passed. Not checked live yet (sound in the real feed).
+
+### Decided
+- ADR 0035 — in TikTok down = next video; sound on with a settings toggle.
+
+## 2026-12-07 (pointing up / down, faster alternation, ADR 0034)
+
+### Verified
+- Owner's live check after ADR 0033: short swipes are missed; left / right and left / down were
+  sometimes confused. Recording `session7_short.jsonl`: the hand rests at the bottom of the frame and
+  is lost for 0.4-0.55 s while swiping, up to ~1 s in vertical swipes; alternating left / right every
+  ~1.2 s lost the left swipes to the 1.5 s opposite-direction block. A first take of the recording was
+  deleted at the owner's request (a phase done wrong).
+
+### Added
+- Rules `point_up` / `point_down`, sent as `swipe_up` / `swipe_down` (`pipeline.STATIC_ALIASES`);
+  `diagnose --scenario short` / `point`; fixtures `session7_short.jsonl`, `session8_point.jsonl`;
+  4 tests; ADR 0034.
+
+### Changed
+- Opposite-direction block 1 s (was 1.5 s); static gestures ignore a hand only above 1.0 frame/s (was
+  0.5). `docs/protocol.md`.
+- Requirements gesture table #3: swipe up / down inside the frame or the index finger pointing up /
+  down — in both the `.docx` and `docs/requirements.md`. Help texts for up / down (ru / pl / en).
+
+### Verified
+- `pytest` 128 passed, ruff clean. Sessions 1-8: session 7 alternation L R R R L R L R (was L R R R R),
+  session 8 pointing up 5 for 4, down 3 of 4, no dislike while pointing down.
+- Owner's live check: pointing up / down and swipes work in general.
+
+### Decided
+- ADR 0034 — index finger up / down as the vertical "swipe"; opposite-direction block 1 s.
+
+## 2026-12-06 (swipes at ~30 FPS, ADR 0033)
+
+### Verified
+- Owner: a swipe needs many attempts, also at ~30 FPS with good light. Recording
+  `session6_swipes.jsonl` (~28 FPS): right swipes 3 of 7, up 0 - the hand is raised and swipes in one
+  motion (start not at rest), the blurred hand is lost at the end; up / down swipes start below /
+  leave through the bottom of the frame.
+
+### Changed
+- `dynamics.py`: a swipe may start from a hand moving up to 0.7 frame/s (`START_SPEED`, was 0.5); a
+  pending swipe fires when its hand is lost >= 0.15 of the frame from the edge in its direction (not
+  swipes down, `LOST_EDGE_MARGIN`). Tried and dropped: counting swipes from / out of the frame edge
+  with an open palm (up 5 of 5, but raising / lowering the hand became swipes).
+- Help texts for swipe up / down: raise the palm into the frame first, swipe and stop inside it.
+- Tests: session 2 natural +1 known false swipe, session 4 one known raise as swipe up.
+
+### Added
+- `diagnose --scenario swipes`, fixture `session6_swipes.jsonl` + 2 tests, 3 synthetic tests;
+  ADR 0033.
+
+### Verified
+- `pytest` 124 passed, ruff clean; session 6: left 7 / 7, right 7 / 7. Not checked live yet.
+
+### Decided
+- ADR 0033 — vertical swipes are made inside the frame.
+
+## 2026-12-06 (stricter pause, low-light warning, ADR 0032)
+
+### Verified
+- Owner's live test in a dark room: swipes work poorly at low FPS, and the open palm fires a pause
+  while the hand waits before a swipe or after a missed swipe.
+
+### Changed
+- Gesture service: pause hold 2 s (`MIN_HOLD_MS`), the hold restarts when the palm moves > 0.1 of the
+  frame (`GesturePipeline._check_palm_still`, `GestureFilter.restart`); a sharp movement (> 0.8
+  frame/s) of a hand in the frame for >= 300 ms blocks the pause for 2 s (`SwipeDetector.speed`,
+  `track_age`). `docs/protocol.md`.
+- App: low-light warning with an icon and advice in the status bar, "Low light" text in the indicator;
+  strings `LowLight` (new text), `LowLightShort` (new), `Help_open_palm` (2 s, still) — 120 strings.
+
+### Added
+- 3 tests (pause needs 2 s, restarts when the palm moves, blocked after a sharp unrecognized movement);
+  ADR 0032.
+
+### Verified
+- `pytest` 119 passed, ruff clean; sessions 1-5: each open-palm phase of session 1 pauses once, no
+  pause in swipe phases. `dotnet build` 0 warnings, `dotnet test` 92 passed. Not checked live yet.
+
+### Decided
+- ADR 0032 — stricter pause (still palm 2 s, block after any sharp movement), clearer low-light
+  warning.
+
+## 2026-12-06 (settings: zoom icon)
+
+### Changed
+- `Views/SettingsWindow.axaml`: the "Zoom with a two-hand frame" checkbox shows the zoom icon like the
+  gesture toggles above it (owner's remark). `dotnet build` 0 warnings; checked by the owner.
+
 ## 2026-12-06 (secret "T" gesture for TikTok, ADR 0030)
 
 ### Added

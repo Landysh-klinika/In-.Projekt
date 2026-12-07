@@ -45,6 +45,12 @@ Rules:
 | [0029](0029-zoom-animation-and-camera-light.md) | Zoom animation in the app; camera frame rate depends on the light | Accepted | 2026-12-06 |
 | [0030](0030-secret-t-gesture-opens-tiktok.md) | Secret two-hand "T" gesture opens TikTok (resolves Q14) | Accepted | 2026-12-06 |
 | [0031](0031-t-gesture-top-palm-faces-camera.md) | "T" gesture: the top hand faces the camera | Accepted | 2026-12-06 |
+| [0032](0032-stricter-pause-and-low-light-warning.md) | Stricter pause (still palm, 2 s); clearer low-light warning | Accepted | 2026-12-06 |
+| [0033](0033-swipes-at-high-fps-and-inside-the-frame.md) | Swipes: start from a moving hand, count a lost hand, vertical swipes inside the frame | Accepted | 2026-12-06 |
+| [0034](0034-pointing-up-down-and-faster-alternation.md) | Pointing up / down as the vertical "swipe"; faster left / right alternation | Accepted | 2026-12-07 |
+| [0035](0035-tiktok-feed-direction-and-sound.md) | TikTok: swipe down = next video; sound on (settings toggle) | Accepted | 2026-12-07 |
+| [0036](0036-app-icon.md) | Application icon: open palm with a mouse cursor | Accepted | 2026-12-07 |
+| [0037](0037-installer-inno-setup.md) | Installer: Inno Setup, Program Files, self-contained .NET, PyInstaller service (resolves Q7) | Accepted | 2026-12-07 |
 
 ## Open questions
 
@@ -53,4 +59,3 @@ and is removed from this list.
 
 | ID | Question | Options on the table | Needed before |
 |----|----------|----------------------|---------------|
-| Q7 | Installer tooling (`REQ §10`) | (a) Inno Setup; (b) WiX; (c) Velopack (installer + updates). Deferred by the owner until the packaging stage. Must also install the WebView2 runtime if missing (ADR 0009) | Release |

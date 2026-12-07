@@ -96,12 +96,57 @@ T_PHASES: list[tuple[str, str | None, str, float]] = [
     ("natural", None, "Move naturally: touch hands, clap, rub hands, NO gestures", 10),
     ("rest", None, "Hands DOWN, out of the frame", 3),
 ]
+# Swipes in good light (~30 FPS), the owner's natural way (ADR 0032 follow-up).
+SWIPES_PHASES: list[tuple[str, str | None, str, float]] = [
+    ("prepare", None, "Get ready: sit ~50 cm from the camera, lamp on, RIGHT hand", 4),
+    ("swipe_left", "swipe_left", "OPEN hand: swipe LEFT 5 times, your natural way", 14),
+    ("swipe_right", "swipe_right", "OPEN hand: swipe RIGHT 5 times, your natural way", 14),
+    ("swipe_up", "swipe_up", "OPEN hand: swipe UP 5 times, your natural way", 14),
+    ("swipe_down", "swipe_down", "OPEN hand: swipe DOWN 5 times, your natural way", 14),
+    ("palm", "open_palm", "OPEN PALM: hold still for 3 s, drop, repeat 2 times", 10),
+    ("natural", None, "Move naturally: raise / lower hands, scratch head, NO gestures", 10),
+    ("rest", None, "Hands DOWN, out of the frame", 3),
+]
+# Short swipes and direction changes, good light (ADR 0033 follow-up).
+SHORT_PHASES: list[tuple[str, str | None, str, float]] = [
+    ("prepare", None, "Get ready: sit ~50 cm from the camera, lamp on, RIGHT hand", 4),
+    (
+        "short_left",
+        "swipe_left",
+        "SHORT swipes LEFT x5 (small movement, the way you'd like it)",
+        14,
+    ),
+    ("short_right", "swipe_right", "SHORT swipes RIGHT x5 (small movement)", 14),
+    ("alternate", None, "Alternate: LEFT, RIGHT, LEFT, RIGHT ... (pause 1 s between)", 14),
+    ("in_frame_up", "swipe_up", "Hand IN the frame, then swipe UP and stop in the frame, x5", 14),
+    (
+        "in_frame_down",
+        "swipe_down",
+        "Hand IN the frame, then swipe DOWN and stop in the frame, x5",
+        14,
+    ),
+    ("rest", None, "Hands DOWN, out of the frame", 3),
+]
+# Pointing up / down as the vertical "swipe" (ADR 0034) and poses it must not be confused with.
+POINT_PHASES: list[tuple[str, str | None, str, float]] = [
+    ("prepare", None, "Get ready: sit ~50 cm from the camera, lamp on, RIGHT hand", 4),
+    ("point_up", "point_up", "Index finger UP (others curled), hold 1 s, drop, x4", 12),
+    ("point_down", "point_down", "Index finger DOWN (others curled), hold 1 s, drop, x4", 12),
+    ("heart", "heart", "Finger HEART, hold 1 s, drop, x2", 8),
+    ("like", "thumbs_up", "LIKE, hold 1 s, drop, x2", 8),
+    ("one_l", None, "ONE hand L-shape (index up, thumb to the side), hold, x2", 8),
+    ("natural", None, "Move naturally, point at things on the screen, NO gestures", 10),
+    ("rest", None, "Hands DOWN, out of the frame", 3),
+]
 SCENARIOS = {
     "static": STATIC_PHASES,
     "dynamic": DYNAMIC_PHASES,
     "tune": TUNE_PHASES,
     "vertical": VERTICAL_PHASES,
     "t": T_PHASES,
+    "swipes": SWIPES_PHASES,
+    "short": SHORT_PHASES,
+    "point": POINT_PHASES,
 }
 SETTLE_MS = 1000  # the first second of a phase is ignored in frame statistics
 

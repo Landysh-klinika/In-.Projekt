@@ -28,7 +28,7 @@ TikTok, changes gesture settings. No registration or authentication in the appli
 |---|---------|--------|----------|
 | 1 | Open palm | Pause / resume video and audio playback | Mandatory |
 | 2 | Hand swipe left / right | Explorer: move selection to previous / next item; viewer: previous / next file (in a document — page); TikTok: previous / next video | Mandatory |
-| 3 | Hand swipe up / down | Explorer: move selection one row up / down (grid mode) | Mandatory |
+| 3 | Hand swipe up / down inside the frame, or the index finger pointing up / down (other fingers curled, held ~0.5 s) | Explorer: move selection one row up / down (grid mode) | Mandatory |
 | 4 | "Like" (thumbs up) | Open the selected item: enter the folder or open the file | Mandatory |
 | 5 | "Dislike" (thumbs down) | One level up: viewer — close the file; explorer — go to the parent folder | Mandatory |
 | 6 | Pinching / spreading a finger "frame" | Zoom in / out (images, documents, video) | Mandatory |

@@ -31,7 +31,8 @@
   <data name="HandInFrame" xml:space="preserve"><value>Рука в кадре</value></data>
   <data name="Yes" xml:space="preserve"><value>да</value></data>
   <data name="No" xml:space="preserve"><value>нет</value></data>
-  <data name="LowLight" xml:space="preserve"><value>Слабое освещение — жесты могут распознаваться хуже</value></data>
+  <data name="LowLight" xml:space="preserve"><value>Мало света: свайпы работают плохо. Включите свет перед собой</value></data>
+  <data name="LowLightShort" xml:space="preserve"><value>Мало света</value></data>
   <data name="LastGesture" xml:space="preserve"><value>Последний жест</value></data>
   <data name="NoGestureYet" xml:space="preserve"><value>—</value></data>
   <data name="Language" xml:space="preserve"><value>Язык</value></data>
@@ -64,6 +65,7 @@
   <data name="Seconds" xml:space="preserve"><value>{0:0.0} с</value></data>
   <data name="EnabledGestures" xml:space="preserve"><value>Жесты</value></data>
   <data name="ZoomEnabled" xml:space="preserve"><value>Зум рамкой из двух рук</value></data>
+  <data name="TikTokSound" xml:space="preserve"><value>Звук в TikTok</value></data>
   <data name="Preview" xml:space="preserve"><value>Окно предпросмотра камеры (для отладки и обучения)</value></data>
   <data name="Hotkey" xml:space="preserve"><value>Горячая клавиша вкл/выкл распознавания</value></data>
   <data name="HotkeyActive" xml:space="preserve"><value>работает</value></data>
@@ -112,11 +114,11 @@
   <data name="Screenshot_Failed" xml:space="preserve"><value>Не удалось сделать скриншот</value></data>
   <data name="Help_Title" xml:space="preserve"><value>Подсказка: жесты</value></data>
   <data name="Help_ZoomName" xml:space="preserve"><value>Рамка из двух рук</value></data>
-  <data name="Help_open_palm" xml:space="preserve"><value>Держите открытую ладонь 1,5 с: пауза или продолжение видео и звука.</value></data>
+  <data name="Help_open_palm" xml:space="preserve"><value>Держите открытую ладонь неподвижно 2 с: пауза или продолжение видео и звука.</value></data>
   <data name="Help_swipe_left" xml:space="preserve"><value>Быстро проведите открытой рукой влево: предыдущий элемент, файл или страница.</value></data>
   <data name="Help_swipe_right" xml:space="preserve"><value>Быстро проведите открытой рукой вправо: следующий элемент, файл или страница.</value></data>
-  <data name="Help_swipe_up" xml:space="preserve"><value>Проведите рукой вверх: строка выше в проводнике.</value></data>
-  <data name="Help_swipe_down" xml:space="preserve"><value>Проведите рукой вниз: строка ниже в проводнике.</value></data>
+  <data name="Help_swipe_up" xml:space="preserve"><value>Покажите указательный палец вверх (остальные согнуты) на полсекунды — или проведите открытой ладонью вверх внутри кадра: строка выше в проводнике.</value></data>
+  <data name="Help_swipe_down" xml:space="preserve"><value>Покажите указательный палец вниз (остальные согнуты) на полсекунды — или проведите открытой ладонью вниз внутри кадра: строка ниже в проводнике.</value></data>
   <data name="Help_thumbs_up" xml:space="preserve"><value>Большой палец вверх: открыть папку или файл; в TikTok — лайк.</value></data>
   <data name="Help_thumbs_down" xml:space="preserve"><value>Большой палец вниз: назад — закрыть файл, выйти в родительскую папку или из TikTok.</value></data>
   <data name="Help_heart" xml:space="preserve"><value>Сердечко из большого и указательного пальцев одной руки: скриншот экрана.</value></data>

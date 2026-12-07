@@ -64,7 +64,35 @@ public partial class TikTokViewModel : ViewModelBase
     private void Retry() => Open();
 
     /// <summary>Navigation result from the view: a failed load is shown as "no connection".</summary>
-    public void NavigationCompleted(bool success) => Offline = !success && !NetworkInterface.GetIsNetworkAvailable();
+    public void NavigationCompleted(bool success)
+    {
+        Offline = !success && !NetworkInterface.GetIsNetworkAvailable();
+        if (success)
+            RunScript?.Invoke(TikTokScripts.Sound(SoundEnabled));
+    }
+
+    /// <summary>Sound on in the feed (settings, ADR 0035): the page starts muted, the app unmutes it.</summary>
+    [ObservableProperty]
+    private bool _soundEnabled = true;
+
+    partial void OnSoundEnabledChanged(bool value)
+    {
+        if (IsOpen)
+            RunScript?.Invoke(TikTokScripts.Sound(value));
+    }
+
+    // the WebView stays alive while the column is closed (feed position): nothing may play then
+    partial void OnIsOpenChanged(bool value)
+    {
+        if (!value)
+        {
+            RunScript?.Invoke(TikTokScripts.Silence());
+            return;
+        }
+
+        RunScript?.Invoke(TikTokScripts.Sound(SoundEnabled));
+        RunScript?.Invoke(TikTokScripts.Resume(Config));
+    }
 
     /// <returns>true if TikTok used the gesture (always while it is open, so the explorer behind it does not move).</returns>
     public bool HandleGesture(ServiceMessage message)
@@ -75,9 +103,10 @@ public partial class TikTokViewModel : ViewModelBase
             return true;
         var action = g.Gesture switch
         {
-            // REQ gesture #2: left / right = previous / next video; up / down follow the feed's own direction
-            GestureNames.SwipeRight or GestureNames.SwipeUp => TikTokAction.Next,
-            GestureNames.SwipeLeft or GestureNames.SwipeDown => TikTokAction.Previous,
+            // REQ gesture #2: left / right = previous / next video; down = next, up = previous
+            // (also the pointing finger; owner's choice, ADR 0035)
+            GestureNames.SwipeRight or GestureNames.SwipeDown => TikTokAction.Next,
+            GestureNames.SwipeLeft or GestureNames.SwipeUp => TikTokAction.Previous,
             GestureNames.OpenPalm => TikTokAction.TogglePause,
             GestureNames.ThumbsUp => TikTokAction.Like,
             _ => (TikTokAction?)null,

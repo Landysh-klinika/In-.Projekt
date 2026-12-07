@@ -5,7 +5,7 @@
         xmlns:views="using:HandMouse.App.Views"
         x:Class="HandMouse.App.Views.HelpWindow"
         x:DataType="vm:HelpViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/app.ico"
         Width="720" Height="760" MinWidth="480" MinHeight="400"
         WindowStartupLocation="CenterOwner"
         Title="{loc:Tr Help_Title}">

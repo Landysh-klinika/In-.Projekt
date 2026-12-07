@@ -60,8 +60,9 @@
 - [x] Camera preview window in the service (`§8`, ADR 0011 — done in stage 1)
 
 ## Stage 7 — Packaging
-- [ ] Resolve Q7 (installer; deferred until this stage)
-- [ ] PyInstaller build of the service, single installer (`§10`)
+- [x] Resolve Q7 (installer) — Inno Setup, Program Files, self-contained .NET (ADR 0037)
+- [x] PyInstaller build of the service, single installer (`§10`) — `installer/build.ps1`
+- [x] Application icon (ADR 0036)
 - [ ] Check latency ≤ 300 ms and CPU ≤ 30 % (`§10`)
 
 ## Stage 8 — Optional features

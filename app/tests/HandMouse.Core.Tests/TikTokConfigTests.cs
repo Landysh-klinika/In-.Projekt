@@ -58,6 +58,28 @@ public sealed class TikTokConfigTests : IDisposable
         Assert.StartsWith("(() => {", script.Trim());
     }
 
+    [Theory]
+    [InlineData(true, "window.__handMouseSound = true;")]
+    [InlineData(false, "window.__handMouseSound = false;")]
+    public void Sound_script_sets_the_flag_and_installs_the_timer_once(bool on, string flag)
+    {
+        var script = TikTokScripts.Sound(on);
+        Assert.Contains(flag, script);
+        Assert.Contains("if (!window.__handMouseSoundTimer)", script);
+        Assert.StartsWith("(() => {", script.Trim());
+    }
+
+    [Fact]
+    public void Closing_silences_all_videos_and_opening_resumes_the_one_in_view()
+    {
+        var silence = TikTokScripts.Silence();
+        Assert.Contains("v.pause(); v.muted = true;", silence);
+        Assert.Contains("window.__handMouseSound = false;", silence);
+        var resume = TikTokScripts.Resume(new TikTokConfig());
+        Assert.Contains("v.play(); return 'ok:play';", resume);
+        Assert.DoesNotContain("v.pause()", resume);
+    }
+
     [Fact]
     public void Quotes_in_selectors_cannot_break_the_script()
     {
