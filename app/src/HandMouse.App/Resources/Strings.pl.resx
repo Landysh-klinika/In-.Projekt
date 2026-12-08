@@ -104,6 +104,9 @@
   <data name="Kind_Image" xml:space="preserve"><value>Obraz</value></data>
   <data name="Kind_Video" xml:space="preserve"><value>Wideo</value></data>
   <data name="Kind_Audio" xml:space="preserve"><value>Dźwięk</value></data>
+  <data name="Media_Mute" xml:space="preserve"><value>Dźwięk wł. / wył. (M)</value></data>
+  <data name="Media_Volume" xml:space="preserve"><value>Głośność (↑ / ↓)</value></data>
+  <data name="Media_Loading" xml:space="preserve"><value>Ładowanie…</value></data>
   <data name="Back" xml:space="preserve"><value>Wstecz</value></data>
   <data name="ViewerPosition" xml:space="preserve"><value>{0} z {1}</value></data>
   <data name="ViewerPlaceholder" xml:space="preserve"><value>Wbudowany podgląd plików tego typu nie jest jeszcze obsługiwany.</value></data>

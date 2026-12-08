@@ -11,6 +11,44 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-08 (version 0.2.0, installer)
+
+### Changed
+- `app/Directory.Build.props`: version 0.2.0 (owner's choice): Polish by default, player volume,
+  background LibVLC loading.
+- Installer rebuilt: `installer/out/HandMouse-Setup-0.2.0.exe`.
+
+## 2026-12-08 (no freeze on the first media file, ADR 0041)
+
+### Fixed
+- The window froze for a couple of seconds when the first audio / video file was opened (LibVLC was
+  created on the UI thread). `Vlc.LoadAsync()` creates it on a thread pool thread, warmed up when the
+  main window opens; the player waits for it with a "Loading…" notice (`Media_Loading`, ru / pl / en).
+  `App.axaml.cs`, `Viewers/Vlc.cs`, `MediaContentViewModel`, `MediaContentView.axaml`.
+
+### Verified
+- Owner: volume slider, mute, keys and the kept volume work (ADR 0040); the first media file opens
+  without a freeze. Build: 0 warnings; 106 C# tests pass.
+
+### Decided
+- ADR 0041 - LibVLC warm-up at start plus background loading in the player.
+
+## 2026-12-08 (player volume, ADR 0040)
+
+### Added
+- Video / audio player: volume slider (0-100 %) and mute button next to the time; keys Up / Down
+  (+-5 %) and M (mute). Moving the volume up unmutes. Volume and mute are kept in the settings
+  (`MediaVolume`, `MediaMuted`) for all files and the next start. `HandMouse.Core/Viewers/MediaVolume.cs`,
+  `MediaContentViewModel`, `MediaContentView.axaml`, strings `Media_Mute` / `Media_Volume` (ru / pl /
+  en), `MediaVolumeTests` (106 C# tests pass).
+- Requirements §3.4: the volume item - in both the `.docx` and `docs/requirements.md`.
+
+### Changed
+- `docs/roadmap.md`: "Audio formats MP3 / WAV" marked done (it was done in stage 4), volume item.
+
+### Decided
+- ADR 0040 - player volume controls and keeping the volume in the settings.
+
 ## 2026-12-08 (Polish by default, ADR 0039)
 
 ### Changed

@@ -139,6 +139,7 @@ TikTok, changes gesture settings. No registration or authentication in the appli
 - Palm — pause / resume.
 - Swipe — next / previous file in the folder.
 - Progress bar, current time and duration are shown.
+- Volume: slider and mute button, keys Up / Down and M; the volume is remembered in the settings.
 
 ### 4. TikTok viewing (main feature)
 

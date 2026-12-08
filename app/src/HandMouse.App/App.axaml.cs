@@ -7,6 +7,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using HandMouse.App.Platform;
 using HandMouse.App.Services;
+using HandMouse.App.Viewers;
 using HandMouse.App.ViewModels;
 using HandMouse.App.Views;
 using HandMouse.Core.Service;
@@ -55,7 +56,11 @@ public partial class App : Application
             var overlay = new OverlayWindow(settings) { DataContext = new OverlayViewModel(controller) };
             screenshots.MainWindow = desktop.MainWindow;
             screenshots.Overlay = overlay;
-            desktop.MainWindow.Opened += (_, _) => overlay.Show();
+            desktop.MainWindow.Opened += (_, _) =>
+            {
+                overlay.Show();
+                _ = Vlc.LoadAsync(); // warm up the media player in the background (ADR 0041)
+            };
             desktop.Exit += (_, _) =>
             {
                 overlay.Close();

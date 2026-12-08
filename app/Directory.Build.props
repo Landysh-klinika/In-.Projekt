@@ -2,7 +2,7 @@
   <PropertyGroup>
     <!-- The single version of HandMouse (ADR 0038): the app assemblies and the installer
          (installer\build.ps1 passes it to Inno Setup). Raise it by hand before a release. -->
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>

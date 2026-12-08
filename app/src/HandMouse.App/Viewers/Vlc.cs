@@ -1,14 +1,27 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
 using LibVLCSharp.Shared;
 
 namespace HandMouse.App.Viewers;
 
-/// <summary>Shared LibVLC instance (video and audio, REQ §3.4, ADR 0025).</summary>
+/// <summary>
+/// Shared LibVLC instance (video and audio, REQ §3.4, ADR 0025). Loading it scans the plugins and takes
+/// a few seconds, so it runs on a thread pool thread: warmed up after the main window opens and awaited
+/// by the player (ADR 0041).
+/// </summary>
 public static class Vlc
 {
-    private static readonly Lazy<LibVLC?> Instance = new(() =>
+    private static readonly Lazy<Task<LibVLC?>> Loader = new(() => Task.Run(Create));
+
+    /// <summary>Starts loading (once); the task gives null if libvlc is not available.</summary>
+    public static Task<LibVLC?> LoadAsync() => Loader.Value;
+
+    /// <summary>Blocks until loaded: for background threads only (thumbnails).</summary>
+    public static LibVLC? LibVlc => LoadAsync().GetAwaiter().GetResult();
+
+    private static LibVLC? Create()
     {
         try
         {
@@ -19,10 +32,7 @@ public static class Vlc
         {
             return null; // libvlc missing: media shows an error instead of crashing the app
         }
-    });
-
-    /// <summary>null if libvlc is not available on this system.</summary>
-    public static LibVLC? LibVlc => Instance.Value;
+    }
 }
 
 /// <summary>

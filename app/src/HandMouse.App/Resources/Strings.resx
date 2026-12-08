@@ -104,6 +104,9 @@
   <data name="Kind_Image" xml:space="preserve"><value>Изображение</value></data>
   <data name="Kind_Video" xml:space="preserve"><value>Видео</value></data>
   <data name="Kind_Audio" xml:space="preserve"><value>Звук</value></data>
+  <data name="Media_Mute" xml:space="preserve"><value>Звук вкл. / выкл. (M)</value></data>
+  <data name="Media_Volume" xml:space="preserve"><value>Громкость (↑ / ↓)</value></data>
+  <data name="Media_Loading" xml:space="preserve"><value>Загрузка…</value></data>
   <data name="Back" xml:space="preserve"><value>Назад</value></data>
   <data name="ViewerPosition" xml:space="preserve"><value>{0} из {1}</value></data>
   <data name="ViewerPlaceholder" xml:space="preserve"><value>Встроенный просмотр файлов этого типа пока не поддерживается.</value></data>

@@ -8,6 +8,7 @@ using HandMouse.App.Localization;
 using HandMouse.App.ViewModels.Viewers;
 using HandMouse.Core.Explorer;
 using HandMouse.Core.Protocol;
+using HandMouse.Core.Settings;
 
 namespace HandMouse.App.ViewModels;
 
@@ -19,11 +20,13 @@ namespace HandMouse.App.ViewModels;
 public partial class ViewerViewModel : PageViewModel
 {
     private readonly ViewerPlaylist _playlist;
+    private readonly SettingsService _settings;
     private readonly Localizer _loc = Localizer.Instance;
 
-    public ViewerViewModel(ViewerPlaylist playlist)
+    public ViewerViewModel(ViewerPlaylist playlist, SettingsService settings)
     {
         _playlist = playlist;
+        _settings = settings;
         _loc.LanguageChanged += UpdateTexts;
     }
 
@@ -63,8 +66,8 @@ public partial class ViewerViewModel : PageViewModel
             {
                 FileKind.Image => new ImageContentViewModel(file.FullPath),
                 FileKind.Document when file.Extension == ".pdf" && PdfContentViewModel.IsSupported => new PdfContentViewModel(file.FullPath),
-                FileKind.Video => new MediaContentViewModel(file.FullPath, isVideo: true),
-                FileKind.Audio => new MediaContentViewModel(file.FullPath, isVideo: false),
+                FileKind.Video => new MediaContentViewModel(file.FullPath, isVideo: true, _settings),
+                FileKind.Audio => new MediaContentViewModel(file.FullPath, isVideo: false, _settings),
                 _ => new PlaceholderContentViewModel(new EntryViewModel(file).IconKey, _loc.Get("ViewerPlaceholder")),
             };
         }

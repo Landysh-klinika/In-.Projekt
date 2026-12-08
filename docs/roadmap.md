@@ -71,4 +71,5 @@
 - [ ] Shutdown with confirmation (`§5.2`)
 - [ ] Mouse mode (`§6`)
 - [ ] Digit input and "six seven" easter egg (`§7`)
-- [ ] Audio formats MP3 / WAV (`§3.1`)
+- [x] Audio formats MP3 / WAV (`§3.1`) — done in stage 4 (LibVLC)
+- [x] Player volume: slider, mute, Up / Down / M, kept in settings (`§3.4`, ADR 0040)

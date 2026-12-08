@@ -75,7 +75,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private void OpenViewer(HandMouse.Core.Explorer.ViewerPlaylist playlist)
     {
-        var viewer = new ViewerViewModel(playlist);
+        var viewer = new ViewerViewModel(playlist, _app.Settings);
         viewer.Closed = lastFile =>
         {
             CurrentPage = Explorer;

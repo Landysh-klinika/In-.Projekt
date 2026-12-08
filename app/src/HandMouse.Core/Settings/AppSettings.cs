@@ -26,6 +26,12 @@ public sealed record AppSettings
     /// <summary>Sound on in the TikTok feed (ADR 0035).</summary>
     public bool TikTokSound { get; init; } = true;
 
+    /// <summary>Volume of the video / audio player, 0..100 (ADR 0040).</summary>
+    public int MediaVolume { get; init; } = 100;
+
+    /// <summary>Video / audio player muted (ADR 0040).</summary>
+    public bool MediaMuted { get; init; }
+
     /// <summary>Recognition on at start-up (REQ §2.3: the camera turns on at launch).</summary>
     public bool RecognitionEnabled { get; init; } = true;
 
