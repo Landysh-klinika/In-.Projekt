@@ -11,6 +11,48 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-08 (Polish by default, ADR 0039)
+
+### Changed
+- Requirements §8: default interface language is Polish (was "Russian, later Polish") - in both
+  `docx/ТЗ — Беспроводная мышь из ручек.docx` and `docs/requirements.md`.
+- App: `AppSettings.Language` defaults to `"pl"`; `Localizer` starts in Polish and falls back to it
+  for an unknown language. Saved settings keep their language. Tests updated.
+- `installer/HandMouse.iss`: the wizard opens in Polish (`LanguageDetectionMethod=none`, Polish
+  first); the language dialog is always shown and still offers Russian and English.
+- `CLAUDE.md`, `docs/decisions/README.md` (ADR 0039). Installer rebuilt.
+
+### Decided
+- ADR 0039 - Polish by default in the app and the installer; the installer language is not passed
+  to the app.
+
+## 2026-12-07 (project version, ADR 0038)
+
+### Changed
+- `app/Directory.Build.props`: `<Version>0.1.0</Version>` - the single version of the app and the
+  installer.
+- `installer/build.ps1` reads it and passes `/DAppVersion=` to ISCC; `installer/HandMouse.iss` has no
+  own version and fails without it.
+- `docs/decisions/README.md` (ADR 0038), `CLAUDE.md` (how to release a version).
+- Installer rebuilt: `installer/out/HandMouse-Setup-0.1.0.exe`.
+
+### Decided
+- ADR 0038 - one version in `Directory.Build.props`, raised by hand before a release; the git commit
+  stays in the product version of `HandMouse.exe` (`0.1.0+<commit>`).
+
+## 2026-12-07 (latency / CPU measurement, stage 7)
+
+### Added
+- `gesture_service/tools/bench.py`: live camera -> recognizer -> pipeline loop without WebSocket;
+  prints FPS, time between frames, recognition / gesture-logic / frame-to-message time (mean, p50,
+  p95, max), CPU of the process and the events. Frames are not saved.
+
+### Verified
+- Swipe delay on recordings (from the fastest moment of the movement to the event): p50 125 ms
+  (session 6, ~28 FPS), 140 ms (session 2), 219 ms (session 7); single swipes up to 0.7-0.9 s when
+  the hand keeps moving. Static gestures fire after their intended hold (0.5 s; pause 2 s).
+- The live run of `bench` (40 s in front of the camera) and the app's CPU are postponed by the owner.
+
 ## 2026-12-07 (installer, stage 7, ADR 0037)
 
 ### Added

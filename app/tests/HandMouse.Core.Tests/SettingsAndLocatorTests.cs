@@ -13,7 +13,7 @@ public sealed class SettingsAndLocatorTests : IDisposable
     public void Missing_file_gives_defaults()
     {
         var settings = new SettingsStore(Path.Combine(_dir, "settings.json")).Load();
-        Assert.Equal("ru", settings.Language);
+        Assert.Equal("pl", settings.Language);
         Assert.Equal(0, settings.ServicePort);
         Assert.True(settings.RecognitionEnabled);
         Assert.Equal("Ctrl+Alt+G", settings.ToggleHotkey);
@@ -23,10 +23,10 @@ public sealed class SettingsAndLocatorTests : IDisposable
     public void Save_and_load_roundtrip()
     {
         var store = new SettingsStore(Path.Combine(_dir, "sub", "settings.json"));
-        var settings = new AppSettings { Language = "pl", CameraIndex = 1, EnabledGestures = ["heart"], Preview = true };
+        var settings = new AppSettings { Language = "ru", CameraIndex = 1, EnabledGestures = ["heart"], Preview = true };
         store.Save(settings);
         var loaded = store.Load();
-        Assert.Equal(("pl", 1, true), (loaded.Language, loaded.CameraIndex, loaded.Preview));
+        Assert.Equal(("ru", 1, true), (loaded.Language, loaded.CameraIndex, loaded.Preview));
         Assert.Equal(["heart"], loaded.EnabledGestures);
     }
 
@@ -36,7 +36,7 @@ public sealed class SettingsAndLocatorTests : IDisposable
         var path = Path.Combine(_dir, "settings.json");
         File.WriteAllText(path, "{ not json");
         var settings = new SettingsStore(path).Load();
-        Assert.Equal("ru", settings.Language);
+        Assert.Equal("pl", settings.Language);
         Assert.Equal("{ not json", File.ReadAllText(path + ".bak"));
     }
 

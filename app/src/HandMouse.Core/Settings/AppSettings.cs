@@ -6,8 +6,8 @@ namespace HandMouse.Core.Settings;
 /// <summary>User settings stored in a local JSON file (REQ §9).</summary>
 public sealed record AppSettings
 {
-    /// <summary>UI language: "ru" (default for now), "pl", "en" (REQ §8, ADR 0021).</summary>
-    public string Language { get; init; } = "ru";
+    /// <summary>UI language: "pl" (default), "ru", "en" (REQ §8, ADR 0021, 0039).</summary>
+    public string Language { get; init; } = "pl";
 
     public int CameraIndex { get; init; }
 

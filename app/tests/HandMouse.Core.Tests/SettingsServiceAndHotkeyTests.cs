@@ -39,7 +39,7 @@ public sealed class SettingsServiceAndHotkeyTests : IDisposable
     public void Reset_restores_defaults()
     {
         var service = SettingsService.Load(new SettingsStore(Path.Combine(_dir, "settings.json")));
-        service.Update(s => s with { Language = "pl", HoldMs = 900 });
+        service.Update(s => s with { Language = "ru", HoldMs = 900 });
         service.ResetToDefaults();
         Assert.Equal(new AppSettings().Language, service.Current.Language);
         Assert.Equal(500, service.Current.HoldMs);

@@ -192,7 +192,7 @@ TikTok, changes gesture settings. No registration or authentication in the appli
 - Help screen with the list of gestures, opened from the menu.
 - Light and dark themes.
 - Interface languages: Polish, Russian, English; the language is chosen in settings and changes
-  without a restart. Default — Russian (later — Polish).
+  without a restart. Default — Polish.
 
 ### 9. Settings
 - Camera selection.

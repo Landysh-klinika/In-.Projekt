@@ -51,6 +51,8 @@ Rules:
 | [0035](0035-tiktok-feed-direction-and-sound.md) | TikTok: swipe down = next video; sound on (settings toggle) | Accepted | 2026-12-07 |
 | [0036](0036-app-icon.md) | Application icon: open palm with a mouse cursor | Accepted | 2026-12-07 |
 | [0037](0037-installer-inno-setup.md) | Installer: Inno Setup, Program Files, self-contained .NET, PyInstaller service (resolves Q7) | Accepted | 2026-12-07 |
+| [0038](0038-single-version.md) | One project version in Directory.Build.props, used by the installer | Accepted | 2026-12-07 |
+| [0039](0039-polish-default-language.md) | Polish is the default language of the app and the installer | Accepted | 2026-12-08 |
 
 ## Open questions
 

@@ -63,7 +63,9 @@
 - [x] Resolve Q7 (installer) — Inno Setup, Program Files, self-contained .NET (ADR 0037)
 - [x] PyInstaller build of the service, single installer (`§10`) — `installer/build.ps1`
 - [x] Application icon (ADR 0036)
-- [ ] Check latency ≤ 300 ms and CPU ≤ 30 % (`§10`)
+- [ ] Check latency ≤ 300 ms and CPU ≤ 30 % (`§10`) — tool ready
+  (`uv run python -m gesture_service.tools.bench --seconds 40`); swipe delay from recordings done;
+  the live run (40 s of gestures) is postponed by the owner
 
 ## Stage 8 — Optional features
 - [ ] Shutdown with confirmation (`§5.2`)

@@ -21,6 +21,10 @@ function Find-Iscc {
 }
 
 $iscc = Find-Iscc
+# the single project version (ADR 0038)
+$version = ([xml](Get-Content (Join-Path $root 'app\Directory.Build.props') -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+if (-not $version) { throw 'Version not found in app\Directory.Build.props' }
+Write-Host "== HandMouse $version"
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory $out | Out-Null
 
@@ -40,6 +44,6 @@ try {
 } finally { Pop-Location }
 
 Write-Host '== setup (Inno Setup)'
-& $iscc (Join-Path $PSScriptRoot 'HandMouse.iss')
+& $iscc "/DAppVersion=$version" (Join-Path $PSScriptRoot 'HandMouse.iss')
 if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
 Get-ChildItem $out -Filter 'HandMouse-Setup-*.exe' | ForEach-Object { Write-Host "built $($_.FullName) ($([math]::Round($_.Length / 1MB)) MB)" }

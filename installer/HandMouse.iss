@@ -2,7 +2,10 @@
 ; publishes the app and the gesture service into installer\out first.
 
 #define AppName "HandMouse"
-#define AppVersion "0.1.0"
+; the version comes from app\Directory.Build.props via build.ps1 (/DAppVersion=..., ADR 0038)
+#ifndef AppVersion
+  #error AppVersion is not set: build with installer\build.ps1
+#endif
 #define AppPublisher "HandMouse project"
 #define AppExe "HandMouse.exe"
 
@@ -26,11 +29,13 @@ UninstallDisplayIcon={app}\{#AppExe}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
-ShowLanguageDialog=auto
+; Polish by default; the first dialog still offers Russian and English (ADR 0039)
+ShowLanguageDialog=yes
+LanguageDetectionMethod=none
 
 [Languages]
-Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]

@@ -6,17 +6,17 @@ using System.Resources;
 namespace HandMouse.App.Localization;
 
 /// <summary>
-/// UI strings in Russian (default), Polish and English, switchable at runtime without a restart
-/// (REQ §8, ADR 0021). Strings live in <c>Resources/Strings*.resx</c>.
+/// UI strings in Polish (default), Russian and English, switchable at runtime without a restart
+/// (REQ §8, ADR 0021, 0039). Strings live in <c>Resources/Strings*.resx</c>.
 /// </summary>
 public sealed class Localizer : INotifyPropertyChanged
 {
-    public static readonly string[] Languages = ["ru", "pl", "en"];
+    public static readonly string[] Languages = ["pl", "ru", "en"];
 
     private static readonly ResourceManager Resources =
         new("HandMouse.App.Resources.Strings", typeof(Localizer).Assembly);
 
-    private CultureInfo _culture = CultureInfo.GetCultureInfo("ru");
+    private CultureInfo _culture = CultureInfo.GetCultureInfo("pl");
 
     public static Localizer Instance { get; } = new();
 
@@ -33,7 +33,7 @@ public sealed class Localizer : INotifyPropertyChanged
     public void SetLanguage(string language)
     {
         if (Array.IndexOf(Languages, language) < 0)
-            language = "ru";
+            language = "pl";
         if (language == Language && Version > 0)
             return;
         _culture = CultureInfo.GetCultureInfo(language);

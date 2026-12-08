@@ -21,7 +21,7 @@ screenshot + help); next — packaging (stage 7, Q7). TikTok selectors live in `
 PDFtoImage is pinned to 5.2.x: newer versions need SkiaSharp 4, Avalonia 12 uses 3.119 (ADR 0025). Versions and tooling:
 ADR 0014.
 
-UI: Russian (default), Polish, English — every UI string goes into all three
+UI: Polish (default, ADR 0039), Russian, English — every UI string goes into all three
 `app/src/HandMouse.App/Resources/Strings*.resx`; XAML uses `{loc:Tr Key}` (ADR 0021).
 User data: settings `%APPDATA%\HandMouse\settings.json`, service log
 `%LOCALAPPDATA%\HandMouse\logs\service.log`, thumbnails `%LOCALAPPDATA%\HandMouse\thumbs`.
@@ -49,6 +49,7 @@ uv run python -m gesture_service.tools.diagnose --record tests/fixtures/<name>.j
 ```
 Installer (ADR 0037; needs Inno Setup 6): `powershell -ExecutionPolicy Bypass -File installer\build.ps1`
 -> `installer/out/HandMouse-Setup-<ver>.exe` (PyInstaller service + self-contained app).
+The version is `<Version>` in `app/Directory.Build.props` (ADR 0038): raise it before a release.
 
 The service turns the webcam on only between `control:start` and `stop`/disconnect. The app must
 start it with `--port N --exit-on-stdin-eof` and keep its stdin open (ADR 0020).
