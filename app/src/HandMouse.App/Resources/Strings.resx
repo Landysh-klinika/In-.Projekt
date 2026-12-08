@@ -4,7 +4,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="AppTitle" xml:space="preserve"><value>HandMouse — беспроводная мышь из ручек</value></data>
+  <data name="AppTitle" xml:space="preserve"><value>HandMouse</value></data>
   <data name="Recognition" xml:space="preserve"><value>Распознавание жестов</value></data>
   <data name="RecognitionOn" xml:space="preserve"><value>включено</value></data>
   <data name="RecognitionOff" xml:space="preserve"><value>выключено</value></data>
@@ -65,7 +65,7 @@
   <data name="Seconds" xml:space="preserve"><value>{0:0.0} с</value></data>
   <data name="EnabledGestures" xml:space="preserve"><value>Жесты</value></data>
   <data name="ZoomEnabled" xml:space="preserve"><value>Зум рамкой из двух рук</value></data>
-  <data name="TikTokSound" xml:space="preserve"><value>Звук в TikTok</value></data>
+  <data name="TikTokSound" xml:space="preserve"><value>Автовоспроизведение со звуком</value></data>
   <data name="Preview" xml:space="preserve"><value>Окно предпросмотра камеры (для отладки и обучения)</value></data>
   <data name="Hotkey" xml:space="preserve"><value>Горячая клавиша вкл/выкл распознавания</value></data>
   <data name="HotkeyActive" xml:space="preserve"><value>работает</value></data>
@@ -122,8 +122,8 @@
   <data name="Help_swipe_right" xml:space="preserve"><value>Быстро проведите открытой рукой вправо: следующий элемент, файл или страница.</value></data>
   <data name="Help_swipe_up" xml:space="preserve"><value>Покажите указательный палец вверх (остальные согнуты) на полсекунды — или проведите открытой ладонью вверх внутри кадра: строка выше в проводнике.</value></data>
   <data name="Help_swipe_down" xml:space="preserve"><value>Покажите указательный палец вниз (остальные согнуты) на полсекунды — или проведите открытой ладонью вниз внутри кадра: строка ниже в проводнике.</value></data>
-  <data name="Help_thumbs_up" xml:space="preserve"><value>Большой палец вверх: открыть папку или файл; в TikTok — лайк.</value></data>
-  <data name="Help_thumbs_down" xml:space="preserve"><value>Большой палец вниз: назад — закрыть файл, выйти в родительскую папку или из TikTok.</value></data>
+  <data name="Help_thumbs_up" xml:space="preserve"><value>Большой палец вверх: открыть папку или файл.</value></data>
+  <data name="Help_thumbs_down" xml:space="preserve"><value>Большой палец вниз: назад — закрыть файл, выйти в родительскую папку.</value></data>
   <data name="Help_heart" xml:space="preserve"><value>Сердечко из большого и указательного пальцев одной руки: скриншот экрана.</value></data>
   <data name="Help_zoom" xml:space="preserve"><value>Сложите обе руки буквой L и подержите: разводите руки — приближение, сводите — отдаление, двигайте рамку — перемещение.</value></data>
   <data name="Help_Keyboard" xml:space="preserve"><value>Всё то же работает мышью и клавиатурой: стрелки, Enter, Backspace, пробел, +/−. F1 — эта подсказка, Ctrl+Alt+G — включить или выключить жесты.</value></data>

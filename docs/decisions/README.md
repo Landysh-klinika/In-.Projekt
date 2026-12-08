@@ -55,6 +55,7 @@ Rules:
 | [0039](0039-polish-default-language.md) | Polish is the default language of the app and the installer | Accepted | 2026-12-08 |
 | [0040](0040-player-volume.md) | Player volume: slider, mute, Up / Down / M, kept in settings | Accepted | 2026-12-08 |
 | [0041](0041-libvlc-background-loading.md) | LibVLC loads in the background: warm-up at start, "Loading" in the player | Accepted | 2026-12-08 |
+| [0042](0042-hide-tiktok-mentions.md) | No visible TikTok mentions outside the TikTok section | Accepted | 2026-12-08 |
 
 ## Open questions
 

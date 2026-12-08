@@ -23,7 +23,8 @@ public sealed record AppSettings
 
     public bool Preview { get; init; }
 
-    /// <summary>Sound on in the TikTok feed (ADR 0035).</summary>
+    /// <summary>Sound on in the TikTok feed (ADR 0035); shown in the settings as "Autoplay with sound" so the
+    /// secret TikTok section is not given away (ADR 0042).</summary>
     public bool TikTokSound { get; init; } = true;
 
     /// <summary>Volume of the video / audio player, 0..100 (ADR 0040).</summary>

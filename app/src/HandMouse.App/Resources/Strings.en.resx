@@ -4,7 +4,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="AppTitle" xml:space="preserve"><value>HandMouse — wireless mouse from hands</value></data>
+  <data name="AppTitle" xml:space="preserve"><value>HandMouse</value></data>
   <data name="Recognition" xml:space="preserve"><value>Gesture recognition</value></data>
   <data name="RecognitionOn" xml:space="preserve"><value>on</value></data>
   <data name="RecognitionOff" xml:space="preserve"><value>off</value></data>
@@ -65,7 +65,7 @@
   <data name="Seconds" xml:space="preserve"><value>{0:0.0} s</value></data>
   <data name="EnabledGestures" xml:space="preserve"><value>Gestures</value></data>
   <data name="ZoomEnabled" xml:space="preserve"><value>Two-hand frame zoom</value></data>
-  <data name="TikTokSound" xml:space="preserve"><value>Sound in TikTok</value></data>
+  <data name="TikTokSound" xml:space="preserve"><value>Autoplay with sound</value></data>
   <data name="Preview" xml:space="preserve"><value>Camera preview window (for debugging and learning)</value></data>
   <data name="Hotkey" xml:space="preserve"><value>Hotkey to turn recognition on/off</value></data>
   <data name="HotkeyActive" xml:space="preserve"><value>active</value></data>
@@ -122,8 +122,8 @@
   <data name="Help_swipe_right" xml:space="preserve"><value>Move an open hand quickly to the right: next item, file or page.</value></data>
   <data name="Help_swipe_up" xml:space="preserve"><value>Point the index finger up (other fingers curled) for half a second — or move an open palm up inside the frame: one row up in the explorer.</value></data>
   <data name="Help_swipe_down" xml:space="preserve"><value>Point the index finger down (other fingers curled) for half a second — or move an open palm down inside the frame: one row down in the explorer.</value></data>
-  <data name="Help_thumbs_up" xml:space="preserve"><value>Thumbs up: open a folder or file; in TikTok — like.</value></data>
-  <data name="Help_thumbs_down" xml:space="preserve"><value>Thumbs down: back — close the file, go to the parent folder or leave TikTok.</value></data>
+  <data name="Help_thumbs_up" xml:space="preserve"><value>Thumbs up: open a folder or file.</value></data>
+  <data name="Help_thumbs_down" xml:space="preserve"><value>Thumbs down: back — close the file, go to the parent folder.</value></data>
   <data name="Help_heart" xml:space="preserve"><value>Finger heart with the thumb and index finger of one hand: screenshot.</value></data>
   <data name="Help_zoom" xml:space="preserve"><value>Make an L with both hands and hold: spread to zoom in, bring together to zoom out, move the frame to pan.</value></data>
   <data name="Help_Keyboard" xml:space="preserve"><value>Everything also works with mouse and keyboard: arrows, Enter, Backspace, Space, +/−. F1 — this help, Ctrl+Alt+G — turn gestures on or off.</value></data>

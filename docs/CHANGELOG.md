@@ -11,6 +11,42 @@ Entry format:
 - What was done (files) — why.
 ```
 
+## 2026-12-08 (version 0.2.1, installer)
+
+### Changed
+- `app/Directory.Build.props`: version 0.2.1 (owner's choice): TikTok mentions hidden, plain window
+  title. Installer rebuilt: `installer/out/HandMouse-Setup-0.2.1.exe`.
+
+### Verified
+- Owner: the renamed setting, the help texts, no tooltip and the window title look right.
+
+## 2026-12-08 (TikTok stays secret, ADR 0042)
+
+### Changed
+- Settings checkbox "Sound in TikTok" renamed to "Autoplay with sound" (ru / pl / en); it still
+  controls the TikTok sound only (`TikTokSound`).
+- Help: thumbs up / down texts no longer mention TikTok (ru / pl / en); the inconspicuous TikTok
+  button in the main window has no tooltip.
+- Main window title is just "HandMouse" (owner's request; was "HandMouse — wireless mouse
+  from hands", ru / pl / en).
+- Build: 0 warnings; 106 C# tests pass.
+
+### Decided
+- ADR 0042 - no visible TikTok mentions outside the TikTok section.
+
+## 2026-12-08 (project presentation)
+
+### Added
+- `docs/presentation/HandMouse-prezentacja.pptx`: 17-slide presentation in Polish for Politechnika
+  Lubelska (biomedical engineering): goal, use cases (medicine, presentations, events, home),
+  comparison tables, features, gestures, architecture, technologies, recognition, non-functional
+  requirements, testing, limitations and plans. Slide numbers, muted palette, text 17-22 pt, dashed
+  frames for screenshots, non-breaking spaces after single-letter words. Author name is a
+  placeholder ("Imię Nazwisko").
+- Owner's feedback applied: TikTok removed (secret feature), slides "non-functional requirements"
+  and "testing" removed (too technical), goals rewritten from the owner's text; 15 slides now.
+- Slide 14 is now "Plany rozwoju" only (limitations removed): six numbered plan cards.
+
 ## 2026-12-08 (version 0.2.0, installer)
 
 ### Changed

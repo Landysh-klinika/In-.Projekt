@@ -53,8 +53,9 @@
                     <TextBlock Text="{Binding LastGestureTime}" Opacity="0.6" VerticalAlignment="Center"/>
                 </StackPanel>
                 <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6">
-                    <!-- inconspicuous TikTok button (owner's "secret button" until a launch gesture exists, Q14) -->
-                    <Button Classes="secret" Command="{Binding TikTok.ToggleCommand}" ToolTip.Tip="TikTok"
+                    <!-- inconspicuous TikTok button (owner's "secret button", Q14); no tooltip: TikTok is a
+                         secret feature (ADR 0042) -->
+                    <Button Classes="secret" Command="{Binding TikTok.ToggleCommand}"
                             Background="Transparent" BorderThickness="0" Padding="4">
                         <PathIcon Data="{StaticResource Icon.video}" Width="16" Height="16"/>
                     </Button>
